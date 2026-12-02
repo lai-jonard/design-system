@@ -262,6 +262,11 @@
 <td>Published prototypes — engineering's source of truth</td>
 <td>Must pass every gate below</td>
 </tr>
+<tr>
+<td><code>dev/prototypes/orion/</code> in <code>lawadvisor-ai/new-design</code></td>
+<td>Orion, the founder and investor prototype that ships to product</td>
+<td>Every PR gets the Orion design-system report. Design decides each item before merge: swap it, document it here first, or accept it as a one-off. Report only until after 4 Dec 2026, then blocking (decision 211)</td>
+</tr>
 </tbody>
 </table>
 <p>Moving between them is a one-line change in <code>.eleventy.cjs</code>: add the file to the <code>FOUNDER_FLOW_PAGES</code> passthrough list and rebuild (<code>npm run docs</code>).</p>
