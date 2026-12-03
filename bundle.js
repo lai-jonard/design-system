@@ -574,7 +574,7 @@
    * SPDX-License-Identifier: BSD-3-Clause
    */function e$2(e,r){return (n,s,i)=>{const o=t=>t.renderRoot?.querySelector(e)??null;return e$3(n,s,{get(){return o(this)}})}}
 
-  var __decorate$1T = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1U = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -876,22 +876,22 @@
       }
     `,
   ];
-  __decorate$1T([
+  __decorate$1U([
       n({ reflect: true })
   ], exports.LaBadge.prototype, "variant", void 0);
-  __decorate$1T([
+  __decorate$1U([
       n({ reflect: true })
   ], exports.LaBadge.prototype, "type", void 0);
-  __decorate$1T([
+  __decorate$1U([
       n({ reflect: true })
   ], exports.LaBadge.prototype, "appearance", void 0);
-  __decorate$1T([
+  __decorate$1U([
       n({ reflect: true })
   ], exports.LaBadge.prototype, "size", void 0);
-  __decorate$1T([
+  __decorate$1U([
       n()
   ], exports.LaBadge.prototype, "detail", void 0);
-  exports.LaBadge = __decorate$1T([
+  exports.LaBadge = __decorate$1U([
       t$2('la-badge')
   ], exports.LaBadge);
 
@@ -901,7 +901,7 @@
    * SPDX-License-Identifier: BSD-3-Clause
    */const o=o=>o??A;
 
-  var __decorate$1S = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1T = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -1027,29 +1027,29 @@
       }
     `,
   ];
-  __decorate$1S([
+  __decorate$1T([
       n()
   ], exports.LaIconButton.prototype, "label", void 0);
-  __decorate$1S([
+  __decorate$1T([
       n({ type: Boolean })
   ], exports.LaIconButton.prototype, "expanded", void 0);
-  __decorate$1S([
+  __decorate$1T([
       n({ type: Boolean, reflect: true })
   ], exports.LaIconButton.prototype, "pressed", void 0);
-  __decorate$1S([
+  __decorate$1T([
       n({ reflect: true })
   ], exports.LaIconButton.prototype, "size", void 0);
-  __decorate$1S([
+  __decorate$1T([
       n({ reflect: true })
   ], exports.LaIconButton.prototype, "variant", void 0);
-  __decorate$1S([
+  __decorate$1T([
       n({ type: Boolean, reflect: true })
   ], exports.LaIconButton.prototype, "disabled", void 0);
-  exports.LaIconButton = __decorate$1S([
+  exports.LaIconButton = __decorate$1T([
       t$2('la-icon-button')
   ], exports.LaIconButton);
 
-  var __decorate$1R = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1S = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -1184,17 +1184,17 @@
 
     `,
   ];
-  __decorate$1R([
+  __decorate$1S([
       n({ type: Array })
   ], exports.LaBreadcrumb.prototype, "items", void 0);
-  __decorate$1R([
+  __decorate$1S([
       r$1()
   ], exports.LaBreadcrumb.prototype, "_expanded", void 0);
-  exports.LaBreadcrumb = __decorate$1R([
+  exports.LaBreadcrumb = __decorate$1S([
       t$2('la-breadcrumb')
   ], exports.LaBreadcrumb);
 
-  var __decorate$1Q = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1R = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -1302,20 +1302,20 @@
       }
     `,
   ];
-  __decorate$1Q([
+  __decorate$1R([
       n({ reflect: true })
   ], exports.LaSpinner.prototype, "size", void 0);
-  __decorate$1Q([
+  __decorate$1R([
       n({ reflect: true })
   ], exports.LaSpinner.prototype, "appearance", void 0);
-  __decorate$1Q([
+  __decorate$1R([
       n()
   ], exports.LaSpinner.prototype, "label", void 0);
-  exports.LaSpinner = __decorate$1Q([
+  exports.LaSpinner = __decorate$1R([
       t$2('la-spinner')
   ], exports.LaSpinner);
 
-  var __decorate$1P = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1Q = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -1713,47 +1713,47 @@
       }
     `,
   ];
-  __decorate$1P([
+  __decorate$1Q([
       n({ reflect: true })
   ], exports.LaButton.prototype, "variant", void 0);
-  __decorate$1P([
+  __decorate$1Q([
       n({ reflect: true })
   ], exports.LaButton.prototype, "size", void 0);
-  __decorate$1P([
+  __decorate$1Q([
       n({ type: Boolean, reflect: true })
   ], exports.LaButton.prototype, "pill", void 0);
-  __decorate$1P([
+  __decorate$1Q([
       n({ type: Boolean, reflect: true })
   ], exports.LaButton.prototype, "block", void 0);
-  __decorate$1P([
+  __decorate$1Q([
       n({ type: Boolean, reflect: true })
   ], exports.LaButton.prototype, "wrap", void 0);
-  __decorate$1P([
+  __decorate$1Q([
       n({ type: Boolean, reflect: true })
   ], exports.LaButton.prototype, "disabled", void 0);
-  __decorate$1P([
+  __decorate$1Q([
       n({ type: Boolean, reflect: true, attribute: 'soft-disabled' })
   ], exports.LaButton.prototype, "softDisabled", void 0);
-  __decorate$1P([
+  __decorate$1Q([
       n()
   ], exports.LaButton.prototype, "description", void 0);
-  __decorate$1P([
+  __decorate$1Q([
       n({ type: Boolean, reflect: true })
   ], exports.LaButton.prototype, "loading", void 0);
-  __decorate$1P([
+  __decorate$1Q([
       n({ attribute: 'loading-label' })
   ], exports.LaButton.prototype, "loadingLabel", void 0);
-  __decorate$1P([
+  __decorate$1Q([
       n({ type: Boolean, reflect: true, attribute: 'hide-label' })
   ], exports.LaButton.prototype, "hideLabel", void 0);
-  __decorate$1P([
+  __decorate$1Q([
       r$1()
   ], exports.LaButton.prototype, "_hasIconLeft", void 0);
-  exports.LaButton = __decorate$1P([
+  exports.LaButton = __decorate$1Q([
       t$2('la-button')
   ], exports.LaButton);
 
-  var __decorate$1O = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1P = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -1814,20 +1814,20 @@
       }
     `,
   ];
-  __decorate$1O([
+  __decorate$1P([
       n()
   ], exports.LaCard.prototype, "heading", void 0);
-  __decorate$1O([
+  __decorate$1P([
       n({ type: Boolean, reflect: true })
   ], exports.LaCard.prototype, "nopadding", void 0);
-  __decorate$1O([
+  __decorate$1P([
       n({ reflect: true })
   ], exports.LaCard.prototype, "variant", void 0);
-  exports.LaCard = __decorate$1O([
+  exports.LaCard = __decorate$1P([
       t$2('la-card')
   ], exports.LaCard);
 
-  var __decorate$1N = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1O = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -1878,20 +1878,20 @@
       }
     `,
   ];
-  __decorate$1N([
+  __decorate$1O([
       n({ type: Boolean, reflect: true })
   ], exports.LaPanel.prototype, "clickable", void 0);
-  __decorate$1N([
+  __decorate$1O([
       n({ type: Boolean, reflect: true })
   ], exports.LaPanel.prototype, "dimmed", void 0);
-  __decorate$1N([
+  __decorate$1O([
       n()
   ], exports.LaPanel.prototype, "heading", void 0);
-  exports.LaPanel = __decorate$1N([
+  exports.LaPanel = __decorate$1O([
       t$2('la-panel')
   ], exports.LaPanel);
 
-  var __decorate$1M = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1N = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -1965,9 +1965,9 @@
           e.stopPropagation();
       }
       /** Marks a slot's wrapper empty, and the icon's as a picture when it holds
-       *  an <img>, so a card can hide an empty tile or line and quiet a picture
-       *  and a glyph differently. Classes, not reactive fields, keep the API
-       *  table to the public props. */
+       *  an <img>, so a row or card can hide an empty tile or line and a card can
+       *  quiet a picture and a glyph differently. Classes, not reactive fields,
+       *  keep the API table to the public props. */
       _onCardSlotChange(e) {
           const slot = e.target;
           const wrap = slot.parentElement;
@@ -1993,7 +1993,7 @@
           if (this.variant === 'card')
               return this._renderCard();
           const inner = b `
-      <span class="icon"><slot name="icon"></slot></span>
+      <span class="icon is-empty"><slot name="icon" @slotchange=${this._onCardSlotChange}></slot></span>
       <span class="content"><slot></slot></span>
       <span class="meta"><slot name="meta"></slot></span>
       <span class="actions" @click=${this._onActionsClick}><slot name="actions"></slot></span>
@@ -2089,7 +2089,12 @@
         font-size: var(--la-font-size-lg);
         color: var(--la-color-text-muted);
       }
-      .icon:empty {
+      /* A row with nothing in its icon slot draws no box. :empty never
+         matched (the box always holds its <slot>), so a row without an icon
+         drew an empty 40px tile; the slot's own contents decide it now, as
+         the card's do. */
+      .icon:empty,
+      .icon.is-empty {
         display: none;
       }
       .content {
@@ -2226,23 +2231,23 @@
       }
     `,
   ];
-  __decorate$1M([
+  __decorate$1N([
       n({ type: Boolean, reflect: true })
   ], exports.LaListItem.prototype, "error", void 0);
-  __decorate$1M([
+  __decorate$1N([
       n({ type: Boolean, reflect: true })
   ], exports.LaListItem.prototype, "clickable", void 0);
-  __decorate$1M([
+  __decorate$1N([
       n({ reflect: true })
   ], exports.LaListItem.prototype, "variant", void 0);
-  __decorate$1M([
+  __decorate$1N([
       n({ type: Boolean, reflect: true })
   ], exports.LaListItem.prototype, "quiet", void 0);
-  exports.LaListItem = __decorate$1M([
+  exports.LaListItem = __decorate$1N([
       t$2('la-list-item')
   ], exports.LaListItem);
 
-  var __decorate$1L = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1M = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -2348,26 +2353,26 @@
       }
     `,
   ];
-  __decorate$1L([
+  __decorate$1M([
       n({ type: Boolean, reflect: true })
   ], exports.LaCheckbox.prototype, "checked", void 0);
-  __decorate$1L([
+  __decorate$1M([
       n({ type: Boolean, reflect: true })
   ], exports.LaCheckbox.prototype, "indeterminate", void 0);
-  __decorate$1L([
+  __decorate$1M([
       n({ type: Boolean, reflect: true })
   ], exports.LaCheckbox.prototype, "disabled", void 0);
-  __decorate$1L([
+  __decorate$1M([
       n()
   ], exports.LaCheckbox.prototype, "label", void 0);
-  __decorate$1L([
+  __decorate$1M([
       e$2('input')
   ], exports.LaCheckbox.prototype, "input", void 0);
-  exports.LaCheckbox = __decorate$1L([
+  exports.LaCheckbox = __decorate$1M([
       t$2('la-checkbox')
   ], exports.LaCheckbox);
 
-  var __decorate$1K = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1L = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -2503,20 +2508,20 @@
       }
     `,
   ];
-  __decorate$1K([
+  __decorate$1L([
       n({ type: Boolean, reflect: true })
   ], exports.LaSwitch.prototype, "checked", void 0);
-  __decorate$1K([
+  __decorate$1L([
       n({ type: Boolean, reflect: true })
   ], exports.LaSwitch.prototype, "disabled", void 0);
-  __decorate$1K([
+  __decorate$1L([
       n()
   ], exports.LaSwitch.prototype, "label", void 0);
-  exports.LaSwitch = __decorate$1K([
+  exports.LaSwitch = __decorate$1L([
       t$2('la-switch')
   ], exports.LaSwitch);
 
-  var __decorate$1J = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1K = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -2747,29 +2752,29 @@
       }
     `,
   ];
-  __decorate$1J([
+  __decorate$1K([
       n({ reflect: true })
   ], exports.LaChoice.prototype, "variant", void 0);
-  __decorate$1J([
+  __decorate$1K([
       n({ type: Boolean, reflect: true })
   ], exports.LaChoice.prototype, "checked", void 0);
-  __decorate$1J([
+  __decorate$1K([
       n({ type: Boolean, reflect: true })
   ], exports.LaChoice.prototype, "invalid", void 0);
-  __decorate$1J([
+  __decorate$1K([
       n({ type: Boolean, reflect: true })
   ], exports.LaChoice.prototype, "filled", void 0);
-  __decorate$1J([
+  __decorate$1K([
       n()
   ], exports.LaChoice.prototype, "description", void 0);
-  __decorate$1J([
+  __decorate$1K([
       n({ reflect: true })
   ], exports.LaChoice.prototype, "type", void 0);
-  exports.LaChoice = __decorate$1J([
+  exports.LaChoice = __decorate$1K([
       t$2('la-choice')
   ], exports.LaChoice);
 
-  var __decorate$1I = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1J = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -2886,14 +2891,14 @@
       }
     `,
   ];
-  __decorate$1I([
+  __decorate$1J([
       n({ type: Array })
   ], exports.LaStepper.prototype, "steps", void 0);
-  exports.LaStepper = __decorate$1I([
+  exports.LaStepper = __decorate$1J([
       t$2('la-stepper')
   ], exports.LaStepper);
 
-  var __decorate$1H = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1I = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -3055,35 +3060,35 @@
       }
     `,
   ];
-  __decorate$1H([
+  __decorate$1I([
       n({ type: Number })
   ], exports.LaStepRing.prototype, "total", void 0);
-  __decorate$1H([
+  __decorate$1I([
       n({ type: Number })
   ], exports.LaStepRing.prototype, "done", void 0);
-  __decorate$1H([
+  __decorate$1I([
       n({ type: Boolean })
   ], exports.LaStepRing.prototype, "current", void 0);
-  __decorate$1H([
+  __decorate$1I([
       n({ type: Number })
   ], exports.LaStepRing.prototype, "thickness", void 0);
-  __decorate$1H([
+  __decorate$1I([
       n({ type: Number })
   ], exports.LaStepRing.prototype, "gap", void 0);
-  __decorate$1H([
+  __decorate$1I([
       n({ type: Number })
   ], exports.LaStepRing.prototype, "corner", void 0);
-  __decorate$1H([
+  __decorate$1I([
       n()
   ], exports.LaStepRing.prototype, "label", void 0);
-  __decorate$1H([
+  __decorate$1I([
       n()
   ], exports.LaStepRing.prototype, "sublabel", void 0);
-  exports.LaStepRing = __decorate$1H([
+  exports.LaStepRing = __decorate$1I([
       t$2('la-step-ring')
   ], exports.LaStepRing);
 
-  var __decorate$1G = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1H = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -3325,23 +3330,23 @@
       }
     `,
   ];
-  __decorate$1G([
+  __decorate$1H([
       n({ reflect: true })
   ], exports.LaStepMarker.prototype, "status", void 0);
-  __decorate$1G([
+  __decorate$1H([
       n({ reflect: true })
   ], exports.LaStepMarker.prototype, "variant", void 0);
-  __decorate$1G([
+  __decorate$1H([
       n({ type: Number })
   ], exports.LaStepMarker.prototype, "index", void 0);
-  __decorate$1G([
+  __decorate$1H([
       n()
   ], exports.LaStepMarker.prototype, "label", void 0);
-  exports.LaStepMarker = __decorate$1G([
+  exports.LaStepMarker = __decorate$1H([
       t$2('la-step-marker')
   ], exports.LaStepMarker);
 
-  var __decorate$1F = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1G = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -3479,17 +3484,17 @@
       }
     `,
   ];
-  __decorate$1F([
+  __decorate$1G([
       n()
   ], exports.LaActivityItem.prototype, "time", void 0);
-  __decorate$1F([
+  __decorate$1G([
       n({ type: Boolean, reflect: true })
   ], exports.LaActivityItem.prototype, "last", void 0);
-  exports.LaActivityItem = __decorate$1F([
+  exports.LaActivityItem = __decorate$1G([
       t$2('la-activity-item')
   ], exports.LaActivityItem);
 
-  var __decorate$1E = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1F = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -3689,56 +3694,56 @@
       }
     `,
   ];
-  __decorate$1E([
+  __decorate$1F([
       n()
   ], exports.LaTextarea.prototype, "name", void 0);
-  __decorate$1E([
+  __decorate$1F([
       n()
   ], exports.LaTextarea.prototype, "placeholder", void 0);
-  __decorate$1E([
+  __decorate$1F([
       n()
   ], exports.LaTextarea.prototype, "value", void 0);
-  __decorate$1E([
+  __decorate$1F([
       n()
   ], exports.LaTextarea.prototype, "label", void 0);
-  __decorate$1E([
+  __decorate$1F([
       n()
   ], exports.LaTextarea.prototype, "hint", void 0);
-  __decorate$1E([
+  __decorate$1F([
       n({ type: Boolean, reflect: true })
   ], exports.LaTextarea.prototype, "required", void 0);
-  __decorate$1E([
+  __decorate$1F([
       n({ type: Boolean })
   ], exports.LaTextarea.prototype, "optional", void 0);
-  __decorate$1E([
+  __decorate$1F([
       n({ type: Boolean, reflect: true })
   ], exports.LaTextarea.prototype, "disabled", void 0);
-  __decorate$1E([
+  __decorate$1F([
       n({ type: Boolean, reflect: true })
   ], exports.LaTextarea.prototype, "error", void 0);
-  __decorate$1E([
+  __decorate$1F([
       n({ type: Number })
   ], exports.LaTextarea.prototype, "rows", void 0);
-  __decorate$1E([
+  __decorate$1F([
       n({ type: Number, attribute: 'min-rows' })
   ], exports.LaTextarea.prototype, "minRows", void 0);
-  __decorate$1E([
+  __decorate$1F([
       n({ type: Number, attribute: 'max-rows' })
   ], exports.LaTextarea.prototype, "maxRows", void 0);
-  __decorate$1E([
+  __decorate$1F([
       n({ type: Number })
   ], exports.LaTextarea.prototype, "maxlength", void 0);
-  __decorate$1E([
+  __decorate$1F([
       n({ type: Boolean, attribute: 'show-count' })
   ], exports.LaTextarea.prototype, "showCount", void 0);
-  __decorate$1E([
+  __decorate$1F([
       e$2('textarea')
   ], exports.LaTextarea.prototype, "_textarea", void 0);
-  exports.LaTextarea = __decorate$1E([
+  exports.LaTextarea = __decorate$1F([
       t$2('la-textarea')
   ], exports.LaTextarea);
 
-  var __decorate$1D = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1E = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -4036,35 +4041,35 @@
       }
     `,
   ];
-  __decorate$1D([
+  __decorate$1E([
       n({ type: Boolean, reflect: true })
   ], exports.LaStepSignoff.prototype, "signed", void 0);
-  __decorate$1D([
+  __decorate$1E([
       n({ attribute: false })
   ], exports.LaStepSignoff.prototype, "stamps", void 0);
-  __decorate$1D([
+  __decorate$1E([
       n({ type: Boolean })
   ], exports.LaStepSignoff.prototype, "reopenable", void 0);
-  __decorate$1D([
+  __decorate$1E([
       n()
   ], exports.LaStepSignoff.prototype, "label", void 0);
-  __decorate$1D([
+  __decorate$1E([
       n({ type: Boolean, reflect: true })
   ], exports.LaStepSignoff.prototype, "quiet", void 0);
-  __decorate$1D([
+  __decorate$1E([
       r$1()
   ], exports.LaStepSignoff.prototype, "_reopening", void 0);
-  __decorate$1D([
+  __decorate$1E([
       r$1()
   ], exports.LaStepSignoff.prototype, "_historyOpen", void 0);
-  __decorate$1D([
+  __decorate$1E([
       r$1()
   ], exports.LaStepSignoff.prototype, "_reason", void 0);
-  exports.LaStepSignoff = __decorate$1D([
+  exports.LaStepSignoff = __decorate$1E([
       t$2('la-step-signoff')
   ], exports.LaStepSignoff);
 
-  var __decorate$1C = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1D = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -4544,41 +4549,41 @@
       }
     `,
   ];
-  __decorate$1C([
+  __decorate$1D([
       n({ type: Boolean, reflect: true })
   ], exports.LaDisclosure.prototype, "open", void 0);
-  __decorate$1C([
+  __decorate$1D([
       n()
   ], exports.LaDisclosure.prototype, "summary", void 0);
-  __decorate$1C([
+  __decorate$1D([
       n({ reflect: true })
   ], exports.LaDisclosure.prototype, "variant", void 0);
-  __decorate$1C([
+  __decorate$1D([
       n({ type: Number, attribute: 'heading-level' })
   ], exports.LaDisclosure.prototype, "headingLevel", void 0);
-  __decorate$1C([
+  __decorate$1D([
       r$1()
   ], exports.LaDisclosure.prototype, "_shown", void 0);
-  __decorate$1C([
+  __decorate$1D([
       r$1()
   ], exports.LaDisclosure.prototype, "_expanded", void 0);
-  __decorate$1C([
+  __decorate$1D([
       r$1()
   ], exports.LaDisclosure.prototype, "_settled", void 0);
-  __decorate$1C([
+  __decorate$1D([
       r$1()
   ], exports.LaDisclosure.prototype, "_hasTrailing", void 0);
-  __decorate$1C([
+  __decorate$1D([
       e$2('details')
   ], exports.LaDisclosure.prototype, "_details", void 0);
-  __decorate$1C([
+  __decorate$1D([
       e$2('.body')
   ], exports.LaDisclosure.prototype, "_body", void 0);
-  exports.LaDisclosure = __decorate$1C([
+  exports.LaDisclosure = __decorate$1D([
       t$2('la-disclosure')
   ], exports.LaDisclosure);
 
-  var __decorate$1B = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1C = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -4680,23 +4685,23 @@
       }
     `,
   ];
-  __decorate$1B([
+  __decorate$1C([
       n({ reflect: true })
   ], exports.LaSlaPill.prototype, "status", void 0);
-  __decorate$1B([
+  __decorate$1C([
       n()
   ], exports.LaSlaPill.prototype, "label", void 0);
-  __decorate$1B([
+  __decorate$1C([
       n({ reflect: true })
   ], exports.LaSlaPill.prototype, "size", void 0);
-  __decorate$1B([
+  __decorate$1C([
       n({ type: Boolean })
   ], exports.LaSlaPill.prototype, "clickable", void 0);
-  exports.LaSlaPill = __decorate$1B([
+  exports.LaSlaPill = __decorate$1C([
       t$2('la-sla-pill')
   ], exports.LaSlaPill);
 
-  var __decorate$1A = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1B = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -4795,20 +4800,20 @@
       }
     `,
   ];
-  __decorate$1A([
+  __decorate$1B([
       n({ reflect: true })
   ], exports.LaDateTile.prototype, "tone", void 0);
-  __decorate$1A([
+  __decorate$1B([
       n()
   ], exports.LaDateTile.prototype, "day", void 0);
-  __decorate$1A([
+  __decorate$1B([
       n()
   ], exports.LaDateTile.prototype, "month", void 0);
-  exports.LaDateTile = __decorate$1A([
+  exports.LaDateTile = __decorate$1B([
       t$2('la-date-tile')
   ], exports.LaDateTile);
 
-  var __decorate$1z = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1A = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -5204,41 +5209,41 @@
       }
     `,
   ];
-  __decorate$1z([
+  __decorate$1A([
       n({ type: Number, attribute: 'stage-index' })
   ], exports.LaSlaStrip.prototype, "stageIndex", void 0);
-  __decorate$1z([
+  __decorate$1A([
       n({ type: Number, attribute: 'stage-total' })
   ], exports.LaSlaStrip.prototype, "stageTotal", void 0);
-  __decorate$1z([
+  __decorate$1A([
       n({ attribute: 'stage-name' })
   ], exports.LaSlaStrip.prototype, "stageName", void 0);
-  __decorate$1z([
+  __decorate$1A([
       n({ attribute: 'stage-status' })
   ], exports.LaSlaStrip.prototype, "stageStatus", void 0);
-  __decorate$1z([
+  __decorate$1A([
       n({ attribute: 'stage-days-label' })
   ], exports.LaSlaStrip.prototype, "stageDaysLabel", void 0);
-  __decorate$1z([
+  __decorate$1A([
       n({ type: Number, attribute: 'case-sla-days' })
   ], exports.LaSlaStrip.prototype, "caseSlaDays", void 0);
-  __decorate$1z([
+  __decorate$1A([
       n({ attribute: 'case-status' })
   ], exports.LaSlaStrip.prototype, "caseStatus", void 0);
-  __decorate$1z([
+  __decorate$1A([
       n({ attribute: false })
   ], exports.LaSlaStrip.prototype, "stages", void 0);
-  __decorate$1z([
+  __decorate$1A([
       n({ type: Boolean, reflect: true })
   ], exports.LaSlaStrip.prototype, "open", void 0);
-  __decorate$1z([
+  __decorate$1A([
       r$1()
   ], exports.LaSlaStrip.prototype, "_phase", void 0);
-  exports.LaSlaStrip = __decorate$1z([
+  exports.LaSlaStrip = __decorate$1A([
       t$2('la-sla-strip')
   ], exports.LaSlaStrip);
 
-  var __decorate$1y = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1z = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -5341,23 +5346,23 @@
       }
     `,
   ];
-  __decorate$1y([
+  __decorate$1z([
       n({ type: Number })
   ], exports.LaBandwidthBar.prototype, "filled", void 0);
-  __decorate$1y([
+  __decorate$1z([
       n()
   ], exports.LaBandwidthBar.prototype, "label", void 0);
-  __decorate$1y([
+  __decorate$1z([
       n({ type: Number })
   ], exports.LaBandwidthBar.prototype, "count", void 0);
-  __decorate$1y([
+  __decorate$1z([
       n({ type: Boolean, attribute: 'show-count' })
   ], exports.LaBandwidthBar.prototype, "showCount", void 0);
-  exports.LaBandwidthBar = LaBandwidthBar_1 = __decorate$1y([
+  exports.LaBandwidthBar = LaBandwidthBar_1 = __decorate$1z([
       t$2('la-bandwidth-bar')
   ], exports.LaBandwidthBar);
 
-  var __decorate$1x = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1y = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -5427,17 +5432,17 @@
       :host([level='3+']) .badge { background: var(--la-color-level-3plus); }
     `,
   ];
-  __decorate$1x([
+  __decorate$1y([
       n({ reflect: true })
   ], exports.LaLevelIndicator.prototype, "level", void 0);
-  __decorate$1x([
+  __decorate$1y([
       n({ reflect: true })
   ], exports.LaLevelIndicator.prototype, "size", void 0);
-  exports.LaLevelIndicator = __decorate$1x([
+  exports.LaLevelIndicator = __decorate$1y([
       t$2('la-level-indicator')
   ], exports.LaLevelIndicator);
 
-  var __decorate$1w = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1x = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -5513,17 +5518,17 @@
       .seg.r4 { background: var(--la-color-primary); }
     `,
   ];
-  __decorate$1w([
+  __decorate$1x([
       n({ attribute: false })
   ], exports.LaDistributionBar.prototype, "segments", void 0);
-  __decorate$1w([
+  __decorate$1x([
       n({ type: Number })
   ], exports.LaDistributionBar.prototype, "height", void 0);
-  exports.LaDistributionBar = __decorate$1w([
+  exports.LaDistributionBar = __decorate$1x([
       t$2('la-distribution-bar')
   ], exports.LaDistributionBar);
 
-  var __decorate$1v = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1w = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -5646,20 +5651,20 @@
       }
     `,
   ];
-  __decorate$1v([
+  __decorate$1w([
       n({ type: Number })
   ], exports.LaThinking.prototype, "duration", void 0);
-  __decorate$1v([
+  __decorate$1w([
       n({ type: Number })
   ], exports.LaThinking.prototype, "spread", void 0);
-  __decorate$1v([
+  __decorate$1w([
       n({ reflect: true })
   ], exports.LaThinking.prototype, "size", void 0);
-  exports.LaThinking = __decorate$1v([
+  exports.LaThinking = __decorate$1w([
       t$2('la-thinking')
   ], exports.LaThinking);
 
-  var __decorate$1u = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1v = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -5776,17 +5781,17 @@
     `,
       r$5(buildUps),
   ];
-  __decorate$1u([
+  __decorate$1v([
       n({ reflect: true })
   ], exports.LaAiMark.prototype, "motion", void 0);
-  __decorate$1u([
+  __decorate$1v([
       n({ reflect: true })
   ], exports.LaAiMark.prototype, "size", void 0);
-  exports.LaAiMark = __decorate$1u([
+  exports.LaAiMark = __decorate$1v([
       t$2('la-ai-mark')
   ], exports.LaAiMark);
 
-  var __decorate$1t = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1u = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -5951,29 +5956,29 @@
       }
     `,
   ];
-  __decorate$1t([
+  __decorate$1u([
       n({ type: Number })
   ], exports.LaProgress.prototype, "value", void 0);
-  __decorate$1t([
+  __decorate$1u([
       n({ type: Number })
   ], exports.LaProgress.prototype, "max", void 0);
-  __decorate$1t([
+  __decorate$1u([
       n()
   ], exports.LaProgress.prototype, "label", void 0);
-  __decorate$1t([
+  __decorate$1u([
       n({ attribute: 'value-text' })
   ], exports.LaProgress.prototype, "valueText", void 0);
-  __decorate$1t([
+  __decorate$1u([
       n({ reflect: true })
   ], exports.LaProgress.prototype, "size", void 0);
-  __decorate$1t([
+  __decorate$1u([
       n({ reflect: true })
   ], exports.LaProgress.prototype, "variant", void 0);
-  exports.LaProgress = __decorate$1t([
+  exports.LaProgress = __decorate$1u([
       t$2('la-progress')
   ], exports.LaProgress);
 
-  var __decorate$1s = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1t = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -6050,14 +6055,14 @@
       }
     `,
   ];
-  __decorate$1s([
+  __decorate$1t([
       n()
   ], exports.LaGuidance.prototype, "label", void 0);
-  exports.LaGuidance = __decorate$1s([
+  exports.LaGuidance = __decorate$1t([
       t$2('la-guidance')
   ], exports.LaGuidance);
 
-  var __decorate$1r = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1s = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -6237,26 +6242,26 @@
       }
     `,
   ];
-  __decorate$1r([
+  __decorate$1s([
       n()
   ], exports.LaTooltip.prototype, "tip", void 0);
-  __decorate$1r([
+  __decorate$1s([
       n({ reflect: true })
   ], exports.LaTooltip.prototype, "position", void 0);
-  __decorate$1r([
+  __decorate$1s([
       n({ reflect: true })
   ], exports.LaTooltip.prototype, "appearance", void 0);
-  __decorate$1r([
+  __decorate$1s([
       n({ reflect: true })
   ], exports.LaTooltip.prototype, "size", void 0);
-  __decorate$1r([
+  __decorate$1s([
       n({ attribute: 'max-width' })
   ], exports.LaTooltip.prototype, "maxWidth", void 0);
-  exports.LaTooltip = __decorate$1r([
+  exports.LaTooltip = __decorate$1s([
       t$2('la-tooltip')
   ], exports.LaTooltip);
 
-  var __decorate$1q = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1r = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -6395,19 +6400,19 @@
       }
     `,
   ];
-  __decorate$1q([
+  __decorate$1r([
       n({ reflect: true })
   ], exports.LaSegment.prototype, "value", void 0);
-  __decorate$1q([
+  __decorate$1r([
       n({ type: Boolean, reflect: true })
   ], exports.LaSegment.prototype, "checked", void 0);
-  __decorate$1q([
+  __decorate$1r([
       n({ type: Boolean, reflect: true })
   ], exports.LaSegment.prototype, "disabled", void 0);
-  __decorate$1q([
+  __decorate$1r([
       n({ type: Boolean, reflect: true, attribute: 'hide-label' })
   ], exports.LaSegment.prototype, "hideLabel", void 0);
-  exports.LaSegment = __decorate$1q([
+  exports.LaSegment = __decorate$1r([
       t$2('la-segment')
   ], exports.LaSegment);
   /**
@@ -6657,29 +6662,29 @@
       }
     `,
   ];
-  __decorate$1q([
+  __decorate$1r([
       n({ reflect: true })
   ], exports.LaSegmented.prototype, "value", void 0);
-  __decorate$1q([
+  __decorate$1r([
       n()
   ], exports.LaSegmented.prototype, "label", void 0);
-  __decorate$1q([
+  __decorate$1r([
       n({ reflect: true })
   ], exports.LaSegmented.prototype, "size", void 0);
-  __decorate$1q([
+  __decorate$1r([
       n({ reflect: true })
   ], exports.LaSegmented.prototype, "layout", void 0);
-  __decorate$1q([
+  __decorate$1r([
       n({ type: Boolean, reflect: true })
   ], exports.LaSegmented.prototype, "disabled", void 0);
-  __decorate$1q([
+  __decorate$1r([
       n({ attribute: 'disabled-message' })
   ], exports.LaSegmented.prototype, "disabledMessage", void 0);
-  exports.LaSegmented = __decorate$1q([
+  exports.LaSegmented = __decorate$1r([
       t$2('la-segmented')
   ], exports.LaSegmented);
 
-  var __decorate$1p = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1q = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -6896,61 +6901,61 @@
       :host([size='sm']) label, :host([size='sm']) .hint { font-size: var(--la-font-size-sm); }
     `,
   ];
-  __decorate$1p([
+  __decorate$1q([
       n({ reflect: true })
   ], exports.LaInput.prototype, "type", void 0);
-  __decorate$1p([
+  __decorate$1q([
       n()
   ], exports.LaInput.prototype, "name", void 0);
-  __decorate$1p([
+  __decorate$1q([
       n()
   ], exports.LaInput.prototype, "placeholder", void 0);
-  __decorate$1p([
+  __decorate$1q([
       n({ reflect: true })
   ], exports.LaInput.prototype, "inputmode", void 0);
-  __decorate$1p([
+  __decorate$1q([
       n()
   ], exports.LaInput.prototype, "autocomplete", void 0);
-  __decorate$1p([
+  __decorate$1q([
       n({ attribute: 'aria-label' })
   ], exports.LaInput.prototype, "ariaLabel", void 0);
-  __decorate$1p([
+  __decorate$1q([
       n()
   ], exports.LaInput.prototype, "value", void 0);
-  __decorate$1p([
+  __decorate$1q([
       n()
   ], exports.LaInput.prototype, "label", void 0);
-  __decorate$1p([
+  __decorate$1q([
       n()
   ], exports.LaInput.prototype, "hint", void 0);
-  __decorate$1p([
+  __decorate$1q([
       n({ type: Boolean, reflect: true })
   ], exports.LaInput.prototype, "required", void 0);
-  __decorate$1p([
+  __decorate$1q([
       n({ reflect: true })
   ], exports.LaInput.prototype, "size", void 0);
-  __decorate$1p([
+  __decorate$1q([
       n({ type: Boolean })
   ], exports.LaInput.prototype, "optional", void 0);
-  __decorate$1p([
+  __decorate$1q([
       n({ type: Boolean, reflect: true })
   ], exports.LaInput.prototype, "disabled", void 0);
-  __decorate$1p([
+  __decorate$1q([
       n({ type: Boolean, reflect: true })
   ], exports.LaInput.prototype, "error", void 0);
-  __decorate$1p([
+  __decorate$1q([
       n({ type: Boolean })
   ], exports.LaInput.prototype, "reveal", void 0);
-  __decorate$1p([
+  __decorate$1q([
       r$1()
   ], exports.LaInput.prototype, "_hasIconLeft", void 0);
-  __decorate$1p([
+  __decorate$1q([
       r$1()
   ], exports.LaInput.prototype, "_hasIconRight", void 0);
-  __decorate$1p([
+  __decorate$1q([
       r$1()
   ], exports.LaInput.prototype, "_shown", void 0);
-  exports.LaInput = __decorate$1p([
+  exports.LaInput = __decorate$1q([
       t$2('la-input')
   ], exports.LaInput);
 
@@ -6986,7 +6991,7 @@
       }).format(d);
   }
 
-  var __decorate$1o = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1p = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -7392,56 +7397,56 @@
       :host([disabled]) { opacity: 0.4; }
     `,
   ];
-  __decorate$1o([
+  __decorate$1p([
       n({ attribute: 'value' })
   ], exports.LaDateInput.prototype, "_dateValue", void 0);
-  __decorate$1o([
+  __decorate$1p([
       n()
   ], exports.LaDateInput.prototype, "locale", void 0);
-  __decorate$1o([
+  __decorate$1p([
       n()
   ], exports.LaDateInput.prototype, "label", void 0);
-  __decorate$1o([
+  __decorate$1p([
       n()
   ], exports.LaDateInput.prototype, "hint", void 0);
-  __decorate$1o([
+  __decorate$1p([
       n()
   ], exports.LaDateInput.prototype, "min", void 0);
-  __decorate$1o([
+  __decorate$1p([
       n()
   ], exports.LaDateInput.prototype, "max", void 0);
-  __decorate$1o([
+  __decorate$1p([
       n({ attribute: 'aria-label' })
   ], exports.LaDateInput.prototype, "ariaLabel", void 0);
-  __decorate$1o([
+  __decorate$1p([
       n({ type: Boolean, reflect: true })
   ], exports.LaDateInput.prototype, "required", void 0);
-  __decorate$1o([
+  __decorate$1p([
       n({ type: Boolean })
   ], exports.LaDateInput.prototype, "optional", void 0);
-  __decorate$1o([
+  __decorate$1p([
       n({ type: Boolean, reflect: true })
   ], exports.LaDateInput.prototype, "disabled", void 0);
-  __decorate$1o([
+  __decorate$1p([
       n({ type: Boolean, reflect: true })
   ], exports.LaDateInput.prototype, "error", void 0);
-  __decorate$1o([
+  __decorate$1p([
       r$1()
   ], exports.LaDateInput.prototype, "_month", void 0);
-  __decorate$1o([
+  __decorate$1p([
       r$1()
   ], exports.LaDateInput.prototype, "_day", void 0);
-  __decorate$1o([
+  __decorate$1p([
       r$1()
   ], exports.LaDateInput.prototype, "_year", void 0);
-  __decorate$1o([
+  __decorate$1p([
       r$1()
   ], exports.LaDateInput.prototype, "_message", void 0);
-  exports.LaDateInput = __decorate$1o([
+  exports.LaDateInput = __decorate$1p([
       t$2('la-date-input')
   ], exports.LaDateInput);
 
-  var __decorate$1n = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1o = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -7567,23 +7572,23 @@
       }
     `,
   ];
-  __decorate$1n([
+  __decorate$1o([
       n({ reflect: true })
   ], exports.LaOption.prototype, "value", void 0);
-  __decorate$1n([
+  __decorate$1o([
       n({ type: Boolean, reflect: true })
   ], exports.LaOption.prototype, "disabled", void 0);
-  __decorate$1n([
+  __decorate$1o([
       r$1()
   ], exports.LaOption.prototype, "_hasCount", void 0);
-  __decorate$1n([
+  __decorate$1o([
       n({ type: Boolean, reflect: true })
   ], exports.LaOption.prototype, "selected", void 0);
-  exports.LaOption = __decorate$1n([
+  exports.LaOption = __decorate$1o([
       t$2('la-option')
   ], exports.LaOption);
 
-  var __decorate$1m = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1n = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -8153,47 +8158,47 @@
       :host([size='sm']) label, :host([size='sm']) .hint { font-size: var(--la-font-size-sm); }
     `,
   ];
-  __decorate$1m([
+  __decorate$1n([
       n()
   ], exports.LaSelect.prototype, "name", void 0);
-  __decorate$1m([
+  __decorate$1n([
       n()
   ], exports.LaSelect.prototype, "value", void 0);
-  __decorate$1m([
+  __decorate$1n([
       n()
   ], exports.LaSelect.prototype, "placeholder", void 0);
-  __decorate$1m([
+  __decorate$1n([
       n()
   ], exports.LaSelect.prototype, "label", void 0);
-  __decorate$1m([
+  __decorate$1n([
       n()
   ], exports.LaSelect.prototype, "hint", void 0);
-  __decorate$1m([
+  __decorate$1n([
       n({ type: Boolean, reflect: true })
   ], exports.LaSelect.prototype, "required", void 0);
-  __decorate$1m([
+  __decorate$1n([
       n({ reflect: true })
   ], exports.LaSelect.prototype, "size", void 0);
-  __decorate$1m([
+  __decorate$1n([
       n({ type: Boolean, reflect: true })
   ], exports.LaSelect.prototype, "disabled", void 0);
-  __decorate$1m([
+  __decorate$1n([
       n({ type: Boolean, reflect: true })
   ], exports.LaSelect.prototype, "error", void 0);
-  __decorate$1m([
+  __decorate$1n([
       n({ type: Boolean, reflect: true })
   ], exports.LaSelect.prototype, "open", void 0);
-  __decorate$1m([
+  __decorate$1n([
       r$1()
   ], exports.LaSelect.prototype, "_origin", void 0);
-  __decorate$1m([
+  __decorate$1n([
       r$1()
   ], exports.LaSelect.prototype, "_phase", void 0);
-  exports.LaSelect = __decorate$1m([
+  exports.LaSelect = __decorate$1n([
       t$2('la-select')
   ], exports.LaSelect);
 
-  var __decorate$1l = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1m = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -8546,50 +8551,50 @@
       }
     `,
   ];
-  __decorate$1l([
+  __decorate$1m([
       n()
   ], exports.LaMultiSelect.prototype, "label", void 0);
-  __decorate$1l([
+  __decorate$1m([
       n()
   ], exports.LaMultiSelect.prototype, "hint", void 0);
-  __decorate$1l([
+  __decorate$1m([
       n()
   ], exports.LaMultiSelect.prototype, "name", void 0);
-  __decorate$1l([
+  __decorate$1m([
       n()
   ], exports.LaMultiSelect.prototype, "placeholder", void 0);
-  __decorate$1l([
+  __decorate$1m([
       n({ converter: csv })
   ], exports.LaMultiSelect.prototype, "options", void 0);
-  __decorate$1l([
+  __decorate$1m([
       n({ converter: csv, reflect: true })
   ], exports.LaMultiSelect.prototype, "selected", void 0);
-  __decorate$1l([
+  __decorate$1m([
       n({ type: Number, attribute: 'max-suggestions' })
   ], exports.LaMultiSelect.prototype, "maxSuggestions", void 0);
-  __decorate$1l([
+  __decorate$1m([
       n({ type: Boolean, attribute: 'allow-custom' })
   ], exports.LaMultiSelect.prototype, "allowCustom", void 0);
-  __decorate$1l([
+  __decorate$1m([
       n({ type: Boolean, reflect: true })
   ], exports.LaMultiSelect.prototype, "disabled", void 0);
-  __decorate$1l([
+  __decorate$1m([
       n({ type: Boolean, reflect: true })
   ], exports.LaMultiSelect.prototype, "required", void 0);
-  __decorate$1l([
+  __decorate$1m([
       n({ type: Boolean, reflect: true })
   ], exports.LaMultiSelect.prototype, "error", void 0);
-  __decorate$1l([
+  __decorate$1m([
       r$1()
   ], exports.LaMultiSelect.prototype, "_query", void 0);
-  __decorate$1l([
+  __decorate$1m([
       e$2('input')
   ], exports.LaMultiSelect.prototype, "_input", void 0);
-  exports.LaMultiSelect = __decorate$1l([
+  exports.LaMultiSelect = __decorate$1m([
       t$2('la-multi-select')
   ], exports.LaMultiSelect);
 
-  var __decorate$1k = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1l = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -8663,14 +8668,14 @@
       }
     `,
   ];
-  __decorate$1k([
+  __decorate$1l([
       n({ reflect: true })
   ], exports.LaAlert.prototype, "variant", void 0);
-  exports.LaAlert = __decorate$1k([
+  exports.LaAlert = __decorate$1l([
       t$2('la-alert')
   ], exports.LaAlert);
 
-  var __decorate$1j = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1k = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -8830,26 +8835,26 @@
       }
     `,
   ];
-  __decorate$1j([
+  __decorate$1k([
       n({ reflect: true })
   ], exports.LaToast.prototype, "variant", void 0);
-  __decorate$1j([
+  __decorate$1k([
       n()
   ], exports.LaToast.prototype, "title", void 0);
-  __decorate$1j([
+  __decorate$1k([
       n()
   ], exports.LaToast.prototype, "message", void 0);
-  __decorate$1j([
+  __decorate$1k([
       n({ type: Boolean, reflect: true })
   ], exports.LaToast.prototype, "open", void 0);
-  __decorate$1j([
+  __decorate$1k([
       n({ type: Number })
   ], exports.LaToast.prototype, "duration", void 0);
-  exports.LaToast = __decorate$1j([
+  exports.LaToast = __decorate$1k([
       t$2('la-toast')
   ], exports.LaToast);
 
-  var __decorate$1i = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1j = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -9040,20 +9045,20 @@
       }
     `,
   ];
-  __decorate$1i([
+  __decorate$1j([
       n({ type: Array })
   ], exports.LaVersionPicker.prototype, "versions", void 0);
-  __decorate$1i([
+  __decorate$1j([
       n()
   ], exports.LaVersionPicker.prototype, "active", void 0);
-  __decorate$1i([
+  __decorate$1j([
       r$1()
   ], exports.LaVersionPicker.prototype, "_phase", void 0);
-  exports.LaVersionPicker = __decorate$1i([
+  exports.LaVersionPicker = __decorate$1j([
       t$2('la-version-picker')
   ], exports.LaVersionPicker);
 
-  var __decorate$1h = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1i = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -9476,50 +9481,50 @@
       ppt: 'ppt.png', img: 'img.png', video: 'video.png', sound: 'sound.png',
       zip: 'zip.png', folder: 'folder.png', other: 'others.png',
   };
-  __decorate$1h([
+  __decorate$1i([
       n()
   ], exports.LaDocumentItem.prototype, "name", void 0);
-  __decorate$1h([
+  __decorate$1i([
       n()
   ], exports.LaDocumentItem.prototype, "association", void 0);
-  __decorate$1h([
+  __decorate$1i([
       n({ reflect: true })
   ], exports.LaDocumentItem.prototype, "status", void 0);
-  __decorate$1h([
+  __decorate$1i([
       n({ reflect: true })
   ], exports.LaDocumentItem.prototype, "variant", void 0);
-  __decorate$1h([
+  __decorate$1i([
       n({ attribute: 'file-type' })
   ], exports.LaDocumentItem.prototype, "fileType", void 0);
-  __decorate$1h([
+  __decorate$1i([
       n({ attribute: 'icon-base' })
   ], exports.LaDocumentItem.prototype, "iconBase", void 0);
-  __decorate$1h([
+  __decorate$1i([
       n()
   ], exports.LaDocumentItem.prototype, "error", void 0);
-  __decorate$1h([
+  __decorate$1i([
       n({ type: Boolean, attribute: 'non-interactive', reflect: true })
   ], exports.LaDocumentItem.prototype, "nonInteractive", void 0);
-  __decorate$1h([
+  __decorate$1i([
       n({ type: Boolean, reflect: true })
   ], exports.LaDocumentItem.prototype, "dismissible", void 0);
-  __decorate$1h([
+  __decorate$1i([
       n({ type: Boolean, attribute: 'show-pack-toggle' })
   ], exports.LaDocumentItem.prototype, "showPackToggle", void 0);
-  __decorate$1h([
+  __decorate$1i([
       n({ type: Boolean, attribute: 'in-default-pack', reflect: true })
   ], exports.LaDocumentItem.prototype, "inDefaultPack", void 0);
-  __decorate$1h([
+  __decorate$1i([
       n({ type: Boolean, reflect: true })
   ], exports.LaDocumentItem.prototype, "locked", void 0);
-  __decorate$1h([
+  __decorate$1i([
       r$1()
   ], exports.LaDocumentItem.prototype, "_iconFailed", void 0);
-  exports.LaDocumentItem = LaDocumentItem_1 = __decorate$1h([
+  exports.LaDocumentItem = LaDocumentItem_1 = __decorate$1i([
       t$2('la-document-item')
   ], exports.LaDocumentItem);
 
-  var __decorate$1g = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1h = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -9921,53 +9926,53 @@
       }
     `,
   ];
-  __decorate$1g([
+  __decorate$1h([
       n()
   ], exports.LaUploadBox.prototype, "label", void 0);
-  __decorate$1g([
+  __decorate$1h([
       n()
   ], exports.LaUploadBox.prototype, "hint", void 0);
-  __decorate$1g([
+  __decorate$1h([
       n()
   ], exports.LaUploadBox.prototype, "accept", void 0);
-  __decorate$1g([
+  __decorate$1h([
       n({ type: Number, attribute: 'max-size' })
   ], exports.LaUploadBox.prototype, "maxSize", void 0);
-  __decorate$1g([
+  __decorate$1h([
       n({ type: Boolean, reflect: true })
   ], exports.LaUploadBox.prototype, "compact", void 0);
-  __decorate$1g([
+  __decorate$1h([
       n({ type: Boolean, reflect: true })
   ], exports.LaUploadBox.prototype, "disabled", void 0);
-  __decorate$1g([
+  __decorate$1h([
       n({ type: Boolean, reflect: true })
   ], exports.LaUploadBox.prototype, "error", void 0);
-  __decorate$1g([
+  __decorate$1h([
       n({ type: Boolean, reflect: true })
   ], exports.LaUploadBox.prototype, "processing", void 0);
-  __decorate$1g([
+  __decorate$1h([
       n({ attribute: 'error-message' })
   ], exports.LaUploadBox.prototype, "errorMessage", void 0);
-  __decorate$1g([
+  __decorate$1h([
       n()
   ], exports.LaUploadBox.prototype, "prompt", void 0);
-  __decorate$1g([
+  __decorate$1h([
       n({ attribute: 'file-name' })
   ], exports.LaUploadBox.prototype, "fileName", void 0);
-  __decorate$1g([
+  __decorate$1h([
       n({ attribute: 'file-note' })
   ], exports.LaUploadBox.prototype, "fileNote", void 0);
-  __decorate$1g([
+  __decorate$1h([
       r$1()
   ], exports.LaUploadBox.prototype, "_file", void 0);
-  __decorate$1g([
+  __decorate$1h([
       r$1()
   ], exports.LaUploadBox.prototype, "_dragover", void 0);
-  exports.LaUploadBox = __decorate$1g([
+  exports.LaUploadBox = __decorate$1h([
       t$2('la-upload-box')
   ], exports.LaUploadBox);
 
-  var __decorate$1f = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1g = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -10069,17 +10074,17 @@
       }
     `,
   ];
-  __decorate$1f([
+  __decorate$1g([
       n({ type: Array })
   ], exports.LaFieldList.prototype, "fields", void 0);
-  __decorate$1f([
+  __decorate$1g([
       n({ reflect: true })
   ], exports.LaFieldList.prototype, "layout", void 0);
-  exports.LaFieldList = __decorate$1f([
+  exports.LaFieldList = __decorate$1g([
       t$2('la-field-list')
   ], exports.LaFieldList);
 
-  var __decorate$1e = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1f = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -10202,32 +10207,32 @@
       :host([checked]) .tick { display: inline-flex; }
     `,
   ];
-  __decorate$1e([
+  __decorate$1f([
       n()
   ], exports.LaMenuItem.prototype, "label", void 0);
-  __decorate$1e([
+  __decorate$1f([
       n()
   ], exports.LaMenuItem.prototype, "value", void 0);
-  __decorate$1e([
+  __decorate$1f([
       n()
   ], exports.LaMenuItem.prototype, "icon", void 0);
-  __decorate$1e([
+  __decorate$1f([
       n({ reflect: true })
   ], exports.LaMenuItem.prototype, "variant", void 0);
-  __decorate$1e([
+  __decorate$1f([
       n({ type: Boolean, reflect: true })
   ], exports.LaMenuItem.prototype, "disabled", void 0);
-  __decorate$1e([
+  __decorate$1f([
       n({ type: Boolean, reflect: true })
   ], exports.LaMenuItem.prototype, "checked", void 0);
-  __decorate$1e([
+  __decorate$1f([
       n({ type: Boolean, reflect: true })
   ], exports.LaMenuItem.prototype, "radio", void 0);
-  exports.LaMenuItem = __decorate$1e([
+  exports.LaMenuItem = __decorate$1f([
       t$2('la-menu-item')
   ], exports.LaMenuItem);
 
-  var __decorate$1d = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1e = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -10328,23 +10333,23 @@
       }
     `,
   ];
-  __decorate$1d([
+  __decorate$1e([
       n()
   ], exports.LaMenuToggle.prototype, "label", void 0);
-  __decorate$1d([
+  __decorate$1e([
       n()
   ], exports.LaMenuToggle.prototype, "value", void 0);
-  __decorate$1d([
+  __decorate$1e([
       n({ type: Boolean, reflect: true })
   ], exports.LaMenuToggle.prototype, "checked", void 0);
-  __decorate$1d([
+  __decorate$1e([
       n({ type: Boolean, reflect: true })
   ], exports.LaMenuToggle.prototype, "disabled", void 0);
-  exports.LaMenuToggle = __decorate$1d([
+  exports.LaMenuToggle = __decorate$1e([
       t$2('la-menu-toggle')
   ], exports.LaMenuToggle);
 
-  var __decorate$1c = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1d = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -10369,11 +10374,11 @@
       }
     `,
   ];
-  exports.LaMenuDivider = __decorate$1c([
+  exports.LaMenuDivider = __decorate$1d([
       t$2('la-menu-divider')
   ], exports.LaMenuDivider);
 
-  var __decorate$1b = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1c = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -10598,29 +10603,29 @@
       }
     `,
   ];
-  __decorate$1b([
+  __decorate$1c([
       n()
   ], exports.LaMenu.prototype, "label", void 0);
-  __decorate$1b([
+  __decorate$1c([
       n({ reflect: true })
   ], exports.LaMenu.prototype, "origin", void 0);
-  __decorate$1b([
+  __decorate$1c([
       n({ type: Boolean, reflect: true })
   ], exports.LaMenu.prototype, "open", void 0);
-  __decorate$1b([
+  __decorate$1c([
       e$2('.default-trigger')
   ], exports.LaMenu.prototype, "_defaultTrigger", void 0);
-  __decorate$1b([
+  __decorate$1c([
       e$2('slot[name="trigger"]')
   ], exports.LaMenu.prototype, "_triggerSlot", void 0);
-  __decorate$1b([
+  __decorate$1c([
       r$1()
   ], exports.LaMenu.prototype, "_phase", void 0);
-  exports.LaMenu = __decorate$1b([
+  exports.LaMenu = __decorate$1c([
       t$2('la-menu')
   ], exports.LaMenu);
 
-  var __decorate$1a = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1b = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -10970,32 +10975,32 @@
       }
     `,
   ];
-  __decorate$1a([
+  __decorate$1b([
       n({ type: Boolean, reflect: true })
   ], exports.LaModal.prototype, "open", void 0);
-  __decorate$1a([
+  __decorate$1b([
       n()
   ], exports.LaModal.prototype, "heading", void 0);
-  __decorate$1a([
+  __decorate$1b([
       n()
   ], exports.LaModal.prototype, "description", void 0);
-  __decorate$1a([
+  __decorate$1b([
       n({ reflect: true })
   ], exports.LaModal.prototype, "size", void 0);
-  __decorate$1a([
+  __decorate$1b([
       n({ reflect: true })
   ], exports.LaModal.prototype, "variant", void 0);
-  __decorate$1a([
+  __decorate$1b([
       n({ type: Boolean, reflect: true, attribute: 'no-fade' })
   ], exports.LaModal.prototype, "noFade", void 0);
-  __decorate$1a([
+  __decorate$1b([
       n({ type: Boolean, attribute: 'no-return-focus' })
   ], exports.LaModal.prototype, "noReturnFocus", void 0);
-  exports.LaModal = __decorate$1a([
+  exports.LaModal = __decorate$1b([
       t$2('la-modal')
   ], exports.LaModal);
 
-  var __decorate$19 = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$1a = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -11350,35 +11355,35 @@
       }
     `,
   ];
-  __decorate$19([
+  __decorate$1a([
       n({ type: Boolean, reflect: true })
   ], exports.LaDrawer.prototype, "open", void 0);
-  __decorate$19([
+  __decorate$1a([
       n({ reflect: true })
   ], exports.LaDrawer.prototype, "edge", void 0);
-  __decorate$19([
+  __decorate$1a([
       n()
   ], exports.LaDrawer.prototype, "size", void 0);
-  __decorate$19([
+  __decorate$1a([
       n()
   ], exports.LaDrawer.prototype, "heading", void 0);
-  __decorate$19([
+  __decorate$1a([
       n()
   ], exports.LaDrawer.prototype, "description", void 0);
-  __decorate$19([
+  __decorate$1a([
       n()
   ], exports.LaDrawer.prototype, "label", void 0);
-  __decorate$19([
+  __decorate$1a([
       n({ type: Boolean, attribute: 'backdrop-dismiss' })
   ], exports.LaDrawer.prototype, "backdropDismiss", void 0);
-  __decorate$19([
+  __decorate$1a([
       n({ type: Boolean, attribute: 'no-scroll-lock' })
   ], exports.LaDrawer.prototype, "noScrollLock", void 0);
-  exports.LaDrawer = __decorate$19([
+  exports.LaDrawer = __decorate$1a([
       t$2('la-drawer')
   ], exports.LaDrawer);
 
-  var __decorate$18 = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$19 = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -11683,17 +11688,17 @@
       }
     `,
   ];
-  __decorate$18([
+  __decorate$19([
       n({ reflect: true })
   ], exports.LaTab.prototype, "value", void 0);
-  __decorate$18([
+  __decorate$19([
       n({ type: Boolean, reflect: true })
   ], exports.LaTab.prototype, "active", void 0);
-  exports.LaTab = __decorate$18([
+  exports.LaTab = __decorate$19([
       t$2('la-tab')
   ], exports.LaTab);
 
-  var __decorate$17 = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$18 = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -11735,14 +11740,14 @@
       }
     `,
   ];
-  __decorate$17([
+  __decorate$18([
       n({ reflect: true })
   ], exports.LaTabPanel.prototype, "value", void 0);
-  exports.LaTabPanel = __decorate$17([
+  exports.LaTabPanel = __decorate$18([
       t$2('la-tab-panel')
   ], exports.LaTabPanel);
 
-  var __decorate$16 = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$17 = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -11956,6 +11961,14 @@
               tab.id = `la-tab-trigger-${tab.value}`;
           });
       }
+      /** Marks the panel area empty when nothing but whitespace is slotted. */
+      _onPanelsSlotChange(e) {
+          const slot = e.target;
+          const has = slot
+              .assignedNodes({ flatten: true })
+              .some((n) => n.nodeType === Node.ELEMENT_NODE || (n.textContent ?? '').trim() !== '');
+          slot.parentElement?.classList.toggle('is-empty', !has);
+      }
       render() {
           const orientation = this.variant === 'vertical' ? 'vertical' : 'horizontal';
           return b `
@@ -11969,8 +11982,8 @@
         <div class="indicator" part="indicator" aria-hidden="true"></div>
         <slot name="triggers"></slot>
       </div>
-      <div class="panels">
-        <slot></slot>
+      <div class="panels is-empty">
+        <slot @slotchange=${this._onPanelsSlotChange}></slot>
       </div>
     `;
       }
@@ -12103,25 +12116,33 @@
       :host([variant='vertical']) .panels {
         padding-top: 0;
       }
+
+      /* A tab list with no panels (a filter switching what the page below
+         shows) draws no panel area. Without this its empty 12px padding sat
+         under the rail, so the rail rode 6px high beside a row's other
+         controls. */
+      .panels.is-empty {
+        display: none;
+      }
     `,
   ];
-  __decorate$16([
+  __decorate$17([
       n({ reflect: true })
   ], exports.LaTabs.prototype, "active", void 0);
-  __decorate$16([
+  __decorate$17([
       n({ reflect: true })
   ], exports.LaTabs.prototype, "variant", void 0);
-  __decorate$16([
+  __decorate$17([
       n({ type: Boolean, reflect: true })
   ], exports.LaTabs.prototype, "block", void 0);
-  __decorate$16([
+  __decorate$17([
       n({ reflect: true })
   ], exports.LaTabs.prototype, "size", void 0);
-  exports.LaTabs = __decorate$16([
+  exports.LaTabs = __decorate$17([
       t$2('la-tabs')
   ], exports.LaTabs);
 
-  var __decorate$15 = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$16 = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -12250,14 +12271,14 @@
       }
     `,
   ];
-  __decorate$15([
+  __decorate$16([
       n({ type: Boolean, reflect: true })
   ], exports.LaTable.prototype, "flat", void 0);
-  exports.LaTable = __decorate$15([
+  exports.LaTable = __decorate$16([
       t$2('la-table')
   ], exports.LaTable);
 
-  var __decorate$14 = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$15 = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -12374,22 +12395,22 @@
       }
     `,
   ];
-  __decorate$14([
+  __decorate$15([
       n()
   ], exports.LaChip.prototype, "label", void 0);
-  __decorate$14([
+  __decorate$15([
       n({ attribute: 'prefix' })
   ], exports.LaChip.prototype, "prefixText", void 0);
-  __decorate$14([
+  __decorate$15([
       n()
   ], exports.LaChip.prototype, "value", void 0);
-  __decorate$14([
+  __decorate$15([
       n({ type: Boolean, reflect: true, converter: {
               fromAttribute: (v) => v !== 'false',
               toAttribute: (v) => (v ? '' : 'false'),
           } })
   ], exports.LaChip.prototype, "removable", void 0);
-  exports.LaChip = __decorate$14([
+  exports.LaChip = __decorate$15([
       t$2('la-chip')
   ], exports.LaChip);
 
@@ -12413,7 +12434,7 @@
    */
   const u=(e,s,t)=>{const r=new Map;for(let l=s;l<=t;l++)r.set(e[l],l);return r},c=e$1(class extends i$2{constructor(e){if(super(e),e.type!==t$1.CHILD)throw Error("repeat() can only be used in text expressions")}dt(e,s,t){let r;void 0===t?t=s:void 0!==s&&(r=s);const l=[],o=[];let i=0;for(const s of e)l[i]=r?r(s,i):i,o[i]=t(s,i),i++;return {values:o,keys:l}}render(e,s,t){return this.dt(e,s,t).values}update(s,[t,r,c]){const d=M(s),{values:p$1,keys:a}=this.dt(t,r,c);if(!Array.isArray(d))return this.ut=a,p$1;const h$1=this.ut??=[],v$1=[];let m,y,x=0,j=d.length-1,k=0,w=p$1.length-1;for(;x<=j&&k<=w;)if(null===d[x])x++;else if(null===d[j])j--;else if(h$1[x]===a[k])v$1[k]=u$1(d[x],p$1[k]),x++,k++;else if(h$1[j]===a[w])v$1[w]=u$1(d[j],p$1[w]),j--,w--;else if(h$1[x]===a[w])v$1[w]=u$1(d[x],p$1[w]),v(s,v$1[w+1],d[x]),x++,w--;else if(h$1[j]===a[k])v$1[k]=u$1(d[j],p$1[k]),v(s,d[x],d[j]),j--,k++;else if(void 0===m&&(m=u(a,k,w),y=u(h$1,x,j)),m.has(h$1[x]))if(m.has(h$1[j])){const e=y.get(a[k]),t=void 0!==e?d[e]:null;if(null===t){const e=v(s,d[x]);u$1(e,p$1[k]),v$1[k]=e;}else v$1[k]=u$1(t,p$1[k]),v(s,d[x],t),d[e]=null;k++;}else h(d[j]),j--;else h(d[x]),x++;for(;k<=w;){const e=v(s,v$1[w+1]);u$1(e,p$1[k]),v$1[k++]=e;}for(;x<=j;){const e=d[x++];null!==e&&h(e);}return this.ut=a,p(s,v$1),E}});
 
-  var __decorate$13 = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$14 = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -12559,26 +12580,26 @@
       @media (prefers-reduced-motion: reduce) { .pg { transition: none; } }
     `,
   ];
-  __decorate$13([
+  __decorate$14([
       n({ type: Number })
   ], exports.LaPagination.prototype, "total", void 0);
-  __decorate$13([
+  __decorate$14([
       n({ type: Number, attribute: 'page-size' })
   ], exports.LaPagination.prototype, "pageSize", void 0);
-  __decorate$13([
+  __decorate$14([
       n({ type: Number })
   ], exports.LaPagination.prototype, "page", void 0);
-  __decorate$13([
+  __decorate$14([
       n()
   ], exports.LaPagination.prototype, "noun", void 0);
-  __decorate$13([
+  __decorate$14([
       n({ type: Boolean, reflect: true })
   ], exports.LaPagination.prototype, "single", void 0);
-  exports.LaPagination = __decorate$13([
+  exports.LaPagination = __decorate$14([
       t$2('la-pagination')
   ], exports.LaPagination);
 
-  var __decorate$12 = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$13 = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -12752,38 +12773,38 @@
       @media (prefers-reduced-motion: reduce) { .tile { transition: none; } }
     `,
   ];
-  __decorate$12([
+  __decorate$13([
       n()
   ], exports.LaTile.prototype, "value", void 0);
-  __decorate$12([
+  __decorate$13([
       n()
   ], exports.LaTile.prototype, "label", void 0);
-  __decorate$12([
+  __decorate$13([
       n()
   ], exports.LaTile.prototype, "sublabel", void 0);
-  __decorate$12([
+  __decorate$13([
       n()
   ], exports.LaTile.prototype, "icon", void 0);
-  __decorate$12([
+  __decorate$13([
       n({ reflect: true })
   ], exports.LaTile.prototype, "hue", void 0);
-  __decorate$12([
+  __decorate$13([
       n({ type: Boolean, reflect: true })
   ], exports.LaTile.prototype, "pressed", void 0);
-  __decorate$12([
+  __decorate$13([
       n({ type: Boolean })
   ], exports.LaTile.prototype, "selectable", void 0);
-  __decorate$12([
+  __decorate$13([
       n({ type: Boolean, reflect: true })
   ], exports.LaTile.prototype, "quiet", void 0);
-  __decorate$12([
+  __decorate$13([
       n({ type: Boolean, reflect: true })
   ], exports.LaTile.prototype, "lean", void 0);
-  exports.LaTile = __decorate$12([
+  exports.LaTile = __decorate$13([
       t$2('la-tile')
   ], exports.LaTile);
 
-  var __decorate$11 = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$12 = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -12924,26 +12945,26 @@
       }
     `,
   ];
-  __decorate$11([
+  __decorate$12([
       n()
   ], exports.LaTileStrip.prototype, "value", void 0);
-  __decorate$11([
+  __decorate$12([
       n({ reflect: true })
   ], exports.LaTileStrip.prototype, "variant", void 0);
-  __decorate$11([
+  __decorate$12([
       n({ type: Number })
   ], exports.LaTileStrip.prototype, "columns", void 0);
-  __decorate$11([
+  __decorate$12([
       n({ reflect: true })
   ], exports.LaTileStrip.prototype, "selection", void 0);
-  __decorate$11([
+  __decorate$12([
       e$2('.grid')
   ], exports.LaTileStrip.prototype, "_grid", void 0);
-  exports.LaTileStrip = __decorate$11([
+  exports.LaTileStrip = __decorate$12([
       t$2('la-tile-strip')
   ], exports.LaTileStrip);
 
-  var __decorate$10 = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+  var __decorate$11 = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
       if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
       else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -13066,21 +13087,235 @@
       :host([area='ip'])          .mark { --_fill: var(--la-area-ip-fg);          --_tint: var(--la-area-ip-bg); }
     `,
   ];
-  __decorate$10([
+  __decorate$11([
       n({ reflect: true })
   ], exports.LaAreaIcon.prototype, "area", void 0);
-  __decorate$10([
+  __decorate$11([
       n({ reflect: true })
   ], exports.LaAreaIcon.prototype, "size", void 0);
-  __decorate$10([
+  __decorate$11([
       n()
   ], exports.LaAreaIcon.prototype, "icon", void 0);
-  __decorate$10([
+  __decorate$11([
       n()
   ], exports.LaAreaIcon.prototype, "label", void 0);
-  exports.LaAreaIcon = __decorate$10([
+  exports.LaAreaIcon = __decorate$11([
       t$2('la-area-icon')
   ], exports.LaAreaIcon);
+
+  var __decorate$10 = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+      var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+      if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+      else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+      return c > 3 && r && Object.defineProperty(target, key, r), r;
+  };
+  /**
+   * la-area-stack: several legal areas as overlapping la-area-icon marks, the
+   * first on top. For a line that stands for a set of areas, such as the areas
+   * left to set up, where a row of full-size icons would take a line of its own.
+   *
+   * Basis: Primer's AvatarStack (overlapping marks that spread out on hover)
+   * and Atlassian's AvatarGroup (a stack holds up to five, then a "+N" mark,
+   * and a label names the group). Marks are area icons rather than avatars,
+   * so each keeps its area's colours (rule/colour-keyed-to-state does not
+   * apply: an area's hue is identity).
+   *
+   * Decorative by default: the areas are almost always named in the text
+   * beside it. Give it a `label` when it stands alone and it becomes
+   * `role="img"` with that name.
+   *
+   * `entrance` slides the marks in one after another once, when the stack
+   * first renders. Neither basis documents an entrance; it is an open
+   * decision in components.md. Reduced motion turns it off.
+   *
+   * `arc` fans the marks along a gentle curve: each tilts away from the middle
+   * and sits a little lower the further out it is (asked for on PRO-361's
+   * setup row, 2 Dec 2026). Neither basis draws a stack on a curve; it is an
+   * open decision in components.md.
+   *
+   * Usage:
+   *   <la-area-stack areas="employment data ip"></la-area-stack>
+   *   <la-area-stack areas="employment,data,ip,fundraising,commercial,governance" max="4" size="xs"></la-area-stack>
+   *   <la-area-stack areas="data ip" label="Data Protection and Intellectual Property"></la-area-stack>
+   *
+   * @prop areas   - the areas, first on top: a space- or comma-separated list, or an array
+   * @prop size    - xs (28px) · sm (32px, default) · md (40px) · lg (48px), as la-area-icon
+   * @prop max     - most marks shown before a "+N" mark takes the last place (default 5)
+   * @prop label   - accessible name; unset or "" leaves the stack decorative
+   * @prop entrance - slide the marks in once on first render
+   * @prop arc     - fan the marks along a gentle curve
+   *
+   * @cssprop --la-area-stack-overlap - how far each mark tucks under the one before (default -8px; -10px md, -12px lg)
+   * @cssprop --la-area-stack-spread  - the overlap while the stack is hovered (default -2px); a host card can set
+   *                                     --la-area-stack-overlap on its own hover to spread it from there
+   * @cssprop --la-area-stack-arc     - with arc, how far each mark tilts per step from the middle (default 6deg)
+   */
+  exports.LaAreaStack = class LaAreaStack extends i$3 {
+      constructor() {
+          super(...arguments);
+          /** The areas, first on top. A space- or comma-separated list, or an array. */
+          this.areas = [];
+          this.size = 'sm';
+          /** Most marks shown. Past it, a "+N" mark takes the last place. */
+          this.max = 5;
+          /** Accessible name. Left unset or "", the stack is decorative. */
+          this.label = '';
+          /** Slide the marks in once, on first render. */
+          this.entrance = false;
+          /** Fan the marks along a gentle curve. */
+          this.arc = false;
+          /** The entrance plays once; a re-render (new areas, a resize) does not
+           *  replay it. */
+          this._entered = false;
+      }
+      firstUpdated() {
+          if (!this.entrance)
+              return;
+          const last = this.renderRoot.querySelector('.item:last-child');
+          const done = () => {
+              this._entered = true;
+              this.requestUpdate();
+          };
+          if (!last)
+              return done();
+          last.addEventListener('animationend', done, { once: true });
+          // A hidden tab or reduced motion never fires animationend.
+          setTimeout(done, 1500);
+      }
+      render() {
+          const list = Array.isArray(this.areas) ? this.areas : [];
+          const cap = Math.max(1, this.max || 5);
+          const over = list.length > cap;
+          const shown = over ? list.slice(0, cap - 1) : list;
+          const rest = list.length - shown.length;
+          const entering = this.entrance && !this._entered ? ' is-entering' : '';
+          const named = this.label.trim() !== '';
+          const n = shown.length + (over ? 1 : 0);
+          const mid = (n - 1) / 2;
+          const at = (i) => this.arc ? `;--o:${i - mid};--oa:${Math.abs(i - mid)}` : '';
+          return b `<span
+      class="stack"
+      role=${named ? 'img' : A}
+      aria-label=${named ? this.label : A}
+      aria-hidden=${named ? A : 'true'}
+    >
+      ${shown.map((a, i) => b `<span
+          class="item${entering}"
+          style="--i:${i};z-index:${n - i}${at(i)}"
+          ><la-area-icon area=${a} size=${this.size}></la-area-icon
+        ></span>`)}
+      ${over
+            ? b `<span
+            class="item${entering}"
+            style="--i:${shown.length};z-index:1${at(shown.length)}"
+            ><span class="more">+${rest}</span></span
+          >`
+            : A}
+    </span>`;
+      }
+  };
+  exports.LaAreaStack.styles = [
+      tokens,
+      i$6 `
+      :host {
+        display: inline-flex;
+        flex: none;
+        vertical-align: middle;
+        line-height: 1;
+        --_overlap: var(--la-area-stack-overlap, -8px);
+        --_radius: var(--la-radius-md);
+        --_size: 32px;
+      }
+      :host([size='xs']) { --_radius: var(--la-radius-sm); --_size: 28px; }
+      :host([size='md']) { --_overlap: var(--la-area-stack-overlap, -10px); --_size: 40px; }
+      :host([size='lg']) { --_overlap: var(--la-area-stack-overlap, -12px); --_radius: var(--la-radius-lg); --_size: 48px; }
+      :host(:hover) { --_overlap: var(--la-area-stack-spread, -2px); }
+
+      .stack {
+        display: inline-flex;
+        align-items: center;
+      }
+
+      /* A ring in the page colour parts each mark from the one under it, as
+         Primer's and Atlassian's stacks do. */
+      .item {
+        position: relative;
+        display: inline-flex;
+        border-radius: var(--_radius);
+        box-shadow: 0 0 0 2px var(--la-color-bg);
+        transition: margin var(--dur-base) var(--ease-out);
+      }
+      .item + .item { margin-left: var(--_overlap); }
+
+      /* The arc: --o is a mark's place from the middle (negative to the
+         left), --oa how far that is either way. Tilted about its foot, so the
+         marks fan out like a held hand of cards. */
+      :host([arc]) .stack { padding: 3px 4px 0; }
+      :host([arc]) .item {
+        transform-origin: 50% 100%;
+        transform: rotate(calc(var(--o, 0) * var(--la-area-stack-arc, 6deg)))
+          translateY(calc(var(--oa, 0) * 2px));
+        transition: margin var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+      }
+
+      .more {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        width: var(--_size);
+        height: var(--_size);
+        border-radius: var(--_radius);
+        background: var(--la-color-bg-muted);
+        color: var(--la-color-text-secondary);
+        font-family: var(--la-font-family);
+        font-size: var(--la-font-size-xs);
+        font-weight: var(--la-font-weight-medium);
+      }
+
+      :host([entrance]) .item.is-entering {
+        animation: la-area-stack-in var(--dur-page) var(--ease-spring) backwards;
+        animation-delay: calc(200ms + var(--i) * 90ms);
+      }
+      @keyframes la-area-stack-in {
+        from {
+          opacity: 0;
+          transform: translateX(-14px) scale(0.85);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .item { transition: none; }
+        :host([entrance]) .item.is-entering { animation: none; }
+      }
+    `,
+  ];
+  __decorate$10([
+      n({
+          converter: {
+              fromAttribute: (v) => (v ?? '').split(/[\s,]+/).filter(Boolean),
+              toAttribute: (v) => v.join(' '),
+          },
+      })
+  ], exports.LaAreaStack.prototype, "areas", void 0);
+  __decorate$10([
+      n({ reflect: true })
+  ], exports.LaAreaStack.prototype, "size", void 0);
+  __decorate$10([
+      n({ type: Number })
+  ], exports.LaAreaStack.prototype, "max", void 0);
+  __decorate$10([
+      n()
+  ], exports.LaAreaStack.prototype, "label", void 0);
+  __decorate$10([
+      n({ type: Boolean, reflect: true })
+  ], exports.LaAreaStack.prototype, "entrance", void 0);
+  __decorate$10([
+      n({ type: Boolean, reflect: true })
+  ], exports.LaAreaStack.prototype, "arc", void 0);
+  exports.LaAreaStack = __decorate$10([
+      t$2('la-area-stack')
+  ], exports.LaAreaStack);
 
   var __decorate$$ = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
       var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
@@ -19586,6 +19821,15 @@
           this.checklistTitle = 'Getting Started';
           /** One line under the heading — what finishing the list buys them. */
           this.checklistSub = '';
+          /**
+           * Label for one primary button at the foot of the checklist card, such as
+           * "Continue setup". Empty, the card has no button and the steps are the
+           * only way in. The button stays whether the card is open or folded, so a
+           * folded card is still one click from the next step. Clicking it fires
+           * `la-checklist-action`; the host decides where it goes. The collapsed rail
+           * keeps only the count.
+           */
+          this.checklistAction = '';
           this._snapped = false;
           this._userMenuOpen = false;
           this._userMenuClosing = false;
@@ -19647,6 +19891,10 @@
               bubbles: true,
               composed: true,
           }));
+      }
+      /** The card's primary button was pressed. The host decides where it goes. */
+      _actionClicked() {
+          this.dispatchEvent(new CustomEvent('la-checklist-action', { bubbles: true, composed: true }));
       }
       disconnectedCallback() {
           super.disconnectedCallback();
@@ -19971,6 +20219,22 @@
             </div>
           </div>
         </div>
+
+        ${this.checklistAction
+            ? b `
+              <div class="checklist-action">
+                <la-button
+                  variant="primary"
+                  size="sm"
+                  block
+                  @click=${() => this._actionClicked()}
+                >
+                  ${this.checklistAction}
+                  <i class="ph ph-arrow-right" slot="icon-right" aria-hidden="true"></i>
+                </la-button>
+              </div>
+            `
+            : A}
       </div>
     `;
       }
@@ -21021,6 +21285,15 @@
         transition: transform var(--dur-base) var(--ease-out);
       }
 
+      /* One primary button at the foot of the card. It sits outside the
+         folding body so a folded card still offers the next step. */
+      .checklist-action {
+        padding: 0 10px 10px;
+      }
+      .checklist:not(.is-open) .checklist-action {
+        padding-top: 2px;
+      }
+
       /* Collapsed rail — glyph and count, nothing else. */
       .checklist-mini {
         display: flex;
@@ -21323,6 +21596,9 @@
   __decorate$F([
       n({ attribute: 'checklist-sub' })
   ], exports.LaSidebar.prototype, "checklistSub", void 0);
+  __decorate$F([
+      n({ attribute: 'checklist-action' })
+  ], exports.LaSidebar.prototype, "checklistAction", void 0);
   __decorate$F([
       r$1()
   ], exports.LaSidebar.prototype, "_snapped", void 0);

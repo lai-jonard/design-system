@@ -313,6 +313,30 @@
 <td><code>boolean</code></td>
 <td>Shows the search trigger (input-styled ⌘K affordance) above the nav. Clicking it — or pressing ⌘K / Ctrl+K anywhere on the page — dispatches <code>la-search-trigger</code>.</td>
 </tr>
+<tr>
+<td><code>checklist</code></td>
+<td>— (property only)</td>
+<td><code>ChecklistStep[]</code></td>
+<td>Setup checklist pinned above the footer. Each step: <code>{ id, label, sub?, done? }</code>. Empty, nothing renders; the card retires once every step is done.</td>
+</tr>
+<tr>
+<td><code>checklistTitle</code></td>
+<td><code>checklist-title</code></td>
+<td><code>string</code></td>
+<td>Heading on the checklist card. Default <code>Getting Started</code>.</td>
+</tr>
+<tr>
+<td><code>checklistSub</code></td>
+<td><code>checklist-sub</code></td>
+<td><code>string</code></td>
+<td>One line under the heading.</td>
+</tr>
+<tr>
+<td><code>checklistAction</code></td>
+<td><code>checklist-action</code></td>
+<td><code>string</code></td>
+<td>Label for one primary button at the foot of the checklist card, such as <code>Continue setup</code>. It stays whether the card is open or folded; the collapsed rail keeps only the count. Empty, no button. Added 2 December 2026 (PRO-361).</td>
+</tr>
 </tbody>
 </table>
 <hr>
@@ -320,6 +344,8 @@
 <ul>
 <li><code>la-nav-change</code> — detail <code>{ area, subtab }</code>. Fired when a nav item or sub-tab is clicked. The event bubbles up to <code>la-app-shell</code>; listen there to update UI state.</li>
 <li><code>la-search-trigger</code> — no detail. Fired when the search trigger is clicked or ⌘K / Ctrl+K is pressed while <code>show-search</code> is on. Wire it to the Global Search surface.</li>
+<li><code>la-checklist-step</code> — detail <code>{ id }</code>. Fired when a pending checklist step is clicked. The host decides where it goes.</li>
+<li><code>la-checklist-action</code> — no detail. Fired when the checklist's <code>checklist-action</code> button is clicked. The host decides where it goes.</li>
 </ul>
 <hr>
 <h2 id="custom-nav-platform-sweep">Custom nav (platform-sweep)</h2>
@@ -330,6 +356,10 @@ Fundraising sub-tabs · LawVault · Company Manual · Upcoming Deadlines with qu
 Design source: the &quot;Sidebar Nav — Final&quot; section on the Global Search page of the
 Release 7.1 Figma file. The founder prototypes keep the default nav — omitting <code>items</code>
 changes nothing.</p>
+<hr>
+<h2 id="checklist-action">Checklist action</h2>
+<p><code>checklist-action</code> (2 December 2026) adds one primary <code>la-button</code> (<code>sm</code>, full width, trailing arrow) at the foot of the setup checklist card. It sits outside the folding body, so a folded card is still one click from the next step. One primary, never one per step, follows Polaris's one primary button per section. No system found documents a button on a setup checklist, or one kept on a folded card: both are design's own call from the PRO-361 launch dashboard, <strong>open for Jonard</strong>, not a standard yet. Draft: <code>dev/docs-drafts/la-sidebar-checklist.html</code>.</p>
+<p><strong>Open, for Jonard:</strong> the checklist's progress bar is drawn by hand in green (<code>--la-color-resolved</code>), while <code>rule/green-on-a-check</code> keeps a bar that sums up steps neutral, and <code>la-progress</code> already names this bar as one to move onto it. Done steps are also struck through. Neither is changed here.</p>
 <hr>
 <h2 id="docs">Docs</h2>
 <p><a href="../../components/la-sidebar.html"><code>docs-src/components/la-sidebar.html</code></a> — clickable reference with collapsed and expanded states.</p>

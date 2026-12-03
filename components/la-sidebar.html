@@ -376,6 +376,19 @@ done rather than sitting there as a permanent trophy.</td>
           <td>One line under the heading — what finishing the list buys them.</td>
         </tr>
       
+        <tr>
+          <td>checklistAction</td>
+          <td><span class="default">checklist-action</span></td>
+          <td><span class="type">string</span></td>
+          <td><span class="default">&#39;&#39;</span></td>
+          <td>Label for one primary button at the foot of the checklist card, such as
+"Continue setup". Empty, the card has no button and the steps are the
+only way in. The button stays whether the card is open or folded, so a
+folded card is still one click from the next step. Clicking it fires
+`la-checklist-action`; the host decides where it goes. The collapsed rail
+keeps only the count.</td>
+        </tr>
+      
     </tbody>
   </table>
 </div>
@@ -395,6 +408,12 @@ done rather than sitting there as a permanent trophy.</td>
       
         <tr>
           <td>la-checklist-step</td>
+          <td><span class="type">CustomEvent</span></td>
+          <td>—</td>
+        </tr>
+      
+        <tr>
+          <td>la-checklist-action</td>
           <td><span class="type">CustomEvent</span></td>
           <td>—</td>
         </tr>
