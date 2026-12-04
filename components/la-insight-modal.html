@@ -54,6 +54,10 @@
     
       <a href="#anatomy" class="docs-nav-item" data-nav-id="anatomy">Anatomy</a>
     
+      <a href="#what-to-do" class="docs-nav-item" data-nav-id="what-to-do">What to do</a>
+    
+      <a href="#standard" class="docs-nav-item" data-nav-id="standard">Standard states</a>
+    
       <a href="#controls" class="docs-nav-item" data-nav-id="controls">Controls</a>
     
       <a href="#snapshots" class="docs-nav-item" data-nav-id="snapshots">Snapshots</a>
@@ -67,6 +71,10 @@
       <a href="#css-tokens" class="docs-nav-item" data-nav-id="css-tokens">CSS tokens</a>
     
       <a href="#notes" class="docs-nav-item" data-nav-id="notes">Notes</a>
+    
+      <a href="#history" class="docs-nav-item" data-nav-id="history">Version history</a>
+    
+      <a href="#carry-back" class="docs-nav-item" data-nav-id="carry-back">What we left behind</a>
     
   </div>
   
@@ -95,15 +103,37 @@
 
 <div class="preview-header" id="overview">
 <h1>la-insight-modal</h1>
-<p>The detail and action surface for a single insight. <code style="font-family:monospace;font-size:11px;">la-insight-card</code> surfaces an issue at a glance; this modal takes over when the user wants the full story — explanation, all dates, entity context, source document, related insights, and the resolution action. Rendered as a fixed-position backdrop with a scrollable panel. Dismissable via close button, backdrop click, or the Dismiss footer button.</p>
-<p style="margin-top:8px;">Two resolution mechanics driven by <code style="font-family:monospace;font-size:11px;">action-type</code>: <strong>confirm</strong> (synchronous "Mark as complete" — for obligations the system cannot verify) and <strong>upload</strong> (inline <code style="font-family:monospace;font-size:11px;">la-upload</code> zone — for document issue and missing document insights).</p>
-<p style="margin-top:8px;">A <strong>grouped mode</strong> activates when the <code style="font-family:monospace;font-size:11px;">subItems</code> prop is set — for the same obligation applying to multiple entities (e.g. three unsigned employment contracts). An entity tab strip renders below the header; each tab carries its own resolution state. The group resolves when all tabs are resolved.</p>
+<p>The full insight, opened from any <code style="font-family:monospace;font-size:11px;">la-insight-card</code>. Two columns: the story on the left (what it is, why it matters, what to do), the facts on the right (area, jurisdiction, where we looked, the law, the deadline). The footer holds Flag as incorrect and one button, named for what it does. Redrawn 4 Dec 2026 from the insight popup in the US onboarding prototype (AJ’s layout, on the design system’s tokens). Approved by Jonard on 4 Dec 2026 (decision 214).</p>
+<p style="margin-top:8px;">This layout is the standard: <code style="font-family:monospace;font-size:11px;">layout</code> now defaults to <code style="font-family:monospace;font-size:11px;">rail</code>. <code style="font-family:monospace;font-size:11px;">layout="stacked"</code> and <strong>grouped mode</strong> (<code style="font-family:monospace;font-size:11px;">subItems</code>, the same obligation across several entities) keep the earlier single-column body and footer, documented further down.</p>
 </div>
 
 <!-- ── Anatomy ───────────────────────────────────────────────────── -->
 <div class="preview-header" id="anatomy" style="margin-top:8px;">
 <h1>Anatomy</h1>
-<p>Visual regions of the rendered panel. The backdrop is a fixed-position overlay — the sections below describe the floating panel inside it.</p>
+<p>The story scrolls; the rail and the footer stay put. Below 720px the rail stacks under the story.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:12px;font-size:13px;line-height:1.55;color:var(--la-color-text-secondary);">
+<div><strong style="color:var(--la-color-text);">Story (left)</strong>
+<ol style="margin:6px 0 0;padding-left:18px;">
+<li><strong>Pills.</strong> Priority, tinted with its glyph as on the card, then timing read from the deadline (“Due in 12 days”, “Overdue by 12 days”). How soon carries the colour, on the pill and in the wash.</li>
+<li><strong>Title.</strong> The same words as on the card.</li>
+<li><strong>Why this matters.</strong> The reason, then the consequence. Issues list only when there are two or more.</li>
+<li><strong>What to do.</strong> One recommended tile with upload under it, a band, or the three signing choices.</li>
+</ol></div>
+<div><strong style="color:var(--la-color-text);">Rail (right)</strong>
+<ol style="margin:6px 0 0;padding-left:18px;">
+<li><strong>Close.</strong></li>
+<li><strong>Legal area.</strong></li>
+<li><strong>Jurisdiction.</strong> US companies only: Federal, then states, then cities (PRO-355). Three show; five or more fold to “+N more”.</li>
+<li><strong>Where we looked.</strong></li>
+<li><strong>Applicable law.</strong></li>
+<li><strong>Deadline.</strong></li>
+</ol></div>
+<div><strong style="color:var(--la-color-text);">Footer</strong>
+<ol style="margin:6px 0 0;padding-left:18px;">
+<li><strong>Flag as incorrect,</strong> left. Opens a small panel: a reason and an optional note.</li>
+<li><strong>The one button,</strong> right: Start playbook, Create document, Sign document, Continue, or Mark as done.</li>
+</ol></div>
+</div>
 </div>
 <div class="preview-group">
 <div class="preview-frame" style="display:block;padding:24px;overflow:visible;">
@@ -111,13 +141,53 @@
 
 <la-insight-modal
   id="modal-anatomy"
-  severity="urgent"
-  source-type="legal"
-  headline="Sign Jane Lee's employment contract"
-  reason="Jane Lee's employment contract has not been signed. An unsigned contract creates legal exposure — it is unenforceable and a standard investor due diligence item."
-  guidance="Upload a countersigned copy. The system will verify the signature and resolve this issue."
-  action-type="confirm"
 ></la-insight-modal>
+</div>
+</div>
+
+<!-- ── What to do ───────────────────────────────────────────────── -->
+<div class="preview-header" id="what-to-do" style="margin-top:8px;">
+<h1>What to do</h1>
+<p>The insight’s tracker category (1 to 7, PRO-202) picks what the section shows and what the one button says. Without a category the modal reads it from the data: a recommendation or playbook gives the tile, an upload resolution gives the drop zone, guidance gives the band.</p>
+</div>
+<div class="preview-group">
+<div class="preview-frame" style="padding:0;overflow:auto;">
+<table style="width:100%;border-collapse:collapse;font-size:13px;">
+<thead><tr style="border-bottom:1px solid var(--la-color-border-light);">
+  <th style="padding:10px 16px;text-align:left;font-weight:600;">Category</th>
+  <th style="padding:10px 16px;text-align:left;font-weight:600;">What to do shows</th>
+  <th style="padding:10px 16px;text-align:left;font-weight:600;">The button</th>
+</tr></thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--la-color-border-light);"><td style="padding:10px 16px;font-weight:500;white-space:nowrap;">1 · Upcoming filings</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);">A band: the monthly-sync note</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);">Mark as done</td></tr>
+<tr style="border-bottom:1px solid var(--la-color-border-light);"><td style="padding:10px 16px;font-weight:500;white-space:nowrap;">2 · Register data obligations</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);">The tile, then upload</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);">Create document, or Start playbook</td></tr>
+<tr style="border-bottom:1px solid var(--la-color-border-light);"><td style="padding:10px 16px;font-weight:500;white-space:nowrap;">3 · Missing documents and policies</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);">The tile, then upload</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);">Create document, or Start playbook</td></tr>
+<tr style="border-bottom:1px solid var(--la-color-border-light);"><td style="padding:10px 16px;font-weight:500;white-space:nowrap;">4 · Contract and probation</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);">A band: the do-it-your-way note</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);">Mark as done</td></tr>
+<tr style="border-bottom:1px solid var(--la-color-border-light);"><td style="padding:10px 16px;font-weight:500;white-space:nowrap;">5 · Out-of-date contracts</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);">The tile, then upload</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);">Create document, or Start playbook</td></tr>
+<tr style="border-bottom:1px solid var(--la-color-border-light);"><td style="padding:10px 16px;font-weight:500;white-space:nowrap;">6 · Unsigned documents</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);">Three choices: sign, create, or upload</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);">Sign document, Create document, Continue</td></tr>
+<tr style="border-bottom:1px solid var(--la-color-border-light);"><td style="padding:10px 16px;font-weight:500;white-space:nowrap;">7 · Document and clause risk</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);">The issues, the tile, then upload</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);">Create document, or Start playbook</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<p style="font-size:13px;color:var(--la-color-text-secondary);margin:12px 0 0;">Once a tile is started the button reads Continue document or Continue playbook, and the tile says In progress. Categories 2, 3, 5 and 7 never offer Mark as done: with no tile, upload is the way.</p>
+
+<!-- ── Standard states ──────────────────────────────────────────── -->
+<div class="preview-header" id="standard" style="margin-top:8px;">
+<h1>Standard states</h1>
+<p>The redrawn layout, one button per case. Flagging and marking done work inside each.</p>
+</div>
+<div class="preview-group">
+<div class="preview-frame" style="display:block;padding:24px;overflow:visible;">
+<div style="display:flex;flex-wrap:wrap;gap:10px;" id="std-buttons">
+  <la-button data-std="us" variant="secondary" size="sm">US: jurisdictions, a band</la-button>
+  <la-button data-std="tile" variant="secondary" size="sm">Playbook tile and upload</la-button>
+  <la-button data-std="overdue" variant="secondary" size="sm">Overdue, document in progress</la-button>
+  <la-button data-std="sign" variant="secondary" size="sm">Unsigned: three choices</la-button>
+  <la-button data-std="many" variant="secondary" size="sm">Several issues, six jurisdictions</la-button>
+  <la-button data-std="ro" variant="secondary" size="sm">Read-only</la-button>
+</div>
+<la-insight-modal id="modal-std"></la-insight-modal>
 </div>
 </div>
 
@@ -397,6 +467,66 @@ modal.subItems = [
 </tr></thead>
 <tbody>
 <tr style="border-bottom:1px solid var(--la-color-border-light);">
+  <td style="padding:10px 16px;font-family:monospace;font-size:11px;">priority</td>
+  <td style="padding:10px 16px;color:var(--la-color-text-secondary);">'urgent' | 'high' | 'medium' | 'low' | ''</td>
+  <td style="padding:10px 16px;color:var(--la-color-text-muted);">''</td>
+  <td style="padding:10px 16px;color:var(--la-color-text-secondary);">The first pill, as “High priority”. Unset, status-label or severity words it as before.</td>
+</tr>
+<tr style="border-bottom:1px solid var(--la-color-border-light);">
+  <td style="padding:10px 16px;font-family:monospace;font-size:11px;">category</td>
+  <td style="padding:10px 16px;color:var(--la-color-text-secondary);">number (1 to 7)</td>
+  <td style="padding:10px 16px;color:var(--la-color-text-muted);">0</td>
+  <td style="padding:10px 16px;color:var(--la-color-text-secondary);">The tracker category. Picks What to do and the button; 0 reads them from the data.</td>
+</tr>
+<tr style="border-bottom:1px solid var(--la-color-border-light);">
+  <td style="padding:10px 16px;font-family:monospace;font-size:11px;">recommendation</td>
+  <td style="padding:10px 16px;color:var(--la-color-text-secondary);">{kind, title, line, steps, image, id, started}</td>
+  <td style="padding:10px 16px;color:var(--la-color-text-muted);">—</td>
+  <td style="padding:10px 16px;color:var(--la-color-text-secondary);">The recommended tile: a playbook to start or a document to create. The button sends la-insight-resolution with its id.</td>
+</tr>
+<tr style="border-bottom:1px solid var(--la-color-border-light);">
+  <td style="padding:10px 16px;font-family:monospace;font-size:11px;">sign</td>
+  <td style="padding:10px 16px;color:var(--la-color-text-secondary);">{doc, line, create}</td>
+  <td style="padding:10px 16px;color:var(--la-color-text-muted);">—</td>
+  <td style="padding:10px 16px;color:var(--la-color-text-secondary);">Category 6: sign what is on file, create a new one, or upload a signed copy.</td>
+</tr>
+<tr style="border-bottom:1px solid var(--la-color-border-light);">
+  <td style="padding:10px 16px;font-family:monospace;font-size:11px;">jurisdictions</td>
+  <td style="padding:10px 16px;color:var(--la-color-text-secondary);">{level, name, code, state}[]</td>
+  <td style="padding:10px 16px;color:var(--la-color-text-muted);">[]</td>
+  <td style="padding:10px 16px;color:var(--la-color-text-secondary);">A US insight’s levels of law, in the rail. Sorted Federal, states, cities. A UK insight sets none.</td>
+</tr>
+<tr style="border-bottom:1px solid var(--la-color-border-light);">
+  <td style="padding:10px 16px;font-family:monospace;font-size:11px;">band-text</td>
+  <td style="padding:10px 16px;color:var(--la-color-text-secondary);">string</td>
+  <td style="padding:10px 16px;color:var(--la-color-text-muted);">''</td>
+  <td style="padding:10px 16px;color:var(--la-color-text-secondary);">Replaces the default line in a category 1 or 4 band.</td>
+</tr>
+<tr style="border-bottom:1px solid var(--la-color-border-light);">
+  <td style="padding:10px 16px;font-family:monospace;font-size:11px;">upload-text</td>
+  <td style="padding:10px 16px;color:var(--la-color-text-secondary);">string</td>
+  <td style="padding:10px 16px;color:var(--la-color-text-muted);">''</td>
+  <td style="padding:10px 16px;color:var(--la-color-text-secondary);">The line above the drop zone.</td>
+</tr>
+<tr style="border-bottom:1px solid var(--la-color-border-light);">
+  <td style="padding:10px 16px;font-family:monospace;font-size:11px;">guidance-icon</td>
+  <td style="padding:10px 16px;color:var(--la-color-text-secondary);">string</td>
+  <td style="padding:10px 16px;color:var(--la-color-text-muted);">''</td>
+  <td style="padding:10px 16px;color:var(--la-color-text-secondary);">The band’s glyph when guidance is the what-to-do.</td>
+</tr>
+<tr style="border-bottom:1px solid var(--la-color-border-light);">
+  <td style="padding:10px 16px;font-family:monospace;font-size:11px;">flagReasons</td>
+  <td style="padding:10px 16px;color:var(--la-color-text-secondary);">{id, label}[]</td>
+  <td style="padding:10px 16px;color:var(--la-color-text-muted);">six defaults</td>
+  <td style="padding:10px 16px;color:var(--la-color-text-secondary);">The reasons Flag as incorrect offers.</td>
+</tr>
+<tr style="border-bottom:1px solid var(--la-color-border-light);">
+  <td style="padding:10px 16px;font-family:monospace;font-size:11px;">no-flag</td>
+  <td style="padding:10px 16px;color:var(--la-color-text-secondary);">boolean</td>
+  <td style="padding:10px 16px;color:var(--la-color-text-muted);">false</td>
+  <td style="padding:10px 16px;color:var(--la-color-text-secondary);">Leaves Flag as incorrect out of the footer.</td>
+</tr>
+<tr style="border-bottom:1px solid var(--la-color-border-light);">
   <td style="padding:10px 16px;font-family:monospace;font-size:11px;">open</td>
   <td style="padding:10px 16px;color:var(--la-color-text-secondary);">boolean</td>
   <td style="padding:10px 16px;color:var(--la-color-text-muted);">false</td>
@@ -501,6 +631,11 @@ modal.subItems = [
   <th style="padding:10px 16px;text-align:left;font-weight:600;">When</th>
 </tr></thead>
 <tbody>
+<tr style="border-bottom:1px solid var(--la-color-border-light);">
+  <td style="padding:10px 16px;font-family:monospace;font-size:11px;">la-insight-flagged</td>
+  <td style="padding:10px 16px;color:var(--la-color-text-secondary);">{headline, reason: {id, label}, note}</td>
+  <td style="padding:10px 16px;color:var(--la-color-text-secondary);">Flag as incorrect is confirmed. The modal turns to its closing page.</td>
+</tr>
 <tr style="border-bottom:1px solid var(--la-color-border-light);">
   <td style="padding:10px 16px;font-family:monospace;font-size:11px;">la-insight-close</td>
   <td style="padding:10px 16px;color:var(--la-color-text-secondary);">—</td>
@@ -720,6 +855,69 @@ interface GroupSubItem {
 </div>
 
 
+<div class="preview-header" id="history" style="margin-top:8px;">
+<h1>Version history</h1>
+<p>Four versions so far. Each card shows the modal as it was, what changed, and why.</p>
+</div>
+<style>
+.vh{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:16px;margin:16px 0 8px}
+.vh-v{background:var(--la-color-bg,#fff);border:1px solid var(--la-color-border-light,#e6e8ee);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.vh-v.is-now{border-color:var(--la-color-primary,#3b4cca);box-shadow:0 0 0 1px var(--la-color-primary,#3b4cca)}
+.vh-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.vh-h b{font-size:15px;color:var(--la-color-text,#1f2430)}
+.vh-h span{font-size:12px;color:var(--la-color-text-secondary,#5b6272)}
+.vh-shot{background:#eef0f4;border-radius:8px;padding:12px;display:flex;align-items:flex-start;justify-content:center;height:300px;overflow:hidden}
+.vh-shot img{max-width:100%;max-height:100%;object-fit:contain;object-position:top;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.vh-v h4{margin:4px 0 0;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--la-color-text-secondary,#5b6272);font-weight:600}
+.vh-v p,.vh-v li{font-size:13px;line-height:1.5;color:var(--la-color-text,#1f2430);margin:0}
+.vh-v ul{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:4px}
+.vh-v .vh-src{font-size:11px;color:var(--la-color-text-secondary,#5b6272);margin-top:auto}
+.vh-chip{display:inline-block;font-size:11px;font-weight:600;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.vh-chip.kept{background:#e3f4ea;color:#1c6b3c}
+.vh-chip.moved{background:#e6ebff;color:#2c3da8}
+.vh-chip.dropped{background:#eceef2;color:#4b5263}
+.vh-chip.look{background:#fdf0d2;color:#8a5a00}
+.vh-legend{font-size:13px;color:var(--la-color-text-secondary,#5b6272);margin:8px 0;line-height:1.9}
+</style>
+<div class="vh">
+<div class="vh-v">
+<div class="vh-h"><b>Version 1</b><span>23 Apr 2026</span></div>
+<a class="vh-shot" href="../assets/history/insight-modal-v1.webp" target="_blank" rel="noopener" title="Open full size"><img src="../assets/history/insight-modal-v1.webp" alt="Version 1: one column with why this matters, what to do and linked documents" loading="lazy"></a>
+<h4>What changed</h4><ul><li>One column: severity, headline, who and when, Why this matters, What to do.</li><li>Linked documents, each with its status (missing, processing, ready).</li><li>Dismiss and Mark resolved.</li></ul>
+<h4>Why</h4><p>The first shipped modal: explain the insight and let the founder close it.</p>
+<p class="vh-src">Commit 96533c2, “Ship Stage 1 sprints”.</p>
+</div><div class="vh-v">
+<div class="vh-h"><b>Version 2</b><span>May to Jun 2026</span></div>
+<a class="vh-shot" href="../assets/history/insight-modal-v2.webp" target="_blank" rel="noopener" title="Open full size"><img src="../assets/history/insight-modal-v2.webp" alt="Version 2: one column with a source tag, why this matters and what to do" loading="lazy"></a>
+<h4>What changed</h4><ul><li>A source tag: Legal or Best practice.</li><li>Several dates, related insights, a source document.</li><li>Upload inside the modal, with processing and error states.</li><li>Grouped insights: a tab for each person.</li></ul>
+<h4>Why</h4><p>Sprints 6 to 17: an insight about a missing or faulty document should be fixed where you read it, and one obligation across several people should be one modal.</p>
+<p class="vh-src">Commits 5193ff0, 4ace99c, 8a99444.</p>
+</div><div class="vh-v">
+<div class="vh-h"><b>Version 3</b><span>Oct 2026</span></div>
+<a class="vh-shot" href="../assets/history/insight-modal-v3-rail.webp" target="_blank" rel="noopener" title="Open full size"><img src="../assets/history/insight-modal-v3-rail.webp" alt="Version 3: two columns, the reading on the left and a rail on the right" loading="lazy"></a>
+<h4>What changed</h4><ul><li>Riel’s modal, carried in from new-design.</li><li>An optional rail: legal area, a hero date, key facts.</li><li>Sources, consequences, playbook resolutions, a reason when marking done.</li><li>A header wash and status pill that follow the date; one height in every state (decision 121).</li></ul>
+<h4>Why</h4><p>The modal blended into the page and changed size with its content. Decisions 106 and 121 gave it weight, a fixed size and a place for provenance. The rail was offered, not the default.</p>
+<p class="vh-src">Commits f93e2da, fd8cc88. The picture uses the docs’ own sample, which fills little of the rail.</p>
+</div><div class="vh-v is-now">
+<div class="vh-h"><b>Version 4 (now)</b><span>4 Dec 2026</span></div>
+<a class="vh-shot" href="../assets/history/insight-modal-v4.webp" target="_blank" rel="noopener" title="Open full size"><img src="../assets/history/insight-modal-v4.webp" alt="Version 4: reading on the left, rail with jurisdiction, where we looked, applicable law and deadline" loading="lazy"></a>
+<h4>What changed</h4><ul><li>The rail is the default layout.</li><li>Rail holds Jurisdiction (US), Where we looked, Applicable Law and Deadline.</li><li>What to do follows the insight’s category (1 to 7): mark as done, start a playbook, upload, or sign.</li><li>Flag as incorrect replaces Dismiss. One primary button.</li><li>Pills are la-badge, the same as the card.</li></ul>
+<h4>Why</h4><p>To match the insight popup in the US onboarding prototype (AJ’s layout on our tokens), the north star. US insights need jurisdiction; PRO-202 gives each category its own way to finish.</p>
+<p class="vh-src">Commits 06388cc, 766b467.</p>
+</div>
+</div>
+<div class="preview-header" id="carry-back" style="margin-top:8px;">
+<h1>What we left behind</h1>
+<p>Each thing an earlier version did, and where it stands today. Use it to decide what to bring back.</p>
+</div>
+<p class="vh-legend">
+<span class="vh-chip kept">Kept</span> still here ·
+<span class="vh-chip moved">Moved</span> lives somewhere else now ·
+<span class="vh-chip dropped">Dropped on purpose</span> a decision or ticket says why ·
+<span class="vh-chip look">Worth another look</span> lost along the way, with no decision behind it. These are a draft reading for Jonard to accept or strike; nothing here is decided.</p>
+<table class="docs-table" style="margin-top:8px;"><thead><tr><th>Aspect</th><th>From</th><th>Today</th><th>Note</th></tr></thead><tbody><tr><td>Linked documents with a status each</td><td>1</td><td><span class="vh-chip look">Worth another look</span></td><td>Where we looked names the documents but not whether each is missing, processing or ready. The status told you what to fix first.</td></tr><tr><td>Dismiss</td><td>1 to 3</td><td><span class="vh-chip dropped">Dropped on purpose</span></td><td>Replaced by Flag as incorrect, which asks for a reason, and the close button.</td></tr><tr><td>Hero date in the rail</td><td>3</td><td><span class="vh-chip look">Worth another look</span></td><td>The rail now gives the deadline as a plain line. The date tile made an overdue insight unmissable; la-date-tile is still imported.</td></tr><tr><td>On track in brand indigo</td><td>3</td><td><span class="vh-chip look">Worth another look</span></td><td>Decision 121 says indigo. The card and modal now show green. This conflicts with an accepted decision and needs Jonard’s call.</td></tr><tr><td>Upload in the modal, with processing and error</td><td>2</td><td><span class="vh-chip kept">Kept</span></td><td>Categories 2, 3, 5 and 7 open the upload zone; upload-state still drives it.</td></tr><tr><td>A tab for each person on a grouped insight</td><td>2</td><td><span class="vh-chip kept">Kept</span></td><td>Grouped insights keep the earlier body and footer. Not yet redrawn in the rail layout.</td></tr><tr><td>One-column layout</td><td>1, 2</td><td><span class="vh-chip kept">Kept</span></td><td>layout="stacked". Also a candidate for a modal with nothing to put in the rail.</td></tr><tr><td>Legal or Best practice tag</td><td>2</td><td><span class="vh-chip moved">Moved</span></td><td>Applicable Law in the rail says where a requirement comes from.</td></tr><tr><td>Related insights</td><td>2</td><td><span class="vh-chip kept">Kept</span></td><td>Still listed in the stacked layout; the rail layout does not show them.</td></tr><tr><td>Consequences as their own block</td><td>3</td><td><span class="vh-chip moved">Moved</span></td><td>Folded into Why this matters in the rail layout.</td></tr><tr><td>Playbook straight after Why this matters</td><td>3</td><td><span class="vh-chip kept">Kept</span></td><td>Now the What to do tile, in the same place.</td></tr></tbody></table>
+<p style="font-size:12px;color:#8b93a7;margin-top:8px;">Pictures are the real component, built from the commit named under each one and shown with that version’s own sample. The reasons for versions 1 and 2 are read from commit messages and sprint notes, not from a written decision. Add a row here whenever the component changes: what changed, why, and what was left behind.</p>
+
 
 <div class="docs">
 
@@ -858,12 +1056,97 @@ opened the modal, so the two surfaces make the same claim.</td>
           <td>layout</td>
           <td><span class="default">layout</span></td>
           <td><span class="type">&#39;stacked&#39; | &#39;rail&#39;</span></td>
-          <td><span class="default">&#39;stacked&#39;</span></td>
+          <td><span class="default">&#39;rail&#39;</span></td>
           <td>`stacked` (default) — one column, sections in sequence.
 `rail` — narrative left, a quieter rail on the right holding the facts:
 hero date, meta rows, sources. Use for insights whose point is a date, so
 the date reads first and the prose isn't competing with it. Ignored in
 grouped mode (`subItems`), which has its own tab structure.</td>
+        </tr>
+      
+        <tr>
+          <td>priority</td>
+          <td><span class="default">priority</span></td>
+          <td><span class="type">InsightModalPriority | &#39;&#39;</span></td>
+          <td><span class="default">&#39;&#39;</span></td>
+          <td>The priority, as the card that opened this states it. Leads the pills as
+"High priority". Left unset, `statusLabel` or
+`severity` words the first pill as before.</td>
+        </tr>
+      
+        <tr>
+          <td>jurisdictions</td>
+          <td><span class="default">jurisdictions</span></td>
+          <td><span class="type">InsightModalJurisdiction[]</span></td>
+          <td><span class="default">[]</span></td>
+          <td>A US insight's levels of law, shown in the rail under the area (PRO-355). A UK insight sets none.</td>
+        </tr>
+      
+        <tr>
+          <td>category</td>
+          <td><span class="default">category</span></td>
+          <td><span class="type">number</span></td>
+          <td><span class="default">0</span></td>
+          <td>The insight's tracker category, 1 to 7 (PRO-202). It picks what "What to
+do" shows and what the one button says: 1 and 4 a band and Mark as done;
+2, 3, 5 and 7 the recommended tile, then upload; 6 the three signing
+choices. Left unset, the modal reads the resolution from the data.</td>
+        </tr>
+      
+        <tr>
+          <td>recommendation</td>
+          <td><span class="default">recommendation</span></td>
+          <td><span class="type">InsightRecommendation | undefined</span></td>
+          <td>—</td>
+          <td>The recommended tile: a playbook to start or a document to create.</td>
+        </tr>
+      
+        <tr>
+          <td>sign</td>
+          <td><span class="default">sign</span></td>
+          <td><span class="type">InsightSign | undefined</span></td>
+          <td>—</td>
+          <td>Category 6: sign what is on file, create a new one, or upload a signed copy.</td>
+        </tr>
+      
+        <tr>
+          <td>bandText</td>
+          <td><span class="default">band-text</span></td>
+          <td><span class="type">string</span></td>
+          <td><span class="default">&#39;&#39;</span></td>
+          <td>Replaces the default line in a category 1 or 4 band.</td>
+        </tr>
+      
+        <tr>
+          <td>uploadText</td>
+          <td><span class="default">upload-text</span></td>
+          <td><span class="type">string</span></td>
+          <td><span class="default">&#39;&#39;</span></td>
+          <td>The line above the drop zone. Defaults to "Already have it? Upload it and we'll check it."</td>
+        </tr>
+      
+        <tr>
+          <td>guidanceIcon</td>
+          <td><span class="default">guidance-icon</span></td>
+          <td><span class="type">string</span></td>
+          <td><span class="default">&#39;&#39;</span></td>
+          <td>The band's glyph, when guidance is the what-to-do.</td>
+        </tr>
+      
+        <tr>
+          <td>flagReasons</td>
+          <td><span class="default">flagReasons</span></td>
+          <td><span class="type">{id: string; label: string}[] | undefined</span></td>
+          <td>—</td>
+          <td>The reasons Flag as incorrect offers. Defaults to six.</td>
+        </tr>
+      
+        <tr>
+          <td>noFlag</td>
+          <td><span class="default">no-flag</span></td>
+          <td><span class="type">boolean</span></td>
+          <td><span class="default">false</span></td>
+          <td>Leaves Flag as incorrect out of the footer, where the surface has no flagging.</td>
         </tr>
       
         <tr>
@@ -1128,6 +1411,18 @@ the footer. The item is closed, so there is nothing to do to it.</td>
         </tr>
       
         <tr>
+          <td>la-insight-resolution</td>
+          <td><span class="type">CustomEvent</span></td>
+          <td>—</td>
+        </tr>
+      
+        <tr>
+          <td>la-insight-flagged</td>
+          <td><span class="type">CustomEvent</span></td>
+          <td>—</td>
+        </tr>
+      
+        <tr>
           <td>la-insight-playbook</td>
           <td><span class="type">CustomEvent</span></td>
           <td>—</td>
@@ -1135,12 +1430,6 @@ the footer. The item is closed, so there is nothing to do to it.</td>
       
         <tr>
           <td>la-insight-resolution-cleared</td>
-          <td><span class="type">CustomEvent</span></td>
-          <td>—</td>
-        </tr>
-      
-        <tr>
-          <td>la-insight-resolution</td>
           <td><span class="type">CustomEvent</span></td>
           <td>—</td>
         </tr>
@@ -1170,6 +1459,30 @@ the footer. The item is closed, so there is nothing to do to it.</td>
   <script src="../js/doc-shell.js" defer></script>
   
 
+<script>
+(function () {
+  const EX={
+  us:{category:4,area:'Corporate Governance',priority:'high',deadline:{label:'15 January 2027',sub:'42 days from now'},headline:'Register the company in California',reason:'You have people working in California, which counts as doing business there. California requires you to register with the state before you do business there.',jurisdictions:[{level:'city',name:'San Francisco',state:'CA'},{level:'federal'},{level:'state',name:'California',code:'CA'}],bandText:'The playbook walks you through it. Mark this done once it’s filed.',sources:[{doc:'Certificate of Incorporation',icon:'ph-file-text'},{doc:'Where people work',icon:'ph-map-pin'}],laws:[{name:'California Corporations Code',section:'§ 2105'}],resolveReasons:[{id:'a',label:'I’ve already done this elsewhere'},{id:'b',label:'Something else'}]},
+  tile:{category:3,area:'Employment',priority:'medium',deadline:{label:'22 December 2026',sub:'18 days from now'},headline:'You need a health and safety policy',reason:'You now employ five people. An employer with five or more staff has to have a written health and safety policy.',recommendation:{kind:'playbook',title:'Create a health and safety policy',line:'Your decisions, your people, one signature.',steps:4,id:'pb-health-safety'},sources:[{doc:'Employment contracts (5)',icon:'ph-file-text'}],laws:[{name:'Health and Safety at Work etc. Act 1974',section:'s 2(3)'}]},
+  overdue:{category:2,area:'Corporate Governance',priority:'urgent',deadline:{label:'Was due 22 November 2026',sub:'Overdue by 12 days',tone:'urgent'},headline:'Your Register of Members needs review',reason:'It is missing details a register of members has to hold.',consequence:{level:'penalty',text:'Investors and Companies House both rely on it to show who owns the company.'},recommendation:{kind:'document',title:'Register of Members',line:'We draft it from what Companies House holds.',id:'doc-register-of-members',started:true},sources:[{doc:'Register of Members',icon:'ph-file-text'},{doc:'Companies House',icon:'ph-buildings'}],laws:[{name:'Companies Act 2006',section:'s 113'}]},
+  sign:{category:6,area:'Employment',priority:'high',deadline:{label:'9 December 2026',sub:'5 days from now',tone:'proactive'},headline:'You need to get an employment contract signed',reason:'Neither copy of Priya Shah’s contract carries a signature, and her start date has passed.',sign:{doc:'Employment Contract · Priya Shah',line:'Send it for signature as it stands.',create:{title:'Employment contract',line:'Start a new one from our template.',id:'doc-employment-contract'}},sources:[{doc:'Employment Contract',icon:'ph-file-text'}]},
+  ro:{category:4,area:'Commercial Agreements',priority:'low',readOnly:true,headline:'A supplier contract renews in March',reason:'The agreement with Northway renews on its own unless notice is given 60 days before.',guidance:'Waiting on your decision to renew.',sources:[{doc:'Northway Services Agreement',icon:'ph-file-text'}]},
+  many:{category:7,area:'Data Protection',priority:'medium',headline:'Your privacy notice has gaps',reason:'Three things a privacy notice has to say are missing.',issues:[{headline:'No lawful basis named',body:'Say which basis you rely on.',law:'UK GDPR art 13'},{headline:'No retention period'},{headline:'No contact for the controller'}],jurisdictions:[{level:'federal'},{level:'state',name:'California'},{level:'state',name:'New York'},{level:'state',name:'Texas'},{level:'city',name:'Austin',state:'TX'},{level:'city',name:'San Francisco',state:'CA'}],recommendation:{kind:'document',title:'Privacy notice',line:'Drafted from your data map.',id:'doc-privacy'}}
+  };
+  const BLANK = { category: 0, priority: '', deadline: undefined, consequence: undefined, recommendation: undefined, sign: undefined, jurisdictions: [], issues: [], sources: [], laws: [], bandText: '', guidance: '', readOnly: false, resolved: false, resolveReasons: undefined };
+  const REASONS = [{ id: 'done-elsewhere', label: 'I’ve already done this elsewhere' }, { id: 'doc-to-follow', label: 'It’s handled, and I’ll add the document later' }, { id: 'not-relevant', label: 'This doesn’t apply to us' }, { id: 'other', label: 'Something else' }];
+  customElements.whenDefined('la-insight-modal').then(() => {
+    const std = document.getElementById('modal-std');
+    std.addEventListener('la-insight-close', () => { std.resolved = false; });
+    document.getElementById('std-buttons').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-std]'); if (!b) return;
+      Object.assign(std, BLANK, { resolveReasons: REASONS }, EX[b.dataset.std]);
+      std.open = true;
+    });
+    Object.assign(document.getElementById('modal-anatomy'), BLANK, EX.us);
+  });
+})();
+</script>
 <script>
 (function () {
   const liveModal = document.getElementById('live-modal');

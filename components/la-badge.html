@@ -104,6 +104,7 @@
 <li><strong>Pill container</strong> — badge type. Shared <code style="font-family:monospace;font-size:11px;">--la-color-bg-subtle</code> surface with a 1px <code style="font-family:monospace;font-size:11px;">--la-color-border-light</code> border and <code style="font-family:monospace;font-size:11px;">--la-radius-pill</code>. Variant sets the text colour; <code style="font-family:monospace;font-size:11px;">primary</code> overrides both bg and border to the solid primary colour.</li>
 <li style="margin-top:6px;"><strong>Label</strong> — default slot. A word or short phrase.</li>
 <li style="margin-top:6px;"><strong>Counter circle</strong> — counter type. Fixed 20px height, <code style="font-family:monospace;font-size:11px;">--la-radius-circle</code>, no border. Variant sets the fill; <code style="font-family:monospace;font-size:11px;">appearance</code> switches between solid (filled) and tinted-surface (ghost).</li>
+<li style="margin-top:6px;"><strong>Outline</strong>: badge type, <code style="font-family:monospace;font-size:11px;">appearance="outline"</code>. A white pill with a hairline and secondary ink, whatever the variant: a fact that is not a state. <code style="font-family:monospace;font-size:11px;">lead-dot</code> puts a 6px dot before the label of a ghost or outline pill.</li>
 <li style="margin-top:6px;"><strong>Dot</strong>: badge type, <code style="font-family:monospace;font-size:11px;">appearance="dot"</code>. No pill. A 6px dot in the variant's state colour, the label in <code style="font-family:monospace;font-size:11px;">--la-color-text-secondary</code>, then <code style="font-family:monospace;font-size:11px;">detail</code> after a middle dot in <code style="font-family:monospace;font-size:11px;">--la-color-text-muted</code>. The detail truncates first.</li>
 </ol>
 </div>
@@ -208,6 +209,19 @@
 <la-tooltip appearance="light" tip="Due diligence window — read-only until opened.">
 <la-badge variant="accent"><i class="ph-fill ph-folder" slot="icon"></i>DD window</la-badge>
 </la-tooltip>
+</div>
+</div>
+
+<div class="preview-group" id="outline">
+<div class="preview-label">Outline and a leading dot: an insight’s pills. Jurisdiction and “No deadline” are quiet outlines; priority is a ghost pill with a glyph; the deadline is a ghost pill with lead-dot</div>
+<div class="preview-frame" style="gap:8px;flex-wrap:wrap;">
+<la-badge appearance="ghost" variant="warning"><i slot="icon" class="ph ph-arrow-up" aria-hidden="true"></i>High priority</la-badge>
+<la-badge appearance="ghost" variant="danger" lead-dot>Overdue by 12 days</la-badge>
+<la-badge appearance="ghost" variant="warning" lead-dot>Due in 5 days</la-badge>
+<la-badge appearance="ghost" variant="success" lead-dot>Due in 42 days</la-badge>
+<la-badge appearance="outline" lead-dot>No deadline</la-badge>
+<la-badge appearance="outline"><i slot="icon" class="ph ph-bank" aria-hidden="true"></i>Federal</la-badge>
+<la-badge appearance="outline"><i slot="icon" class="ph ph-map-pin" aria-hidden="true"></i>California</la-badge>
 </div>
 </div>
 
@@ -355,7 +369,9 @@
           <td>How the variant is painted. `filled` (default) is the shared grey chip,
 `ghost` a tint with no border for inert status tags, `solid` a full fill.
 `dot` (badge type only) drops the pill for a status in a table cell: a
-6px dot in the variant's colour beside the word, then `detail`.</td>
+6px dot in the variant's colour beside the word, then `detail`.
+`outline` is a quiet white pill with a hairline, for a fact that is not a
+state.</td>
         </tr>
       
         <tr>
@@ -374,6 +390,16 @@
           <td>A quieter second part after the word and a middle dot, such as
 "2 of 10 steps" or "Waiting on HMRC". Read by the `dot` appearance only.
 In a narrow cell it truncates with an ellipsis; the word never does.</td>
+        </tr>
+      
+        <tr>
+          <td>leadDot</td>
+          <td><span class="default">lead-dot</span></td>
+          <td><span class="type">boolean</span></td>
+          <td><span class="default">false</span></td>
+          <td>A 6px dot before the label of a `ghost` or `outline` pill, in the pill's
+own ink. For a status pill that sits beside quieter ones, such as an
+insight's deadline. Not read by the `dot` appearance, which has its own.</td>
         </tr>
       
     </tbody>

@@ -56,7 +56,15 @@
     
       <a href="#controls" class="docs-nav-item" data-nav-id="controls">Controls</a>
     
+      <a href="#sizes" class="docs-nav-item" data-nav-id="sizes">Sizes</a>
+    
       <a href="#snapshots" class="docs-nav-item" data-nav-id="snapshots">Snapshots</a>
+    
+      <a href="#modal" class="docs-nav-item" data-nav-id="modal">Opens the modal</a>
+    
+      <a href="#history" class="docs-nav-item" data-nav-id="history">Version history</a>
+    
+      <a href="#carry-back" class="docs-nav-item" data-nav-id="carry-back">What we left behind</a>
     
   </div>
   
@@ -85,23 +93,17 @@
 
 <div class="preview-header" id="overview">
 <h1>la-insight-card</h1>
-<p>Surfaces a single legal risk or action item with urgency signals so users can triage at a glance. Rendered by <code style="font-family:monospace;color:#c3e88d;font-size:12px;">la-legal-area-page</code> inside the Urgent and Proactive tabs. The entire card body is clickable — wire <code style="font-family:monospace;color:#c3e88d;font-size:12px;">la-insight-click</code> to open <code style="font-family:monospace;color:#c3e88d;font-size:12px;">la-insight-modal</code> with the full detail. When other insights share the same source document, related-insight one-liners appear at the bottom of the card — clicking one fires <code style="font-family:monospace;color:#c3e88d;font-size:12px;">la-insight-navigate</code> with the target insight id instead of opening this card's modal.</p>
+<p>One insight in a feed. Four rows, always in this order: where it belongs, what has happened, why it matters, what to do. A press anywhere on the card opens the insight in <code style="font-family:monospace;color:#c3e88d;font-size:12px;">la-insight-modal</code>, as See details does. Approved by Jonard on 4 Dec 2026 (decision 214). Drawn from Orion’s dashboard feed and the US onboarding prototype.</p>
 </div>
 
 <div class="preview-header" id="anatomy" style="margin-top:8px;">
 <h1>Anatomy</h1>
-<p>Visual regions of the rendered component</p>
+<p>Meta row (area, priority, deadline, jurisdiction) · headline · why this matters · actions</p>
 </div>
 <div class="preview-group">
 <div class="preview-frame" style="align-items:flex-start;">
-<div style="max-width:480px;width:100%;" id="anatomy-wrap">
-<la-insight-card
-  id="anatomy-card"
-  severity="urgent"
-  source-type="legal"
-  headline="Unsigned employment contract — Jane Lee"
-  explanation="An unsigned contract is not legally binding and will fail due diligence review. The agreement must be executed by both parties before employment can be formalised.">
-</la-insight-card>
+<div style="max-width:720px;width:100%;">
+<la-insight-card id="anatomy-card"></la-insight-card>
 </div>
 </div>
 </div>
@@ -109,42 +111,44 @@
 <div class="controls" id="controls">
 <div class="controls-row">
 <div class="control-group">
-<label>Severity</label>
+<label>Priority</label>
 <div class="btn-group">
-<button class="btn-toggle active" data-sev="urgent">Urgent</button>
-<button class="btn-toggle" data-sev="proactive">Proactive</button>
-<button class="btn-toggle" data-sev="resolved">Resolved</button>
-</div>
-</div>
-<div class="control-group">
-<label>Source type</label>
-<div class="btn-group">
-<button class="btn-toggle active" data-src="legal">Legal</button>
-<button class="btn-toggle" data-src="best_practice">Best practice</button>
-</div>
-</div>
-</div>
-<div class="controls-row">
-<div class="control-group">
-<label>Entity</label>
-<div class="btn-group">
-<button class="btn-toggle active" data-entity="person">Person</button>
-<button class="btn-toggle" data-entity="company">Company</button>
-<button class="btn-toggle" data-entity="none">None</button>
+<button class="btn-toggle" data-k="priority" data-v="urgent">Urgent</button>
+<button class="btn-toggle active" data-k="priority" data-v="high">High</button>
+<button class="btn-toggle" data-k="priority" data-v="medium">Medium</button>
+<button class="btn-toggle" data-k="priority" data-v="low">Low</button>
 </div>
 </div>
 <div class="control-group">
 <label>Deadline</label>
 <div class="btn-group">
-<button class="btn-toggle active" data-dates="yes">Show</button>
-<button class="btn-toggle" data-dates="no">Hide</button>
+<button class="btn-toggle" data-k="deadline" data-v="overdue">Overdue</button>
+<button class="btn-toggle" data-k="deadline" data-v="soon">Within a week</button>
+<button class="btn-toggle active" data-k="deadline" data-v="track">On track</button>
+<button class="btn-toggle" data-k="deadline" data-v="none">No deadline</button>
+</div>
+</div>
+</div>
+<div class="controls-row">
+<div class="control-group">
+<label>Area chip</label>
+<div class="btn-group">
+<button class="btn-toggle active" data-k="area" data-v="yes">Home feed</button>
+<button class="btn-toggle" data-k="area" data-v="no">Legal area page</button>
 </div>
 </div>
 <div class="control-group">
-<label>Related insights</label>
+<label>Jurisdiction (US)</label>
 <div class="btn-group">
-<button class="btn-toggle" data-related="yes">Show</button>
-<button class="btn-toggle active" data-related="no">Hide</button>
+<button class="btn-toggle active" data-k="jur" data-v="no">UK: none</button>
+<button class="btn-toggle" data-k="jur" data-v="yes">US</button>
+</div>
+</div>
+<div class="control-group">
+<label>State</label>
+<div class="btn-group">
+<button class="btn-toggle active" data-k="state" data-v="open">Open</button>
+<button class="btn-toggle" data-k="state" data-v="closed">Closed</button>
 </div>
 </div>
 </div>
@@ -152,13 +156,53 @@
 
 <div class="preview-group" style="margin-top:-12px;">
 <div class="preview-frame" style="align-items:flex-start;">
-<div style="max-width:480px;width:100%;">
-<la-insight-card id="live-card" severity="urgent" source-type="legal" headline="Unsigned employment contract — Jane Lee" explanation="An unsigned contract is not legally binding and will fail due diligence review."></la-insight-card>
+<div style="max-width:720px;width:100%;">
+<la-insight-card id="live-card"></la-insight-card>
 </div>
 </div>
 <div id="event-log" style="margin-top:8px; padding:10px 14px; background:#1a1a2e; border-radius:6px; font-family:monospace; font-size:11px; color:#a0a0b0; min-height:40px; display:flex; flex-direction:column; gap:4px;">
 <span style="color:#555; font-style:italic;">— events will appear here —</span>
 </div>
+</div>
+
+<div class="preview-header" id="sizes" style="margin-top:8px;">
+<h1>Sizes</h1>
+<p>One card, three sizes. Where the card sits decides which. Set <code style="font-family:monospace;color:#c3e88d;font-size:12px;">size</code>; the anatomy and the events stay the same.</p>
+</div>
+
+<div class="preview-group">
+<div class="preview-label">default · a card in a feed (Home, a legal area page)</div>
+<div class="preview-frame" style="align-items:flex-start;">
+<div style="max-width:720px;width:100%;"><la-insight-card id="size-default"></la-insight-card></div>
+</div>
+</div>
+
+<div class="preview-group">
+<div class="preview-label">small · a phone, or a narrow pane such as a document’s details or preview (shown at 340px)</div>
+<div class="preview-frame" style="align-items:flex-start;">
+<div style="max-width:340px;width:100%;"><la-insight-card id="size-small" size="small"></la-insight-card></div>
+</div>
+</div>
+
+<div class="preview-group">
+<div class="preview-label">lead · the one insight at the head of Today’s brief. The brief is the surface, so the lead draws none; the frame below stands in for it</div>
+<div class="preview-frame" style="align-items:flex-start;">
+<div style="max-width:720px;width:100%;box-sizing:border-box;padding:32px;background:var(--la-color-bg-surface);border:1px solid var(--la-color-border-light);border-radius:var(--la-radius-lg);">
+<div style="margin-bottom:12px;font-size:13px;font-weight:500;color:var(--la-color-text-secondary);">Today’s brief</div>
+<la-insight-card id="size-lead" size="lead"></la-insight-card>
+</div>
+</div>
+</div>
+
+<div class="docs-section" style="margin-top:8px;">
+<table class="docs-table">
+<thead><tr><th>Size</th><th>Where</th><th>Padding</th><th>Headline</th><th>Why</th><th>Button</th></tr></thead>
+<tbody>
+<tr><td><code>default</code></td><td>Feeds</td><td>20 / 24 / 16</td><td>14px semibold</td><td>13px, 3 lines</td><td>Secondary, “See details”</td></tr>
+<tr><td><code>small</code></td><td>Phone, document details, previews</td><td>16</td><td>13px semibold</td><td>12px, 2 lines</td><td>Small secondary, “See details”</td></tr>
+<tr><td><code>lead</code></td><td>Today’s brief</td><td>None (the brief pads)</td><td>20px semibold, balanced</td><td>14px, in full, no prefix</td><td>Primary, “View insight”</td></tr>
+</tbody>
+</table>
 </div>
 
 <div class="preview-header" id="snapshots" style="margin-top:8px;">
@@ -167,66 +211,114 @@
 </div>
 
 <div class="preview-group">
-<div class="preview-label">Urgent — Legal — entity + deadline</div>
+<div class="preview-label">Urgent, overdue</div>
 <div class="preview-frame" style="align-items:flex-start;">
-<div style="max-width:480px;width:100%;">
-<la-insight-card id="snap-urgent" severity="urgent" source-type="legal" headline="Unsigned employment contract — Jane Lee" explanation="An unsigned contract is not legally binding and will fail due diligence review."></la-insight-card>
-</div>
+<div style="max-width:720px;width:100%;"><la-insight-card id="snap-urgent"></la-insight-card></div>
 </div>
 </div>
 
 <div class="preview-group">
-<div class="preview-label">Proactive — Best practice — no entity, no deadline</div>
+<div class="preview-label">US company: the jurisdictions the insight comes from (PRO-355)</div>
 <div class="preview-frame" style="align-items:flex-start;">
-<div style="max-width:480px;width:100%;">
-<la-insight-card severity="proactive" source-type="best_practice" headline="No employee handbook on file" explanation="An employee handbook reduces legal exposure and demonstrates good governance to investors."></la-insight-card>
-</div>
+<div style="max-width:720px;width:100%;"><la-insight-card id="snap-us"></la-insight-card></div>
 </div>
 </div>
 
 <div class="preview-group">
-<div class="preview-label">Resolved</div>
+<div class="preview-label">On a legal area page: no area chip</div>
 <div class="preview-frame" style="align-items:flex-start;">
-<div style="max-width:480px;width:100%;">
-<la-insight-card id="snap-resolved" severity="resolved" source-type="legal" headline="Missing non-compete clause — John Smith" explanation="Updated contract uploaded with non-compete clause included."></la-insight-card>
-</div>
+<div style="max-width:720px;width:100%;"><la-insight-card id="snap-area"></la-insight-card></div>
 </div>
 </div>
 
 <div class="preview-group">
-<div class="preview-label">With related insights one-liners</div>
+<div class="preview-label">Narrow feed (360px): the meta row and the actions wrap</div>
 <div class="preview-frame" style="align-items:flex-start;">
-<div style="max-width:480px;width:100%;">
-<la-insight-card id="snap-related" severity="urgent" source-type="legal" headline="Your Shareholder Agreement is missing a drag-along clause" explanation="Without a drag-along clause, minority shareholders can block an acquisition."></la-insight-card>
-</div>
+<div style="max-width:360px;width:100%;"><la-insight-card id="snap-narrow"></la-insight-card></div>
 </div>
 </div>
 
 <div class="preview-group">
-<div class="preview-label">Company entity</div>
+<div class="preview-label">Closed: a row, not a card</div>
 <div class="preview-frame" style="align-items:flex-start;">
-<div style="max-width:480px;width:100%;">
-<la-insight-card id="snap-company" severity="proactive" source-type="legal" headline="No registered business address on file" explanation="A registered address is required for correspondence with ASIC and other regulatory bodies."></la-insight-card>
-</div>
+<div style="max-width:720px;width:100%;"><la-insight-card severity="resolved" headline="You filed your Confirmation Statement"></la-insight-card></div>
 </div>
 </div>
 
-<div class="preview-group">
-<div class="preview-label">Minimal — headline only, no tags</div>
-<div class="preview-frame" style="align-items:flex-start;">
-<div style="max-width:480px;width:100%;">
-<la-insight-card severity="proactive" headline="Review your shareholder register" explanation="Ensure the register is up to date following the most recent share issuance."></la-insight-card>
-</div>
-</div>
+<div class="preview-header" id="modal" style="margin-top:8px;">
+<h1>Opens the modal</h1>
+<p>The card is the way in; the <a href="../components/la-insight-modal.html" style="color:var(--la-color-primary);text-decoration:underline;">insight modal</a> is the full insight. Every size fires the same <code style="font-family:monospace;color:#c3e88d;font-size:12px;">la-insight-click</code>, and the page answers by opening the modal with that insight. The modal carries what the card leaves out: the full reason, what to do, and a rail with the area, the jurisdictions (US only, PRO-355), where we looked, the law and the deadline. Its layout follows the insight popup in Riel’s US onboarding prototype, on the design system’s tokens.</p>
 </div>
 
+<div class="preview-header" id="history" style="margin-top:8px;">
+<h1>Version history</h1>
+<p>Four versions so far. Each card shows the component as it was, what changed, and why.</p>
+</div>
+<style>
+.vh{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:16px;margin:16px 0 8px}
+.vh-v{background:var(--la-color-bg,#fff);border:1px solid var(--la-color-border-light,#e6e8ee);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.vh-v.is-now{border-color:var(--la-color-primary,#3b4cca);box-shadow:0 0 0 1px var(--la-color-primary,#3b4cca)}
+.vh-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.vh-h b{font-size:15px;color:var(--la-color-text,#1f2430)}
+.vh-h span{font-size:12px;color:var(--la-color-text-secondary,#5b6272)}
+.vh-shot{background:#eef0f4;border-radius:8px;padding:12px;display:flex;align-items:flex-start;justify-content:center;height:300px;overflow:hidden}
+.vh-shot img{max-width:100%;max-height:100%;object-fit:contain;object-position:top;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.vh-v h4{margin:4px 0 0;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--la-color-text-secondary,#5b6272);font-weight:600}
+.vh-v p,.vh-v li{font-size:13px;line-height:1.5;color:var(--la-color-text,#1f2430);margin:0}
+.vh-v ul{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:4px}
+.vh-v .vh-src{font-size:11px;color:var(--la-color-text-secondary,#5b6272);margin-top:auto}
+.vh-chip{display:inline-block;font-size:11px;font-weight:600;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.vh-chip.kept{background:#e3f4ea;color:#1c6b3c}
+.vh-chip.moved{background:#e6ebff;color:#2c3da8}
+.vh-chip.dropped{background:#eceef2;color:#4b5263}
+.vh-chip.look{background:#fdf0d2;color:#8a5a00}
+.vh-legend{font-size:13px;color:var(--la-color-text-secondary,#5b6272);margin:8px 0;line-height:1.9}
+</style>
+<div class="vh">
+<div class="vh-v">
+<div class="vh-h"><b>Version 1</b><span>23 Apr 2026</span></div>
+<a class="vh-shot" href="../assets/history/insight-card-v1.webp" target="_blank" rel="noopener" title="Open full size"><img src="../assets/history/insight-card-v1.webp" alt="Version 1: accent bar, headline and one line of reason" loading="lazy"></a>
+<h4>What changed</h4><ul><li>An accent bar in the severity colour, a headline and one line of reason.</li><li>An optional action button on the card.</li><li>The whole card opens the insight.</li></ul>
+<h4>Why</h4><p>The first shipped card. It had to do one thing: say what is wrong in a line and open the detail.</p>
+<p class="vh-src">Commit 539dea2, “Ship la-panel + la-insight-card v1”.</p>
+</div><div class="vh-v">
+<div class="vh-h"><b>Version 2</b><span>May to Jul 2026</span></div>
+<a class="vh-shot" href="../assets/history/insight-card-v2.webp" target="_blank" rel="noopener" title="Open full size"><img src="../assets/history/insight-card-v2.webp" alt="Version 2: severity icon, headline, and a line with source, person and date" loading="lazy"></a>
+<h4>What changed</h4><ul><li>A severity icon in place of the bar.</li><li>One quiet line: Required by Law or Best practice, who it is about, the date.</li><li>Related insights on the same document, as one-liners under the card.</li><li>Grouped cards: one obligation, several people.</li><li>A resolved state.</li></ul>
+<h4>Why</h4><p>Sprints 6 to 19 asked the card to say who an insight is about, where it comes from and when it is due, and to fold repeats into one card.</p>
+<p class="vh-src">Commits 5193ff0, c7f56a6, 5ee4d96.</p>
+</div><div class="vh-v">
+<div class="vh-h"><b>Version 3</b><span>3 Dec 2026</span></div>
+<a class="vh-shot" href="../assets/history/insight-card-v3.webp" target="_blank" rel="noopener" title="Open full size"><img src="../assets/history/insight-card-v3.webp" alt="Version 3: four rows with area, priority, deadline, why this matters and actions" loading="lazy"></a>
+<h4>What changed</h4><ul><li>Four rows, always in this order: where it belongs, what has happened, why it matters, what to do.</li><li>Legal area, priority and deadline as pills. Jurisdiction pills for a US company.</li><li>Why this matters in the card itself.</li><li>See details, Flag as incorrect and Sources.</li></ul>
+<h4>Why</h4><p>To match the feed built on Orion’s dashboard and the US onboarding prototype, which is the north star for insights. The US work needs jurisdiction; the feed needs the reason visible before a click.</p>
+<p class="vh-src">Commit 7b6a246.</p>
+</div><div class="vh-v is-now">
+<div class="vh-h"><b>Version 4 (now)</b><span>4 Dec 2026</span></div>
+<a class="vh-shot" href="../assets/history/insight-card-v4.webp" target="_blank" rel="noopener" title="Open full size"><img src="../assets/history/insight-card-v4.webp" alt="Version 4: the same four rows with quiet priority and a dot on the deadline pill" loading="lazy"></a>
+<h4>What changed</h4><ul><li>Sizes: default, small (narrow panels and mobile) and lead (Today’s brief).</li><li>Pills are la-badge and match the modal’s: priority is tinted with a glyph (urgent red with a warning circle, high amber with an up arrow, medium and low grey), and the deadline pill has a leading dot.</li><li>Feeds and the document page pass the new fields.</li></ul>
+<h4>Why</h4><p>One card for every place an insight shows, and one set of pills across card and modal. Priority keeps its colour and glyph, as on the Launch Dashboard and Orion’s feed: it was drawn as a quiet outline for a few hours on 4 Dec and Jonard asked for it back the same day.</p>
+<p class="vh-src">Commits 558248f, f8d7b5b, 766b467.</p>
+</div>
+</div>
+<div class="preview-header" id="carry-back" style="margin-top:8px;">
+<h1>What we left behind</h1>
+<p>Each thing an earlier version did, and where it stands today. Use it to decide what to bring back.</p>
+</div>
+<p class="vh-legend">
+<span class="vh-chip kept">Kept</span> still here ·
+<span class="vh-chip moved">Moved</span> lives somewhere else now ·
+<span class="vh-chip dropped">Dropped on purpose</span> a decision or ticket says why ·
+<span class="vh-chip look">Worth another look</span> lost along the way, with no decision behind it. These are a draft reading for Jonard to accept or strike; nothing here is decided.</p>
+<table class="docs-table" style="margin-top:8px;"><thead><tr><th>Aspect</th><th>From</th><th>Today</th><th>Note</th></tr></thead><tbody><tr><td>Severity colour at a glance (bar, then icon)</td><td>1, 2</td><td><span class="vh-chip moved">Moved</span></td><td>Now the priority pill: tinted, with a glyph. The quiet outline pill tried on 4 Dec was dropped the same day.</td></tr><tr><td>Who the insight is about, in the meta line</td><td>2</td><td><span class="vh-chip look">Worth another look</span></td><td>The entity prop is still passed through to the modal but the card no longer shows it. Useful when a feed mixes people and companies.</td></tr><tr><td>Related insights under the card</td><td>2</td><td><span class="vh-chip look">Worth another look</span></td><td>The data still reaches the modal; the card stopped drawing the one-liners. <img src="../assets/history/insight-card-v2-related.webp" alt="Version 2 with related insights listed under the card" style="display:block;max-width:360px;width:100%;margin-top:8px;border-radius:6px;"></td></tr><tr><td>Grouped card: one obligation, several people</td><td>2</td><td><span class="vh-chip kept">Kept</span></td><td>Still in the code through subItems. Not redrawn in the four-row style and not shown on this page.</td></tr><tr><td>Required by Law or Best practice</td><td>2</td><td><span class="vh-chip moved">Moved</span></td><td>Now Sources on the card and Applicable Law in the modal’s rail.</td></tr><tr><td>An action button on the card itself</td><td>1</td><td><span class="vh-chip dropped">Dropped on purpose</span></td><td>The card opens the modal; the action lives there. One way in.</td></tr><tr><td>Resolved state</td><td>2</td><td><span class="vh-chip kept">Kept</span></td><td>A closed row with a way to open it again.</td></tr><tr><td>A one-line card (headline and reason only)</td><td>1</td><td><span class="vh-chip look">Worth another look</span></td><td>The small size is close, but still carries pills and a button. A true one-liner may suit dense lists.</td></tr></tbody></table>
+<p style="font-size:12px;color:#8b93a7;margin-top:8px;">Pictures are the real component, built from the commit named under each one and shown with that version’s own sample. The reasons for versions 1 and 2 are read from commit messages and sprint notes, not from a written decision. Add a row here whenever the component changes: what changed, why, and what was left behind.</p>
 
 
 <div class="docs">
 
   <div id="reference" class="docs-section">
     <h2>la-insight-card</h2>
-    <p>Surfaces a single legal risk or action item with urgency signals so users can triage at a glance. Rendered by la-legal-area-page inside the Urgent and Proactive tabs. Fires la-insight-click when the card body is clicked and la-insight-navigate when a related-insight one-liner is clicked.</p>
+    <p>One insight in a feed, in four rows: where it belongs, what has happened, why it matters, what to do. Fires la-insight-click when the card or See details is pressed and la-insight-flag when Flag as incorrect is pressed.</p>
   </div>
 
   
@@ -246,19 +338,107 @@
     <tbody>
       
         <tr>
-          <td>severity</td>
-          <td><span class="default">severity</span></td>
-          <td><span class="type">InsightSeverity</span></td>
-          <td><span class="default">&#39;urgent&#39;</span></td>
-          <td>Severity level — always backend-assigned. `'urgent'` or `'proactive'` for active insights; `'resolved'` for the resolved list.</td>
-        </tr>
-      
-        <tr>
           <td>headline</td>
           <td><span class="default">headline</span></td>
           <td><span class="type">string</span></td>
           <td><span class="default">&#39;&#39;</span></td>
-          <td>Plain-English headline — what the user needs to do.</td>
+          <td>Plain-English headline: what the founder needs to do.</td>
+        </tr>
+      
+        <tr>
+          <td>area</td>
+          <td><span class="default">area</span></td>
+          <td><span class="type">LegalArea | &#39;&#39;</span></td>
+          <td><span class="default">&#39;&#39;</span></td>
+          <td>The legal area the insight belongs to. Leave unset on a legal area page, where the page already says it.</td>
+        </tr>
+      
+        <tr>
+          <td>areaLabel</td>
+          <td><span class="default">area-label</span></td>
+          <td><span class="type">string</span></td>
+          <td><span class="default">&#39;&#39;</span></td>
+          <td>The area's name beside its mark, such as "Corporate Governance". Needed whenever `area` is set.</td>
+        </tr>
+      
+        <tr>
+          <td>priority</td>
+          <td><span class="default">priority</span></td>
+          <td><span class="type">InsightPriority | &#39;&#39;</span></td>
+          <td><span class="default">&#39;&#39;</span></td>
+          <td>Priority, stated on every open card. Backend-assigned. Left unset, it follows the legacy `severity`.</td>
+        </tr>
+      
+        <tr>
+          <td>deadline</td>
+          <td>—</td>
+          <td><span class="type">InsightDeadline | undefined</span></td>
+          <td>—</td>
+          <td>The deadline pill. JS property only. Left unset, the nearest of `dates` shows as a plain date.</td>
+        </tr>
+      
+        <tr>
+          <td>jurisdictions</td>
+          <td>—</td>
+          <td><span class="type">InsightJurisdiction[]</span></td>
+          <td><span class="default">[]</span></td>
+          <td>For a US company, the jurisdictions the insight comes from: Federal first, then states, then cities. JS property only.</td>
+        </tr>
+      
+        <tr>
+          <td>why</td>
+          <td><span class="default">why</span></td>
+          <td><span class="type">string</span></td>
+          <td><span class="default">&#39;&#39;</span></td>
+          <td>Why this matters. The card shows three lines of it after "Why this matters:"; the modal has it in full.</td>
+        </tr>
+      
+        <tr>
+          <td>sources</td>
+          <td>—</td>
+          <td><span class="type">SourceItem[]</span></td>
+          <td><span class="default">[]</span></td>
+          <td>Where we looked: fills the sources pill at the foot. JS property only.</td>
+        </tr>
+      
+        <tr>
+          <td>size</td>
+          <td><span class="default">size</span></td>
+          <td><span class="type">InsightCardSize</span></td>
+          <td><span class="default">&#39;default&#39;</span></td>
+          <td>Where the card sits: `default` in a feed, `small` on a phone or in a narrow pane, `lead` at the head of Today's brief.</td>
+        </tr>
+      
+        <tr>
+          <td>actionLabel</td>
+          <td><span class="default">action-label</span></td>
+          <td><span class="type">string</span></td>
+          <td><span class="default">&#39;&#39;</span></td>
+          <td>The opening button's words. Left unset: "See details" in a feed, "View insight" on a lead.</td>
+        </tr>
+      
+        <tr>
+          <td>actionVariant</td>
+          <td><span class="default">action-variant</span></td>
+          <td><span class="type">&#39;primary&#39; | &#39;secondary&#39; | &#39;&#39;</span></td>
+          <td><span class="default">&#39;&#39;</span></td>
+          <td>The opening button's weight. Left unset: secondary in a feed, primary on a lead.</td>
+        </tr>
+      
+        <tr>
+          <td>hideFlag</td>
+          <td><span class="default">hide-flag</span></td>
+          <td><span class="type">boolean</span></td>
+          <td><span class="default">false</span></td>
+          <td>Hides Flag as incorrect where the surface has no flagging.</td>
+        </tr>
+      
+        <tr>
+          <td>severity</td>
+          <td><span class="default">severity</span></td>
+          <td><span class="type">InsightSeverity</span></td>
+          <td><span class="default">&#39;urgent&#39;</span></td>
+          <td>Legacy tier. `'resolved'` draws the closed row; `'urgent'` and `'proactive'` stand in for `priority` when it is unset.</td>
         </tr>
       
         <tr>
@@ -266,7 +446,7 @@
           <td><span class="default">description</span></td>
           <td><span class="type">string</span></td>
           <td><span class="default">&#39;&#39;</span></td>
-          <td>Optional one-liner shown below the headline on the card.</td>
+          <td>A plain line under the headline, shown when `why` and `explanation` are unset.</td>
         </tr>
       
         <tr>
@@ -274,7 +454,7 @@
           <td><span class="default">insight-type</span></td>
           <td><span class="type">InsightType</span></td>
           <td><span class="default">&#39;action_required&#39;</span></td>
-          <td>Insight type — determines the resolution widget in `la-insight-modal`. Not rendered on the card.</td>
+          <td>Insight type: decides the resolution widget in `la-insight-modal`. Not rendered on the card.</td>
         </tr>
       
         <tr>
@@ -282,7 +462,7 @@
           <td><span class="default">source-type</span></td>
           <td><span class="type">InsightSourceType</span></td>
           <td><span class="default">&#39;legal&#39;</span></td>
-          <td>Source type — renders the type tag. `'legal'` → "Required by Law"; `'best_practice'` → "Best practice".</td>
+          <td>Source type. Passed through in the event detail; the card no longer draws it (the stake chip came off on 9 Sep 2026).</td>
         </tr>
       
         <tr>
@@ -290,7 +470,7 @@
           <td><span class="default">entity</span></td>
           <td><span class="type">{name: string; type: string; id: string} | undefined</span></td>
           <td>—</td>
-          <td>Optional entity context (person or company). Renders as a badge with icon. JS property only.</td>
+          <td>Entity context (person or company). Passed through in the event detail. JS property only.</td>
         </tr>
       
         <tr>
@@ -298,7 +478,7 @@
           <td><span class="default">dates</span></td>
           <td><span class="type">{date: string; label: string}[] | undefined</span></td>
           <td>—</td>
-          <td>All dates associated with the insight. Card shows only `dates[0]` (nearest). Pass sorted nearest-first. JS property only.</td>
+          <td>All dates on the insight, nearest first. The card shows `dates[0]` when `deadline` is unset. JS property only.</td>
         </tr>
       
         <tr>
@@ -306,7 +486,7 @@
           <td><span class="default">relatedInsights</span></td>
           <td><span class="type">{id: string; headline: string; legalArea: string}[] | undefined</span></td>
           <td>—</td>
-          <td>Related insights on the same source document. Each renders as a clickable one-liner below the tags row. JS property only.</td>
+          <td>Related insights on the same source document. Passed through in the event detail. JS property only.</td>
         </tr>
       
         <tr>
@@ -314,7 +494,7 @@
           <td><span class="default">explanation</span></td>
           <td><span class="type">string</span></td>
           <td><span class="default">&#39;&#39;</span></td>
-          <td>Why this is an issue — passed through in `la-insight-click` detail for the modal. Not rendered on the card.</td>
+          <td>Why this is an issue. Stands in for `why` when it is unset, and is passed through in the event detail.</td>
         </tr>
       
         <tr>
@@ -322,7 +502,7 @@
           <td><span class="default">reason</span></td>
           <td><span class="type">string</span></td>
           <td><span class="default">&#39;&#39;</span></td>
-          <td>Legacy — use `explanation`. Kept for backward compat during Sprint 5 transition. Included in `la-insight-click` detail; not rendered on the card.</td>
+          <td>Legacy: use `why`. Passed through in the event detail.</td>
         </tr>
       
         <tr>
@@ -330,7 +510,7 @@
           <td><span class="default">action</span></td>
           <td><span class="type">{label: string; event: string} | undefined</span></td>
           <td>—</td>
-          <td>Legacy — pre-Sprint-5 action API. Included in `la-insight-click` detail but not rendered.</td>
+          <td>Legacy: pre-Sprint-5 action API. Passed through in the event detail.</td>
         </tr>
       
         <tr>
@@ -338,7 +518,7 @@
           <td><span class="default">subItems</span></td>
           <td><span class="type">GroupSubItem[] | undefined</span></td>
           <td>—</td>
-          <td>Sub-items for grouped insights (same obligation, multiple entities). When set with 2+ items, renders an entity-count badge instead of the single `entity` badge.</td>
+          <td>Sub-items for grouped insights. Passed through in the event detail.</td>
         </tr>
       
     </tbody>
@@ -361,7 +541,13 @@
         <tr>
           <td>la-insight-click</td>
           <td><span class="type">CustomEvent</span></td>
-          <td>—</td>
+          <td>The card or See details was pressed. Detail carries what the modal needs.</td>
+        </tr>
+      
+        <tr>
+          <td>la-insight-flag</td>
+          <td><span class="type">CustomEvent</span></td>
+          <td>Flag as incorrect was pressed. Detail: `{headline}`.</td>
         </tr>
       
     </tbody>
@@ -378,28 +564,30 @@
 <p style="margin-bottom:16px;">All values come from the design token system in <code style="font-family:monospace;color:#c3e88d;font-size:11px;">src/styles/tokens.ts</code>.</p>
 <div class="docs-grid">
 <div>
-<p style="margin-bottom:8px;font-size:11px;color:#555;text-transform:uppercase;letter-spacing:0.6px;font-weight:600;">Card chrome</p>
+<p style="margin-bottom:8px;font-size:11px;color:#555;text-transform:uppercase;letter-spacing:0.6px;font-weight:600;">Card</p>
 <table class="docs-table">
 <thead><tr><th>Token used</th><th>Role</th></tr></thead>
 <tbody>
 <tr><td>--la-color-bg</td><td>Card background</td></tr>
-<tr><td>--la-color-border-light</td><td>Card border (1px)</td></tr>
 <tr><td>--la-radius-lg</td><td>Card corner radius</td></tr>
-<tr><td>--la-space-lg</td><td>Card padding</td></tr>
-<tr><td>--la-space-sm</td><td>Card margin-bottom between stacked cards</td></tr>
-<tr><td>--la-shadow-sm</td><td>Hover elevation shadow</td></tr>
-<tr><td>--dur-fast / --ease-out</td><td>Box-shadow hover transition</td></tr>
+<tr><td>--la-space-lg + --la-space-xs · --la-space-xl · --la-space-lg</td><td>Padding: 20px top, 24px sides, 16px foot</td></tr>
+<tr><td>--la-shadow-md → --la-shadow-card</td><td>Rest and lift, two layers cross-fading on opacity</td></tr>
+<tr><td>--dur-base / --ease</td><td>The lift</td></tr>
+<tr><td>--la-color-border-light</td><td>The hairline above the actions; the closed row’s dashed edge</td></tr>
 </tbody>
 </table>
 </div>
 <div>
-<p style="margin-bottom:8px;font-size:11px;color:#555;text-transform:uppercase;letter-spacing:0.6px;font-weight:600;">Accent stripe + severity</p>
+<p style="margin-bottom:8px;font-size:11px;color:#555;text-transform:uppercase;letter-spacing:0.6px;font-weight:600;">Meta row</p>
 <table class="docs-table">
 <thead><tr><th>Token used</th><th>Role</th></tr></thead>
 <tbody>
-<tr><td>--la-color-urgent</td><td>Urgent accent stripe colour</td></tr>
-<tr><td>--la-color-text-muted</td><td>Proactive + resolved accent stripe colour · resolved headline colour · related label colour</td></tr>
-<tr><td>--la-color-secondary-border</td><td>Default accent colour (fallback — severity not yet set)</td></tr>
+<tr><td>--la-area-*-bg / --la-area-*-fg</td><td>The area’s mark, the only area colour on a card</td></tr>
+<tr><td>--la-color-urgent-bg / -text</td><td>An overdue date</td></tr>
+<tr><td>--la-color-proactive-bg / -text</td><td>A date within a week</td></tr>
+<tr><td>--la-color-surface-success / --la-color-success-text</td><td>A date on track, as la-insight-modal’s pill</td></tr>
+<tr><td>--la-color-bg / --la-color-border / --la-color-text-secondary</td><td>The quiet outline: no deadline, jurisdiction</td></tr>
+<tr><td>--la-space-3xs · --la-space-sm · --la-radius-pill</td><td>The pills are la-badge: outline for priority and jurisdiction, ghost with lead-dot for the deadline</td></tr>
 </tbody>
 </table>
 </div>
@@ -408,30 +596,16 @@
 <table class="docs-table">
 <thead><tr><th>Token used</th><th>Role</th></tr></thead>
 <tbody>
-<tr><td>--la-font-size-lg</td><td>Headline font size</td></tr>
-<tr><td>--la-font-weight-medium</td><td>Headline font weight</td></tr>
-<tr><td>--la-space-xs</td><td>Headline bottom margin · tags gap · related-label bottom margin</td></tr>
-<tr><td>--la-space-md</td><td>Body flex gap (accent stripe to content)</td></tr>
-<tr><td>--la-font-size-sm</td><td>Related link + related label font size</td></tr>
-<tr><td>--la-font-size-xs</td><td>Related area label font size</td></tr>
-<tr><td>--la-color-primary</td><td>Related link colour</td></tr>
-<tr><td>--la-space-3xs</td><td>Related link vertical padding</td></tr>
-</tbody>
-</table>
-</div>
-<div>
-<p style="margin-bottom:8px;font-size:11px;color:#555;text-transform:uppercase;letter-spacing:0.6px;font-weight:600;">Focus + interaction</p>
-<table class="docs-table">
-<thead><tr><th>Token used</th><th>Role</th></tr></thead>
-<tbody>
-<tr><td>--la-color-border-focus</td><td>Focus ring colour</td></tr>
-<tr><td>--la-focus-ring-width</td><td>Focus ring width</td></tr>
-<tr><td>--la-focus-ring-offset</td><td>Focus ring offset</td></tr>
+<tr><td>--la-font-size-lg · --la-font-weight-semibold</td><td>Headline</td></tr>
+<tr><td>--la-font-size-md · --la-color-text-secondary</td><td>Why this matters, three lines</td></tr>
+<tr><td>--la-space-md</td><td>Meta row to headline (12px)</td></tr>
+<tr><td>--la-space-2xs</td><td>Headline to why (6px)</td></tr>
+<tr><td>--la-space-md + --la-space-3xs</td><td>Either side of the hairline (14px)</td></tr>
 </tbody>
 </table>
 </div>
 </div>
-<p style="margin-top:12px;font-size:12px;color:#666;"><strong>Gate 8 exceptions (accepted):</strong> accent stripe <code style="font-family:monospace;font-size:11px;">width: 4px</code> — visual-tuning constant with no matching token. Matches la-data-table and la-stepper glyph-detail precedent.</p>
+<p style="margin-top:12px;font-size:12px;color:#666;"><strong>Off the scale, to confirm:</strong> the area mark is 18px with an 11px glyph, the 20px top padding and the 14px either side of the hairline are sums of two tokens.</p>
 </div>
 
 <div class="docs-divider"></div>
@@ -440,54 +614,30 @@
 <h3>Usage examples</h3>
 <div class="docs-grid">
 <div>
-<p style="margin-bottom:8px;color:#666;font-size:12px;">Basic card with entity and deadline</p>
-<div class="docs-code"><span class="kw">const</span> card = document.querySelector(<span class="str">'la-insight-card'</span>);
-card.setAttribute(<span class="str">'severity'</span>, <span class="str">'urgent'</span>);
-card.setAttribute(<span class="str">'source-type'</span>, <span class="str">'legal'</span>);
-card.setAttribute(<span class="str">'headline'</span>, <span class="str">'Unsigned employment contract — Jane Lee'</span>);
-card.setAttribute(<span class="str">'explanation'</span>, <span class="str">'An unsigned contract...'</span>);
-card.entity = { name: <span class="str">'Jane Lee'</span>, type: <span class="str">'person'</span>, id: <span class="str">'p1'</span> };
-card.dates  = [{ date: <span class="str">'30 Jun 2026'</span>, label: <span class="str">'Contract deadline'</span> }];</div>
-</div>
-<div>
-<p style="margin-bottom:8px;color:#666;font-size:12px;">Listening for la-insight-click</p>
-<div class="docs-code">card.addEventListener(<span class="str">'la-insight-click'</span>, (e) => {
-  <span class="cm">// e.detail contains the full InsightData</span>
-  openModal(e.detail);
-});
+<p style="margin-bottom:8px;color:#666;font-size:12px;">A card on the Home feed</p>
+<pre style="font-family:monospace;font-size:12px;color:var(--la-color-text-secondary);margin:0;line-height:1.6;white-space:pre-wrap;"><code>&lt;la-insight-card
+  area="governance"
+  area-label="Corporate Governance"
+  priority="high"
+  headline="Your Register of Members needs review"
+  why="It is missing details a register of members has to hold."&gt;
+&lt;/la-insight-card&gt;
 
-<span class="cm">// or listen on an ancestor — event bubbles</span>
-page.addEventListener(<span class="str">'la-insight-click'</span>, openModal);</div>
+&lt;script&gt;
+  card.deadline = { label: 'Due 22 Sep · 61 days', state: 'track' };
+  card.sources = [{ icon: 'ph-file-text', doc: 'Register of Members' }];
+&lt;/script&gt;</code></pre>
 </div>
 <div>
-<p style="margin-bottom:8px;color:#666;font-size:12px;">Related insights — cross-insight navigation</p>
-<div class="docs-code">card.relatedInsights = [
-  {
-    id: <span class="str">'ins_002'</span>,
-    headline: <span class="str">'Missing IP assignment for Jane Lee'</span>,
-    legalArea: <span class="str">'IP Protection'</span>,
-  },
+<p style="margin-bottom:8px;color:#666;font-size:12px;">A US insight, and listening for the two events</p>
+<pre style="font-family:monospace;font-size:12px;color:var(--la-color-text-secondary);margin:0;line-height:1.6;white-space:pre-wrap;"><code>card.jurisdictions = [
+  { level: 'federal', label: 'Federal' },
+  { level: 'state', label: 'California' },
+  { level: 'city', label: 'San Francisco, CA' },
 ];
 
-card.addEventListener(<span class="str">'la-insight-navigate'</span>, (e) => {
-  <span class="cm">// e.detail.id is the target insight to open</span>
-  navigateToInsight(e.detail.id);
-});</div>
-</div>
-<div>
-<p style="margin-bottom:8px;color:#666;font-size:12px;">Setting all Sprint 5 data contract fields</p>
-<div class="docs-code">card.setAttribute(<span class="str">'insight-type'</span>, <span class="str">'document_issue'</span>);
-card.setAttribute(<span class="str">'source-type'</span>, <span class="str">'legal'</span>);
-card.entity = { name: <span class="str">'Jane Lee'</span>, type: <span class="str">'person'</span>, id: <span class="str">'p1'</span> };
-card.dates  = [
-  { date: <span class="str">'30 Jun 2026'</span>, label: <span class="str">'Contract deadline'</span> },
-  { date: <span class="str">'1 Jul 2026'</span>,  label: <span class="str">'Review period ends'</span> },
-];
-card.relatedInsights = [
-  { id: <span class="str">'ins_003'</span>, headline: <span class="str">'...'</span>, legalArea: <span class="str">'IP Protection'</span> },
-];
-<span class="cm">// Card shows only the nearest date (dates[0])
-// Modal receives the full dates array</span></div>
+document.addEventListener('la-insight-click', (e) =&gt; openModal(e.detail));
+document.addEventListener('la-insight-flag', (e) =&gt; openFlag(e.detail));</code></pre>
 </div>
 </div>
 </div>
@@ -497,13 +647,13 @@ card.relatedInsights = [
 <div class="docs-section" id="notes">
 <h3>Notes</h3>
 <div style="display:flex;flex-direction:column;gap:8px;">
-<div class="docs-note"><strong>Severity is always backend-assigned.</strong> The card never computes its own severity. Pass <code style="font-family:monospace;font-size:11px;">severity</code> from the insight payload — <code style="font-family:monospace;font-size:11px;">'urgent'</code> or <code style="font-family:monospace;font-size:11px;">'proactive'</code> for active insights, <code style="font-family:monospace;font-size:11px;">'resolved'</code> for the resolved list.</div>
-<div class="docs-note"><strong><code style="font-family:monospace;font-size:11px;">explanation</code> is the current prop.</strong> <code style="font-family:monospace;font-size:11px;">reason</code> is kept on the type for backward compatibility during the Sprint 5 transition. Use <code style="font-family:monospace;font-size:11px;">explanation</code> going forward — the card does not render either prop visually, but both are included in <code style="font-family:monospace;font-size:11px;">la-insight-click</code> event detail for the modal.</div>
-<div class="docs-note"><strong><code style="font-family:monospace;font-size:11px;">entity</code>, <code style="font-family:monospace;font-size:11px;">dates</code>, and <code style="font-family:monospace;font-size:11px;">relatedInsights</code> are JS-only props.</strong> Arrays and objects cannot be set via HTML attribute. Always assign as JavaScript properties: <code style="font-family:monospace;font-size:11px;">card.dates = [...]</code>.</div>
-<div class="docs-note"><strong>Only the nearest date renders on the card.</strong> The card shows <code style="font-family:monospace;font-size:11px;">dates[0]</code> only — pass dates sorted nearest-first (backend responsibility). The full <code style="font-family:monospace;font-size:11px;">dates</code> array is passed through in <code style="font-family:monospace;font-size:11px;">la-insight-click</code> detail so the modal can show all dates.</div>
-<div class="docs-note"><strong>Related insight clicks do not bubble to <code style="font-family:monospace;font-size:11px;">la-insight-click</code>.</strong> The <code style="font-family:monospace;font-size:11px;">la-insight-navigate</code> event fires with <code style="font-family:monospace;font-size:11px;">stopPropagation</code> — only one event fires per user interaction. Wire <code style="font-family:monospace;font-size:11px;">la-insight-navigate</code> to navigate to that insight's modal (e.g. via <code style="font-family:monospace;font-size:11px;">/insights/{id}</code> or by swapping modal content directly if the insight is on the same page).</div>
-<div class="docs-note"><strong>Source type tag copy:</strong> <code style="font-family:monospace;font-size:11px;">'legal'</code> → "Legal"; <code style="font-family:monospace;font-size:11px;">'best_practice'</code> → "Best practice". Never exposed to users as code strings — the card renders the human-readable label.</div>
-<div class="docs-note"><strong>Entity icon convention:</strong> <code style="font-family:monospace;font-size:11px;">entity.type === 'person'</code> → <code style="font-family:monospace;font-size:11px;">ph-user</code>; any other type → <code style="font-family:monospace;font-size:11px;">ph-building</code>. The card renders the icon inside the entity badge automatically.</div>
+<div class="docs-note"><strong>Priority and deadline are backend-assigned.</strong> The card never works them out. The deadline pill follows the date alone: overdue, within a week, on track, or none (decision 121). The pills are the modal’s: priority is tinted with its glyph and how soon is tinted behind a dot. Priority has its own pill.</div>
+<div class="docs-note"><strong>The area chip is for cross-area feeds.</strong> Set <code style="font-family:monospace;font-size:11px;">area</code> and <code style="font-family:monospace;font-size:11px;">area-label</code> on Home. Leave them unset on a legal area page, where the page already says which area this is.</div>
+<div class="docs-note"><strong>Jurisdiction is for US companies only.</strong> Federal first, then states A to Z, then cities, each with its own glyph so the level is never shown by colour alone. A UK card has none. The card says nothing about coverage: an insight is about its own rule.</div>
+<div class="docs-note"><strong>One way in for the keyboard.</strong> A press anywhere on the card opens it, but Tab stops on See details, Flag as incorrect and Sources only. The card is an <code style="font-family:monospace;font-size:11px;">article</code> named by its headline, not a button.</div>
+<div class="docs-note"><strong>Every card’s button is secondary,</strong> in sentence case (decision 138). <code style="font-family:monospace;font-size:11px;">size="lead"</code> is the one exception: its button is primary and reads “View insight”. Set <code style="font-family:monospace;font-size:11px;">action-variant="secondary"</code> when the brief steps down.</div>
+<div class="docs-note"><strong>No Dismiss.</strong> Insights resolve the usual way; the card has no dismiss control.</div>
+<div class="docs-note"><strong>Legacy props still work.</strong> <code style="font-family:monospace;font-size:11px;">severity</code> stands in for priority (<code style="font-family:monospace;font-size:11px;">urgent</code> → Urgent, <code style="font-family:monospace;font-size:11px;">proactive</code> → High) and <code style="font-family:monospace;font-size:11px;">resolved</code> draws the closed row. <code style="font-family:monospace;font-size:11px;">explanation</code> stands in for <code style="font-family:monospace;font-size:11px;">why</code>, and <code style="font-family:monospace;font-size:11px;">dates[0]</code> for the deadline. <code style="font-family:monospace;font-size:11px;">entity</code>, <code style="font-family:monospace;font-size:11px;">relatedInsights</code>, <code style="font-family:monospace;font-size:11px;">subItems</code> and <code style="font-family:monospace;font-size:11px;">source-type</code> are no longer drawn; they pass through in the event detail.</div>
 </div>
 </div>
 
@@ -520,126 +670,72 @@ card.relatedInsights = [
 <script>
 (function () {
   customElements.whenDefined('la-insight-card').then(() => {
-
-    // ── Snapshot data ─────────────────────────────────────────────────────────
-    const ENTITIES = {
-      person:  { name: 'Jane Lee',     type: 'person',  id: 'p1' },
-      company: { name: 'Acme Pty Ltd', type: 'company', id: 'c1' },
+    const DEADLINES = {
+      overdue: { label: 'Overdue · 12 days', state: 'overdue' },
+      soon: { label: 'Due 4 Aug · 5 days', state: 'soon' },
+      track: { label: 'Due 22 Sep · 61 days', state: 'track' },
+      none: { label: 'No deadline', state: 'none' },
     };
-    const DATES = [{ date: '30 Jun 2026', label: 'Contract deadline' }];
-    const RELATED = [
-      { id: 'ins_002', headline: 'Missing IP assignment for Jane Lee', legalArea: 'IP Protection' },
+    const US = [
+      { level: 'federal', label: 'Federal' },
+      { level: 'state', label: 'California' },
+      { level: 'city', label: 'San Francisco, CA' },
     ];
-
-    const SNAP_CONTENT = {
-      urgent:    { headline: 'Unsigned employment contract — Jane Lee',      explanation: 'An unsigned contract is not legally binding and will fail due diligence review.' },
-      proactive: { headline: 'No employee handbook on file',                 explanation: 'An employee handbook reduces legal exposure and demonstrates good governance.' },
-      resolved:  { headline: 'Missing non-compete clause — John Smith',      explanation: 'Updated contract uploaded with non-compete clause included.' },
+    const BASE = {
+      area: 'governance',
+      areaLabel: 'Corporate Governance',
+      priority: 'high',
+      deadline: DEADLINES.track,
+      headline: 'Your Register of Members needs review',
+      why: 'It is missing details a register of members has to hold. Investors and Companies House both rely on it to show who owns the company.',
+      sources: [{ icon: 'ph-file-text', doc: 'Register of Members' }, { icon: 'ph-buildings', doc: 'Companies House' }],
     };
+    const fill = (id, props) => Object.assign(document.getElementById(id), BASE, props || {});
 
-    // ── Live card ──────────────────────────────────────────────────────────────
-    const liveCard = document.getElementById('live-card');
-    let currentSev = 'urgent';
-    let currentSrc = 'legal';
-    let currentEntity = 'person';
-    let currentDates  = true;
-    let currentRelated = false;
+    fill('anatomy-card');
+    fill('snap-urgent', { area: 'employment', areaLabel: 'Employment', priority: 'urgent', deadline: DEADLINES.overdue, headline: 'You need to get an employment contract signed', why: 'Neither copy of Priya Shah’s contract carries a signature, and her start date has passed.', sources: [{ icon: 'ph-file-text', doc: 'Employment Contract' }] });
+    fill('snap-us', { headline: 'Register the company in California', deadline: DEADLINES.soon, jurisdictions: [{ level: 'state', label: 'California' }], why: 'You have people working in California, which counts as doing business there. California requires you to register with the state before you do business there.', sources: [{ icon: 'ph-file-text', doc: 'Certificate of Incorporation' }] });
+    fill('size-default');
+    fill('size-small');
+    fill('size-lead', { headline: 'You need to get an employment contract signed', area: 'employment', areaLabel: 'Employment', priority: 'urgent', deadline: DEADLINES.overdue, why: 'Neither copy of Priya Shah’s contract carries a signature, and her start date has passed. Until it is signed, the terms you agreed are hard to rely on.', sources: [{ icon: 'ph-file-text', doc: 'Employment Contract' }] });
+    fill('snap-area', { area: '', areaLabel: '' });
+    fill('snap-narrow', { jurisdictions: US });
 
-    function updateLiveCard() {
-      const content = SNAP_CONTENT[currentSev];
-      liveCard.setAttribute('severity', currentSev);
-      liveCard.setAttribute('source-type', currentSrc);
-      liveCard.setAttribute('headline', content.headline);
-      liveCard.setAttribute('explanation', content.explanation);
-      liveCard.entity          = currentEntity === 'none' ? undefined : ENTITIES[currentEntity];
-      liveCard.dates           = currentDates   ? DATES   : undefined;
-      liveCard.relatedInsights = currentRelated ? RELATED : undefined;
+    // ── Live card ──
+    const live = fill('live-card');
+    const S = { priority: 'high', deadline: 'track', area: 'yes', jur: 'no', state: 'open' };
+    function update() {
+      live.priority = S.priority;
+      live.deadline = DEADLINES[S.deadline];
+      live.area = S.area === 'yes' ? 'governance' : '';
+      live.areaLabel = S.area === 'yes' ? 'Corporate Governance' : '';
+      live.jurisdictions = S.jur === 'yes' ? US : [];
+      live.severity = S.state === 'closed' ? 'resolved' : 'urgent';
     }
-
-    document.querySelectorAll('[data-sev]').forEach(btn => {
+    document.querySelectorAll('[data-k]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-sev]').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('[data-k="' + btn.dataset.k + '"]').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-        currentSev = btn.dataset.sev;
-        updateLiveCard();
-      });
-    });
-    document.querySelectorAll('[data-src]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-src]').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentSrc = btn.dataset.src;
-        updateLiveCard();
-      });
-    });
-    document.querySelectorAll('[data-entity]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-entity]').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentEntity = btn.dataset.entity;
-        updateLiveCard();
-      });
-    });
-    document.querySelectorAll('[data-dates]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-dates]').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentDates = btn.dataset.dates === 'yes';
-        updateLiveCard();
-      });
-    });
-    document.querySelectorAll('[data-related]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-related]').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentRelated = btn.dataset.related === 'yes';
-        updateLiveCard();
+        S[btn.dataset.k] = btn.dataset.v;
+        update();
       });
     });
 
-    // ── Event log ─────────────────────────────────────────────────────────────
+    // ── Event log ──
     const eventLog = document.getElementById('event-log');
     let logEmpty = true;
-
     function logEvent(name, detail) {
-      if (logEmpty) { eventLog.innerHTML = ''; logEmpty = false; }
+      if (logEmpty) { eventLog.textContent = ''; logEmpty = false; }
       const line = document.createElement('div');
-      line.style.cssText = 'display:flex; gap:8px; align-items:baseline; flex-wrap:wrap;';
-      const summary = name === 'la-insight-click'
-        ? `severity:${detail.severity} sourceType:${detail.sourceType}`
-        : `id:${detail.id}`;
-      line.innerHTML = `<span style="color:#7c7c9a;">${name}</span> <span style="color:#c3e88d;">${summary}</span>`;
+      const n = document.createElement('span'); n.style.color = '#7c7c9a'; n.textContent = name + ' ';
+      const d = document.createElement('span'); d.style.color = '#c3e88d';
+      d.textContent = name === 'la-insight-click' ? 'priority:' + detail.priority + ' area:' + (detail.area || 'none') : 'headline:' + detail.headline;
+      line.append(n, d);
       eventLog.prepend(line);
       if (eventLog.children.length > 5) eventLog.removeChild(eventLog.lastChild);
     }
-
-    liveCard.addEventListener('la-insight-click',    e => logEvent('la-insight-click',    e.detail));
-    liveCard.addEventListener('la-insight-navigate', e => logEvent('la-insight-navigate', e.detail));
-
-    updateLiveCard();
-
-    // ── Anatomy card ──────────────────────────────────────────────────────────
-    const anatomyCard = document.getElementById('anatomy-card');
-    anatomyCard.entity = ENTITIES.person;
-    anatomyCard.dates  = DATES;
-
-    // ── Snapshots ─────────────────────────────────────────────────────────────
-    const snapUrgent = document.getElementById('snap-urgent');
-    snapUrgent.entity = ENTITIES.person;
-    snapUrgent.dates  = DATES;
-
-    const snapResolved = document.getElementById('snap-resolved');
-    snapResolved.entity = { name: 'John Smith', type: 'person', id: 'p2' };
-
-    const snapRelated = document.getElementById('snap-related');
-    snapRelated.entity = ENTITIES.person;
-    snapRelated.relatedInsights = [
-      { id: 'ins_002', headline: 'Missing IP assignment for Jane Lee', legalArea: 'IP Protection' },
-      { id: 'ins_003', headline: 'Director consent form not signed',    legalArea: 'Corporate Governance' },
-    ];
-
-    const snapCompany = document.getElementById('snap-company');
-    snapCompany.entity = ENTITIES.company;
+    live.addEventListener('la-insight-click', (e) => logEvent('la-insight-click', e.detail));
+    live.addEventListener('la-insight-flag', (e) => logEvent('la-insight-flag', e.detail));
   });
 })();
 </script>

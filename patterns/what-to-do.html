@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What to do — LawAdvisor AI Design System</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg">
+  <script src="../bundle.js" defer></script>
+  <link rel="stylesheet" href="../docs-shell.css">
+  <link rel="stylesheet" href="../assets/vendor/phosphor/regular/style.css">
+  <link rel="stylesheet" href="../assets/vendor/phosphor/fill/style.css">
+  <link rel="stylesheet" href="../assets/vendor/phosphor/bold/style.css">
+  
+</head>
+<body>
+
+  <header class="doc-topbar">
+    <div class="doc-topbar-inner">
+      <div class="doc-topbar-left">
+        <button id="nav-toggle" class="doc-nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <i class="ph ph-list" aria-hidden="true"></i>
+        </button>
+        <a href="../index.html" class="doc-brand" aria-label="LawAdvisor AI Design System — home">
+          <img src="../assets/brand/logo-mark.svg" alt="" class="doc-logo-mark">
+        </a>
+      </div>
+      <nav class="doc-topnav">
+        <a href="../docs/">Docs</a>
+        <a href="../foundations/">Foundations</a>
+        <a href="../components/">Components</a>
+        <a href="../pages/">Pages</a>
+        <a href="../patterns/" class="active">Patterns</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-container">
+    <div class="doc-drawer" id="doc-drawer">
+      <nav class="doc-drawer-primary" aria-label="Sections">
+        <a href="../docs/">Docs</a>
+        <a href="../foundations/">Foundations</a>
+        <a href="../components/">Components</a>
+        <a href="../pages/">Pages</a>
+        <a href="../patterns/" class="active">Patterns</a>
+      </nav>
+      
+<nav class="docs-nav" id="docs-nav">
+  <h3 class="docs-nav-title"><a href="../patterns/" style="color:inherit;text-decoration:none;">← Patterns</a></h3>
+
+  
+  <div class="docs-nav-group">
+    
+      <a href="#overview" class="docs-nav-item" data-nav-id="overview">Overview</a>
+    
+      <a href="#examples" class="docs-nav-item" data-nav-id="examples">Examples</a>
+    
+      <a href="#which" class="docs-nav-item" data-nav-id="which">Which form</a>
+    
+      <a href="#rules" class="docs-nav-item" data-nav-id="rules">Rules</a>
+    
+  </div>
+  
+
+  <div class="docs-nav-group">
+    <span class="docs-nav-title">Elsewhere</span>
+    <a class="docs-nav-item" href="../index.html">Overview</a>
+    <a class="docs-nav-item" href="../components/">Components</a>
+    <a class="docs-nav-item" href="../foundations/">Foundations</a>
+    <a class="docs-nav-item" href="../pages/">Pages</a>
+  </div>
+</nav>
+
+    </div>
+
+    <div class="nav-scrim" id="nav-scrim" hidden></div>
+
+    <div class="page-content">
+      <div class="page-content-inner">
+        
+
+<div class="preview-header" id="overview">
+  <h1>What to do</h1>
+  <p>After the reason, one thing to do. We recommend it by name, offer upload for a founder who already has it, and put one button in the footer named for what it does. When there is nothing to start, a band says so and the button records it done.</p>
+</div>
+<p style="margin-top:8px;font-size:12px;color:var(--la-color-text-muted);">Draft of 4 Dec 2026, from the launch dashboard and the US onboarding prototype. Not reviewed.</p>
+
+<div class="preview-header" id="examples" style="margin-top:8px;">
+  <h1>Examples</h1>
+  <p>Each opens the insight modal in that form.</p>
+</div>
+
+<div class="preview-group">
+  <div class="preview-frame" style="display:block;padding:24px;overflow:visible;">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;" id="wtd-buttons">
+      <la-button data-wtd="tile" variant="secondary" size="sm">A tile, then upload</la-button>
+      <la-button data-wtd="started" variant="secondary" size="sm">A tile in progress</la-button>
+      <la-button data-wtd="band" variant="secondary" size="sm">A band</la-button>
+      <la-button data-wtd="sign" variant="secondary" size="sm">Three choices</la-button>
+      <la-button data-wtd="upload" variant="secondary" size="sm">Upload only</la-button>
+    </div>
+    <la-insight-modal id="wtd-modal"></la-insight-modal>
+  </div>
+</div>
+
+<div class="preview-header" id="which" style="margin-top:8px;">
+  <h1>Which form</h1>
+</div>
+
+<div class="preview-group">
+<div class="preview-frame" style="padding:0;overflow:auto;">
+<table style="width:100%;border-collapse:collapse;font-size:13px;">
+<thead><tr style="border-bottom:1px solid var(--la-color-border-light);"><th style="padding:10px 16px;text-align:left;font-weight:600;">When</th><th style="padding:10px 16px;text-align:left;font-weight:600;">What to do shows</th><th style="padding:10px 16px;text-align:left;font-weight:600;">The button</th></tr></thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--la-color-border-light);"><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">We can start it: a playbook or a document</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">The recommended tile, then “Already have it? Upload it and we’ll check it.”</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">Start playbook, or Create document</td></tr>
+<tr style="border-bottom:1px solid var(--la-color-border-light);"><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">It is already started</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">The same tile, marked In progress</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">Continue playbook, or Continue document</td></tr>
+<tr style="border-bottom:1px solid var(--la-color-border-light);"><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">There is nothing to start (a filing, a contract step)</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">A band: one or two lines on how it closes</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">Mark as done</td></tr>
+<tr style="border-bottom:1px solid var(--la-color-border-light);"><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">A document on file needs a signature</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">Three choices: sign it, create a new one, or upload a signed copy</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">Sign document, Create document, or Continue</td></tr>
+<tr style="border-bottom:1px solid var(--la-color-border-light);"><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">Only a document closes it and we have none to offer</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">The drop zone alone</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">None: upload is the way</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="preview-header" id="rules" style="margin-top:8px;">
+  <h1>Rules</h1>
+</div>
+
+<div class="preview-group">
+  <div class="preview-frame preview-frame--stack" style="padding:24px;">
+    <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--la-color-text-secondary);line-height:1.6;">
+      <li>One recommendation. Never a list of equal options; if there are two honest routes, one is the tile and the other is upload beneath it.</li>
+      <li>One button, in the footer, on the right. It is named for what it does, in sentence case, with an arrow when it leads somewhere.</li>
+      <li>The tile is not a button. It names the thing; the footer button starts it.</li>
+      <li>Upload is always offered where a document can close the insight, because we cannot see what a founder already holds.</li>
+      <li>An insight that closes on a document never offers Mark as done. Recording it done is for things we cannot check.</li>
+      <li>Mark as done asks how it was dealt with before it closes, and the reason goes on the record.</li>
+      <li>Flag as incorrect sits on the left of the same footer. It is a way out, never the recommendation.</li>
+      <li>The insight’s tracker category picks the form. <code style="font-family:monospace;font-size:12px;">la-insight-modal</code> documents the seven.</li>
+    </ul>
+  </div>
+</div>
+
+
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/doc-shell.js" defer></script>
+  
+
+<script>
+(function () {
+  customElements.whenDefined('la-insight-modal').then(() => {
+    const BLANK = { category: 0, priority: 'medium', deadline: undefined, recommendation: undefined, sign: undefined, jurisdictions: [], issues: [], sources: [], laws: [], bandText: '', guidance: '', actionType: 'confirm', resolved: false,
+      resolveReasons: [{ id: 'done-elsewhere', label: 'I’ve already done this elsewhere' }, { id: 'other', label: 'Something else' }] };
+    const HS = { area: 'Employment', headline: 'You need a health and safety policy', reason: 'You now employ five people. An employer with five or more staff has to have a written health and safety policy.', deadline: { label: '22 December 2026', sub: '18 days from now' } };
+    const EX = {
+      tile: Object.assign({ category: 3, recommendation: { kind: 'playbook', title: 'Create a health and safety policy', line: 'Your decisions, your people, one signature.', steps: 4, id: 'pb-health-safety' } }, HS),
+      started: Object.assign({ category: 3, recommendation: { kind: 'playbook', title: 'Create a health and safety policy', line: 'Your decisions, your people, one signature.', steps: 4, id: 'pb-health-safety', started: true } }, HS),
+      band: { category: 1, area: 'Corporate Governance', headline: 'Your confirmation statement is due', reason: 'Every company confirms its details with the register once a year.', deadline: { label: '9 January 2027', sub: '36 days from now' } },
+      sign: { category: 6, area: 'Employment', headline: 'You need to get an employment contract signed', reason: 'Neither copy of Priya Shah’s contract carries a signature, and her start date has passed.', sign: { doc: 'Employment Contract · Priya Shah', line: 'Send it for signature as it stands.', create: { title: 'Employment contract', line: 'Start a new one from our template.', id: 'doc-employment-contract' } } },
+      upload: { category: 5, area: 'Commercial Agreements', headline: 'Your supplier agreement is out of date', reason: 'The copy we hold ended in March. If it was renewed, we have not seen the new one.', actionType: 'upload' },
+    };
+    const m = document.getElementById('wtd-modal');
+    m.addEventListener('la-insight-close', () => { m.open = false; });
+    document.getElementById('wtd-buttons').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-wtd]'); if (!b) return;
+      Object.assign(m, BLANK, EX[b.dataset.wtd]); m.open = true;
+    });
+  });
+})();
+</script>
+
+
+</body>
+</html>

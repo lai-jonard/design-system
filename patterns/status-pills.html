@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Status pills — LawAdvisor AI Design System</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg">
+  <script src="../bundle.js" defer></script>
+  <link rel="stylesheet" href="../docs-shell.css">
+  <link rel="stylesheet" href="../assets/vendor/phosphor/regular/style.css">
+  <link rel="stylesheet" href="../assets/vendor/phosphor/fill/style.css">
+  <link rel="stylesheet" href="../assets/vendor/phosphor/bold/style.css">
+  
+</head>
+<body>
+
+  <header class="doc-topbar">
+    <div class="doc-topbar-inner">
+      <div class="doc-topbar-left">
+        <button id="nav-toggle" class="doc-nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <i class="ph ph-list" aria-hidden="true"></i>
+        </button>
+        <a href="../index.html" class="doc-brand" aria-label="LawAdvisor AI Design System — home">
+          <img src="../assets/brand/logo-mark.svg" alt="" class="doc-logo-mark">
+        </a>
+      </div>
+      <nav class="doc-topnav">
+        <a href="../docs/">Docs</a>
+        <a href="../foundations/">Foundations</a>
+        <a href="../components/">Components</a>
+        <a href="../pages/">Pages</a>
+        <a href="../patterns/" class="active">Patterns</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-container">
+    <div class="doc-drawer" id="doc-drawer">
+      <nav class="doc-drawer-primary" aria-label="Sections">
+        <a href="../docs/">Docs</a>
+        <a href="../foundations/">Foundations</a>
+        <a href="../components/">Components</a>
+        <a href="../pages/">Pages</a>
+        <a href="../patterns/" class="active">Patterns</a>
+      </nav>
+      
+<nav class="docs-nav" id="docs-nav">
+  <h3 class="docs-nav-title"><a href="../patterns/" style="color:inherit;text-decoration:none;">← Patterns</a></h3>
+
+  
+  <div class="docs-nav-group">
+    
+      <a href="#overview" class="docs-nav-item" data-nav-id="overview">Overview</a>
+    
+      <a href="#examples" class="docs-nav-item" data-nav-id="examples">Examples</a>
+    
+      <a href="#which" class="docs-nav-item" data-nav-id="which">Which pill</a>
+    
+      <a href="#rules" class="docs-nav-item" data-nav-id="rules">Rules</a>
+    
+  </div>
+  
+
+  <div class="docs-nav-group">
+    <span class="docs-nav-title">Elsewhere</span>
+    <a class="docs-nav-item" href="../index.html">Overview</a>
+    <a class="docs-nav-item" href="../components/">Components</a>
+    <a class="docs-nav-item" href="../foundations/">Foundations</a>
+    <a class="docs-nav-item" href="../pages/">Pages</a>
+  </div>
+</nav>
+
+    </div>
+
+    <div class="nav-scrim" id="nav-scrim" hidden></div>
+
+    <div class="page-content">
+      <div class="page-content-inner">
+        
+
+<div class="preview-header" id="overview">
+  <h1>Status pills</h1>
+  <p>A row of pills says several things at once. Priority is tinted and carries a glyph, so urgency reads at a glance and never by colour alone. The deadline is tinted with a leading dot. A fact that is not a state, such as a jurisdiction, is a quiet outline. All of it is <code style="font-family:monospace;font-size:12px;">la-badge</code>.</p>
+</div>
+<p style="margin-top:8px;font-size:12px;color:var(--la-color-text-muted);">Draft of 4 Dec 2026, from the launch dashboard and the US onboarding prototype. Not reviewed.</p>
+
+<div class="preview-header" id="examples" style="margin-top:8px;">
+  <h1>Examples</h1>
+</div>
+
+<div class="preview-group">
+  <div class="preview-label">An insight’s pills: priority, deadline, jurisdictions. Only the deadline carries colour</div>
+  <div class="preview-frame" style="padding:24px;gap:8px;flex-wrap:wrap;justify-content:flex-start;">
+    <la-badge appearance="ghost" variant="warning"><i slot="icon" class="ph ph-arrow-up" aria-hidden="true"></i>High priority</la-badge>
+    <la-badge appearance="ghost" variant="warning" lead-dot>Due in 5 days</la-badge>
+    <la-badge appearance="outline"><i slot="icon" class="ph ph-bank" aria-hidden="true"></i>Federal</la-badge>
+    <la-badge appearance="outline"><i slot="icon" class="ph ph-map-pin" aria-hidden="true"></i>California</la-badge>
+  </div>
+</div>
+<div class="preview-group">
+  <div class="preview-label">The deadline’s four states</div>
+  <div class="preview-frame" style="padding:24px;gap:8px;flex-wrap:wrap;justify-content:flex-start;">
+    <la-badge appearance="ghost" variant="danger" lead-dot>Overdue by 12 days</la-badge>
+    <la-badge appearance="ghost" variant="warning" lead-dot>Due in 5 days</la-badge>
+    <la-badge appearance="ghost" variant="success" lead-dot>Due in 42 days</la-badge>
+    <la-badge appearance="outline" lead-dot>No deadline</la-badge>
+  </div>
+</div>
+<div class="preview-group">
+  <div class="preview-label">Not this: every pill tinted. Nothing reads first, and priority and deadline argue</div>
+  <div class="preview-frame" style="padding:24px;gap:8px;flex-wrap:wrap;justify-content:flex-start;">
+    <la-badge appearance="ghost" variant="danger">Urgent priority</la-badge>
+    <la-badge appearance="ghost" variant="success">Due in 42 days</la-badge>
+    <la-badge appearance="ghost" variant="info">California</la-badge>
+  </div>
+</div>
+
+<div class="preview-header" id="which" style="margin-top:8px;">
+  <h1>Which pill</h1>
+</div>
+
+<div class="preview-group">
+<div class="preview-frame" style="padding:0;overflow:auto;">
+<table style="width:100%;border-collapse:collapse;font-size:13px;">
+<thead><tr style="border-bottom:1px solid var(--la-color-border-light);"><th style="padding:10px 16px;text-align:left;font-weight:600;">It says</th><th style="padding:10px 16px;text-align:left;font-weight:600;">Pill</th><th style="padding:10px 16px;text-align:left;font-weight:600;">Example</th></tr></thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--la-color-border-light);"><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">A fact that is not a state</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;"><code style="font-family:monospace;font-size:12px;">appearance="outline"</code></td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">Priority, jurisdiction, a document’s type</td></tr>
+<tr style="border-bottom:1px solid var(--la-color-border-light);"><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">Priority</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;"><code style="font-family:monospace;font-size:12px;">appearance="ghost"</code> with a glyph in the icon slot: urgent danger and warning-circle, high warning and arrow-up, medium neutral and equals, low neutral and arrow-down</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;"><la-badge appearance="ghost" variant="danger"><i slot="icon" class="ph ph-warning-circle" aria-hidden="true"></i>Urgent priority</la-badge></td></tr>
+<tr style="border-bottom:1px solid var(--la-color-border-light);"><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">How soon: the deadline</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;"><code style="font-family:monospace;font-size:12px;">appearance="ghost"</code> with <code style="font-family:monospace;font-size:12px;">lead-dot</code></td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">A deadline: overdue, due soon, on track</td></tr>
+<tr style="border-bottom:1px solid var(--la-color-border-light);"><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">A state that has no value</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;"><code style="font-family:monospace;font-size:12px;">appearance="outline"</code> with <code style="font-family:monospace;font-size:12px;">lead-dot</code></td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">No deadline</td></tr>
+<tr style="border-bottom:1px solid var(--la-color-border-light);"><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">A status in a table column</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;"><code style="font-family:monospace;font-size:12px;">appearance="dot"</code>, no pill</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">In progress, Blocked, Complete</td></tr>
+<tr style="border-bottom:1px solid var(--la-color-border-light);"><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">A count</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;"><code style="font-family:monospace;font-size:12px;">type="counter"</code></td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">3 open</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="preview-header" id="rules" style="margin-top:8px;">
+  <h1>Rules</h1>
+</div>
+
+<div class="preview-group">
+  <div class="preview-frame preview-frame--stack" style="padding:24px;">
+    <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--la-color-text-secondary);line-height:1.6;">
+      <li>One coloured pill a row. If two states compete, the one tied to time wins and the other becomes an outline.</li>
+      <li>Colour follows how soon, not what kind: red overdue, amber within a week, green on track. Priority never takes a tint.</li>
+      <li>A tint always comes with words, and a level always with a glyph. Colour is never the only signal.</li>
+      <li>Order: where it belongs (the area), priority, deadline, then jurisdictions, Federal first.</li>
+      <li>Pills are not buttons. The one control in a pill row, such as “+3 more”, is dashed so it reads as one.</li>
+      <li>The same insight shows the same pills on the card and in the modal.</li>
+      <li>Draw them with <code style="font-family:monospace;font-size:12px;">la-badge</code>. A component does not style its own pills.</li>
+    </ul>
+  </div>
+</div>
+
+
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/doc-shell.js" defer></script>
+  
+
+
+</body>
+</html>

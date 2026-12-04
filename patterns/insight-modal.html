@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Insight modal — LawAdvisor AI Design System</title>
+  <title>Insight: card to modal — LawAdvisor AI Design System</title>
   <link rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg">
   <script src="../bundle.js" defer></script>
   <link rel="stylesheet" href="../docs-shell.css">
@@ -52,6 +52,8 @@
     
       <a href="#overview" class="docs-nav-item" data-nav-id="overview">Overview</a>
     
+      <a href="#where" class="docs-nav-item" data-nav-id="where">Which card where</a>
+    
       <a href="#examples" class="docs-nav-item" data-nav-id="examples">Examples</a>
     
       <a href="#event-chain" class="docs-nav-item" data-nav-id="event-chain">Event chain</a>
@@ -79,8 +81,29 @@
         
 
 <div class="preview-header" id="overview">
-  <h1>Insight modal</h1>
-  <p>Clicking an insight row fires <code>la-insight-select</code>; the consumer populates and opens <code>la-insight-modal</code>. The modal overlays the page — it does not navigate. The consumer controls all state; the component never routes itself.</p>
+  <h1>Insight: card to modal</h1>
+  <p>An insight is met on a card and read in full in the modal. The card says where it belongs, what has happened, why it matters and what to do; the modal carries the full reason, the one thing to do, and the facts behind it. The page owns the state: a card fires <code style="font-family:monospace;font-size:12px;">la-insight-click</code>, and the page fills and opens <code style="font-family:monospace;font-size:12px;">la-insight-modal</code>. Neither component routes.</p>
+</div>
+<p style="margin-top:8px;font-size:12px;color:var(--la-color-text-muted);">Draft of 4 Dec 2026, from the launch dashboard and the US onboarding prototype. Not reviewed.</p>
+
+<div class="preview-header" id="where" style="margin-top:8px;">
+  <h1>Which card where</h1>
+  <p>One card, three sizes. Where it sits decides which.</p>
+</div>
+
+<div class="preview-group">
+<div class="preview-frame" style="padding:0;overflow:auto;">
+<table style="width:100%;border-collapse:collapse;font-size:13px;">
+<thead><tr style="border-bottom:1px solid var(--la-color-border-light);"><th style="padding:10px 16px;text-align:left;font-weight:600;">Surface</th><th style="padding:10px 16px;text-align:left;font-weight:600;">Card</th><th style="padding:10px 16px;text-align:left;font-weight:600;">Opens the modal from</th></tr></thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--la-color-border-light);"><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">A feed: Home, a legal area page</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;"><code style="font-family:monospace;font-size:12px;">la-insight-card</code>, default size</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">The card or See details</td></tr>
+<tr style="border-bottom:1px solid var(--la-color-border-light);"><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">Today’s brief, the lead</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;"><code style="font-family:monospace;font-size:12px;">size="lead"</code>, inside <code style="font-family:monospace;font-size:12px;">la-brief</code></td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">View insight only</td></tr>
+<tr style="border-bottom:1px solid var(--la-color-border-light);"><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">Today’s brief, Up next</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">A row in the brief, not a card</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">The row</td></tr>
+<tr style="border-bottom:1px solid var(--la-color-border-light);"><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">A document’s details or preview, a phone</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;"><code style="font-family:monospace;font-size:12px;">size="small"</code></td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">The card or See details</td></tr>
+<tr style="border-bottom:1px solid var(--la-color-border-light);"><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">A closed insight</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">The quiet row (<code style="font-family:monospace;font-size:12px;">severity="resolved"</code>)</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">The row, read-only</td></tr>
+</tbody>
+</table>
+</div>
 </div>
 
 <div class="preview-header" id="examples" style="margin-top:8px;">
@@ -88,45 +111,36 @@
 </div>
 
 <div class="preview-group">
-  <div class="preview-label">Insight card — click to open modal</div>
+  <div class="preview-label">A feed card. Press it, or See details, to open the modal</div>
   <div class="preview-frame preview-frame--stack" style="padding:24px;">
-    <la-insight-card
-      id="demo-insight"
-      type="missing_document"
-      heading="Missing document"
-      summary="The IP Assignment Agreement for Alex Chen is missing. This is required before any equity transfer."
-      source-name="IP Assignment Agreement"
-    ></la-insight-card>
+    <div style="max-width:720px;width:100%;"><la-insight-card id="pat-card"></la-insight-card></div>
   </div>
 </div>
-
 <div class="preview-group">
-  <div class="preview-label">Event log — <code>la-insight-select</code></div>
-  <div class="preview-frame" id="insight-event-log" style="min-height:48px;padding:14px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--la-color-text-muted);flex-direction:column;align-items:flex-start;gap:4px;">
-    <span style="color:var(--la-color-text-faint);">Click the insight card above to see the event fire.</span>
+  <div class="preview-label">The same insight at the small size, as a document’s details show it</div>
+  <div class="preview-frame preview-frame--stack" style="padding:24px;">
+    <div style="max-width:340px;width:100%;"><la-insight-card id="pat-small" size="small" hide-flag></la-insight-card></div>
   </div>
 </div>
-
-<la-insight-modal
-  id="demo-insight-modal"
-  heading="Missing document"
-  type="missing_document"
-  action-type="upload"
-  summary="The IP Assignment Agreement for Alex Chen is missing. This is required before any equity transfer."
-  source-name="IP Assignment Agreement"
-></la-insight-modal>
+<la-insight-modal id="pat-modal"></la-insight-modal>
 
 <div class="preview-header" id="event-chain" style="margin-top:8px;">
   <h1>Event chain</h1>
 </div>
 
 <div class="preview-group">
-  <div class="preview-frame preview-frame--stack" style="padding:24px;">
-    <div style="background:var(--doc-surface-2);border:1px solid var(--doc-border);border-radius:8px;padding:16px 20px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--doc-text-2);white-space:pre;line-height:1.7;">click insight row  → la-insight-select   → open modal
-"View document"    → la-insight-navigate → close + navigate
-upload action      → la-insight-upload   → processing → resolved
-X / backdrop       → la-insight-close    → close modal</div>
-  </div>
+<div class="preview-frame" style="padding:0;overflow:auto;">
+<table style="width:100%;border-collapse:collapse;font-size:13px;">
+<thead><tr style="border-bottom:1px solid var(--la-color-border-light);"><th style="padding:10px 16px;text-align:left;font-weight:600;">Step</th><th style="padding:10px 16px;text-align:left;font-weight:600;">Who</th><th style="padding:10px 16px;text-align:left;font-weight:600;">What</th></tr></thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--la-color-border-light);"><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">1</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">Card</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">Fires <code style="font-family:monospace;font-size:12px;">la-insight-click</code> with the insight’s fields in its detail. <code style="font-family:monospace;font-size:12px;">la-insight-flag</code> if Flag as incorrect is pressed on the card.</td></tr>
+<tr style="border-bottom:1px solid var(--la-color-border-light);"><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">2</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">Page</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">Looks the insight up, sets the modal’s properties, sets <code style="font-family:monospace;font-size:12px;">open</code>.</td></tr>
+<tr style="border-bottom:1px solid var(--la-color-border-light);"><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">3</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">Modal</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">Fires the event for the one button: <code style="font-family:monospace;font-size:12px;">la-insight-playbook</code>, <code style="font-family:monospace;font-size:12px;">la-insight-resolution</code>, <code style="font-family:monospace;font-size:12px;">la-insight-upload</code>, <code style="font-family:monospace;font-size:12px;">la-insight-resolved</code> or <code style="font-family:monospace;font-size:12px;">la-insight-flagged</code>.</td></tr>
+<tr style="border-bottom:1px solid var(--la-color-border-light);"><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">4</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">Page</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">Acts on it: starts the playbook, opens the document flow, records the reason. Updates the feed.</td></tr>
+<tr style="border-bottom:1px solid var(--la-color-border-light);"><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">5</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">Modal</td><td style="padding:10px 16px;color:var(--la-color-text-secondary);vertical-align:top;">Fires <code style="font-family:monospace;font-size:12px;">la-insight-close</code>. The page clears <code style="font-family:monospace;font-size:12px;">open</code> and returns focus to the card that opened it.</td></tr>
+</tbody>
+</table>
+</div>
 </div>
 
 <div class="preview-header" id="rules" style="margin-top:8px;">
@@ -136,10 +150,13 @@ X / backdrop       → la-insight-close    → close modal</div>
 <div class="preview-group">
   <div class="preview-frame preview-frame--stack" style="padding:24px;">
     <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--la-color-text-secondary);line-height:1.6;">
-      <li>The modal overlays the page — it does not navigate.</li>
-      <li>The consumer catches events and controls modal state; the component never routes itself.</li>
-      <li>Close on X, backdrop click, or Escape.</li>
-      <li>Populate all props before setting <code style="font-family:monospace;font-size:12px;">open = true</code> — never show a partially populated modal.</li>
+      <li>The headline is the same words on the card and in the modal. So are the pills: priority, deadline, jurisdictions.</li>
+      <li>The modal overlays the page. Opening an insight never navigates; a deep link opens the page with the modal over it.</li>
+      <li>The card previews the reason in three lines. The full reason lives in the modal only.</li>
+      <li>A press anywhere on a feed card opens it, but the keyboard has one way in: See details. The lead opens from its button only.</li>
+      <li>Flag as incorrect is on the card and in the modal’s footer. Leave it off a small card in a narrow pane; the modal still has it.</li>
+      <li>When the modal closes, focus goes back to the card that opened it.</li>
+      <li>A closed insight opens read-only: no wash, no actions, a Close button.</li>
     </ul>
   </div>
 </div>
@@ -154,39 +171,31 @@ X / backdrop       → la-insight-close    → close modal</div>
 
 <script>
 (function () {
-  const card = document.getElementById('demo-insight');
-  const modal = document.getElementById('demo-insight-modal');
-  const log = document.getElementById('insight-event-log');
-
-  function logEvent(name) {
-    const line = document.createElement('div');
-    const time = new Date().toLocaleTimeString('en-GB', { hour12: false });
-    line.textContent = time + '  ' + name;
-    if (log.querySelector('span')) log.innerHTML = '';
-    log.insertBefore(line, log.firstChild);
-    if (log.children.length > 6) log.removeChild(log.lastChild);
-  }
-
-  if (card) {
-    card.addEventListener('click', () => {
-      logEvent('la-insight-select  { type: "missing_document", sourceName: "IP Assignment Agreement" }');
-      if (modal) modal.open = true;
+  Promise.all([customElements.whenDefined('la-insight-card'), customElements.whenDefined('la-insight-modal')]).then(() => {
+    const DL = { overdue: { label: 'Overdue by 12 days', state: 'overdue' }, soon: { label: 'Due in 5 days', state: 'soon' }, track: { label: 'Due in 42 days', state: 'track' } };
+    const INS = {
+      area: 'governance', areaLabel: 'Corporate Governance', priority: 'high', deadline: DL.track,
+      headline: 'Register the company in California',
+      why: 'You have people working in California, which counts as doing business there. California requires you to register with the state before you do business there.',
+      jurisdictions: [{ level: 'federal', label: 'Federal' }, { level: 'state', label: 'California' }],
+      sources: [{ icon: 'ph-file-text', doc: 'Certificate of Incorporation' }],
+    };
+    const MODAL = {
+      category: 4, area: 'Corporate Governance', priority: 'high', deadline: { label: '15 January 2027', sub: '42 days from now' },
+      headline: INS.headline, reason: INS.why,
+      jurisdictions: [{ level: 'federal' }, { level: 'state', name: 'California', code: 'CA' }],
+      bandText: 'Register the way you normally file, then mark this done.',
+      sources: [{ doc: 'Certificate of Incorporation', icon: 'ph-file-text' }],
+      laws: [{ name: 'California Corporations Code', section: '§ 2105' }],
+    };
+    const modal = document.getElementById('pat-modal');
+    let opener = null;
+    ['pat-card', 'pat-small'].forEach((id) => {
+      const c = Object.assign(document.getElementById(id), INS);
+      c.addEventListener('la-insight-click', () => { opener = c; Object.assign(modal, MODAL); modal.resolved = false; modal.open = true; });
     });
-    card.addEventListener('la-insight-select', (e) => {
-      logEvent('la-insight-select  ' + JSON.stringify(e.detail || {}));
-      if (modal) modal.open = true;
-    });
-  }
-
-  if (modal) {
-    modal.addEventListener('la-insight-close', () => {
-      logEvent('la-insight-close');
-    });
-    modal.addEventListener('la-insight-navigate', (e) => {
-      logEvent('la-insight-navigate  ' + JSON.stringify(e.detail || {}));
-      modal.open = false;
-    });
-  }
+    modal.addEventListener('la-insight-close', () => { modal.open = false; if (opener) opener.focus(); });
+  });
 })();
 </script>
 

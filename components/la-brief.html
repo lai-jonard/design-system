@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>la-brief — LawAdvisor AI Design System</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg">
+  <script src="../bundle.js" defer></script>
+  <link rel="stylesheet" href="../docs-shell.css">
+  <link rel="stylesheet" href="../assets/vendor/phosphor/regular/style.css">
+  <link rel="stylesheet" href="../assets/vendor/phosphor/fill/style.css">
+  <link rel="stylesheet" href="../assets/vendor/phosphor/bold/style.css">
+  
+</head>
+<body>
+
+  <header class="doc-topbar">
+    <div class="doc-topbar-inner">
+      <div class="doc-topbar-left">
+        <button id="nav-toggle" class="doc-nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <i class="ph ph-list" aria-hidden="true"></i>
+        </button>
+        <a href="../index.html" class="doc-brand" aria-label="LawAdvisor AI Design System — home">
+          <img src="../assets/brand/logo-mark.svg" alt="" class="doc-logo-mark">
+        </a>
+      </div>
+      <nav class="doc-topnav">
+        <a href="../docs/">Docs</a>
+        <a href="../foundations/">Foundations</a>
+        <a href="../components/" class="active">Components</a>
+        <a href="../pages/">Pages</a>
+        <a href="../patterns/">Patterns</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-container">
+    <div class="doc-drawer" id="doc-drawer">
+      <nav class="doc-drawer-primary" aria-label="Sections">
+        <a href="../docs/">Docs</a>
+        <a href="../foundations/">Foundations</a>
+        <a href="../components/" class="active">Components</a>
+        <a href="../pages/">Pages</a>
+        <a href="../patterns/">Patterns</a>
+      </nav>
+      
+<nav class="docs-nav" id="docs-nav">
+  <h3 class="docs-nav-title">la-brief</h3>
+
+  
+  <div class="docs-nav-group">
+    
+      <a href="#overview" class="docs-nav-item" data-nav-id="overview">Overview</a>
+    
+      <a href="#anatomy" class="docs-nav-item" data-nav-id="anatomy">Anatomy</a>
+    
+      <a href="#states" class="docs-nav-item" data-nav-id="states">States</a>
+    
+      <a href="#narrow" class="docs-nav-item" data-nav-id="narrow">Narrow</a>
+    
+      <a href="#api" class="docs-nav-item" data-nav-id="api">API</a>
+    
+  </div>
+  
+
+  <div class="docs-nav-group">
+    <a href="#reference" class="docs-nav-item" data-nav-id="reference">la-brief</a>
+    <a href="#properties" class="docs-nav-item docs-nav-item--subsection" data-nav-id="properties">Properties</a>
+    
+    <a href="#events" class="docs-nav-item docs-nav-item--subsection" data-nav-id="events">Events</a>
+    
+    
+    
+    
+    <a href="#notes" class="docs-nav-item docs-nav-item--subsection" data-nav-id="notes">Notes</a>
+    
+  </div>
+</nav>
+
+    </div>
+
+    <div class="nav-scrim" id="nav-scrim" hidden></div>
+
+    <div class="page-content">
+      <div class="page-content-inner">
+        
+
+<div class="preview-header" id="overview">
+<h1>la-brief</h1>
+<p>Today’s brief sits at the top of Home. It answers one question: what should I look at now? The lead holds one insight in full; Up next holds the ones after it as rows. The brief has one primary button. Draft of 4 Dec 2026, drawn from the Launch Dashboard prototype; not reviewed.</p>
+</div>
+
+<div class="preview-header" id="anatomy" style="margin-top:8px;">
+<h1>Anatomy</h1>
+<p>Lead (eyebrow · <code>la-insight-card size="lead"</code>) · Up next (heading · See all · <code>la-list-item</code> rows with <code>la-area-icon</code>)</p>
+</div>
+<div class="preview-group">
+<div class="preview-frame" style="align-items:flex-start;">
+<div style="max-width:980px;width:100%;"><la-brief id="b-anatomy"></la-brief></div>
+</div>
+</div>
+
+<div class="preview-header" id="states" style="margin-top:8px;">
+<h1>States</h1>
+<p>Pick a state. Setup is not an insight, so it carries no priority.</p>
+</div>
+<div class="controls">
+<div class="controls-row" id="b-buttons">
+<la-button size="sm" variant="secondary" data-b="insight">Insight leads</la-button>
+<la-button size="sm" variant="secondary" data-b="row">Setup as a row</la-button>
+<la-button size="sm" variant="secondary" data-b="lead">Setup leads</la-button>
+<la-button size="sm" variant="secondary" data-b="down">Button stepped down</la-button>
+<la-button size="sm" variant="secondary" data-b="one">One insight</la-button>
+<la-button size="sm" variant="secondary" data-b="clear">Nothing open</la-button>
+</div>
+</div>
+<div class="preview-group">
+<div class="preview-frame" style="align-items:flex-start;flex-direction:column;gap:12px;">
+<div style="max-width:980px;width:100%;"><la-brief id="b-state"></la-brief></div>
+<p id="b-log" style="font-size:12px;color:#8b93a7;margin:0;">Events show here.</p>
+</div>
+</div>
+
+<table class="docs-table" style="margin-top:16px;">
+<thead><tr><th>State</th><th>Lead</th><th>Up next</th><th>Primary button</th></tr></thead>
+<tbody>
+<tr><td>Insight leads</td><td>The first insight</td><td>The next two</td><td>View insight</td></tr>
+<tr><td>Setup as a row (default while setup is open)</td><td>The first insight</td><td>Complete setup, then one insight</td><td>View insight</td></tr>
+<tr><td>Setup leads</td><td>Complete setup, with progress</td><td>The first two insights</td><td>Complete setup</td></tr>
+<tr><td>Button stepped down</td><td>The first insight</td><td>As above</td><td>None here: the page has its own, so View insight is secondary</td></tr>
+<tr><td>Nothing open</td><td>Nothing needs you right now</td><td>Nothing else open.</td><td>None</td></tr>
+</tbody>
+</table>
+
+<div class="preview-header" id="narrow" style="margin-top:8px;">
+<h1>Narrow</h1>
+<p>At 760px of its own width or less, the brief becomes one column and Up next moves under the lead.</p>
+</div>
+<div class="preview-group">
+<div class="preview-frame" style="align-items:flex-start;">
+<div style="max-width:390px;width:100%;"><la-brief id="b-narrow"></la-brief></div>
+</div>
+</div>
+
+<div class="preview-header" id="api" style="margin-top:8px;">
+<h1>API</h1>
+</div>
+<table class="docs-table">
+<thead><tr><th>Property</th><th>Type</th><th>Default</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>insights</code></td><td><code>BriefInsight[]</code></td><td><code>[]</code></td><td>Open insights, most pressing first. Same fields as the insight card: headline, area, areaLabel, priority, deadline, jurisdictions, why, sources.</td></tr>
+<tr><td><code>setup</code></td><td><code>BriefSetup</code></td><td>unset</td><td><code>{done, total, nextLabel, areas, placement, line}</code>. <code>placement</code> is <code>row</code> (default) or <code>lead</code>. Leave unset once setup is complete.</td></tr>
+<tr><td><code>next-count</code></td><td>number</td><td><code>2</code></td><td>Rows in Up next, the setup row included.</td></tr>
+<tr><td><code>step-down</code></td><td>boolean</td><td><code>false</code></td><td>Makes View insight secondary, for a page that already has its one primary.</td></tr>
+<tr><td><code>heading</code></td><td>string</td><td>Today’s brief</td><td>The eyebrow over the lead.</td></tr>
+<tr><td><code>clear-text</code></td><td>string</td><td>written for you</td><td>The line under “Nothing needs you right now”.</td></tr>
+</tbody>
+</table>
+<table class="docs-table" style="margin-top:16px;">
+<thead><tr><th>Event</th><th>Detail</th><th>When</th></tr></thead>
+<tbody>
+<tr><td><code>la-brief-open</code></td><td><code>{insight}</code></td><td>View insight or an Up next row was pressed. Open <code>la-insight-modal</code>.</td></tr>
+<tr><td><code>la-brief-setup</code></td><td>none</td><td>Complete setup was pressed, in the lead or its row.</td></tr>
+<tr><td><code>la-brief-see-all</code></td><td>none</td><td>See all was pressed.</td></tr>
+<tr><td><code>la-insight-flag</code></td><td><code>{headline}</code></td><td>Flag as incorrect was pressed on the lead.</td></tr>
+</tbody>
+</table>
+
+
+<div class="docs">
+
+  <div id="reference" class="docs-section">
+    <h2>la-brief</h2>
+    <p>Today's brief: the one insight to look at now as la-insight-card size=lead, and the next ones as rows. One primary button. Fires la-brief-open, la-brief-setup and la-brief-see-all.</p>
+  </div>
+
+  
+    <div class="docs-divider"></div>
+    
+
+
+
+
+
+<div id="properties" class="docs-section">
+  <h3>Properties</h3>
+  <table class="docs-table">
+    <thead>
+      <tr><th>Property</th><th>Attribute</th><th>Type</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      
+        <tr>
+          <td>insights</td>
+          <td>—</td>
+          <td><span class="type">BriefInsight[]</span></td>
+          <td><span class="default">[]</span></td>
+          <td>Open insights, most pressing first. The first is the lead; the next few go to Up next.</td>
+        </tr>
+      
+        <tr>
+          <td>setup</td>
+          <td>—</td>
+          <td><span class="type">BriefSetup | undefined</span></td>
+          <td>—</td>
+          <td>Setup still to finish. Leave unset once setup is complete.</td>
+        </tr>
+      
+        <tr>
+          <td>nextCount</td>
+          <td><span class="default">next-count</span></td>
+          <td><span class="type">number</span></td>
+          <td><span class="default">2</span></td>
+          <td>How many rows Up next holds, the setup row included.</td>
+        </tr>
+      
+        <tr>
+          <td>stepDown</td>
+          <td><span class="default">step-down</span></td>
+          <td><span class="type">boolean</span></td>
+          <td><span class="default">false</span></td>
+          <td>Steps the lead's button down to secondary, for a page that already has its one primary.</td>
+        </tr>
+      
+        <tr>
+          <td>heading</td>
+          <td><span class="default">heading</span></td>
+          <td><span class="type">string</span></td>
+          <td><span class="default">&#39;Today’s brief&#39;</span></td>
+          <td>The eyebrow over the lead.</td>
+        </tr>
+      
+        <tr>
+          <td>clearText</td>
+          <td><span class="default">clear-text</span></td>
+          <td><span class="type">string</span></td>
+          <td><span class="default">&#39;&#39;</span></td>
+          <td>The line under "Nothing needs you right now".</td>
+        </tr>
+      
+    </tbody>
+  </table>
+</div>
+
+
+    
+    <div class="docs-divider"></div>
+
+
+<div id="events" class="docs-section">
+  <h3>Events</h3>
+  <table class="docs-table">
+    <thead>
+      <tr><th>Event</th><th>Type</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      
+        <tr>
+          <td>name</td>
+          <td><span class="type">CustomEvent</span></td>
+          <td>—</td>
+        </tr>
+      
+        <tr>
+          <td>la-brief-open</td>
+          <td>—</td>
+          <td>An insight was opened, from the lead or a row. Detail: `{insight}`.</td>
+        </tr>
+      
+        <tr>
+          <td>la-brief-setup</td>
+          <td>—</td>
+          <td>Complete setup was pressed, in the lead or its row.</td>
+        </tr>
+      
+        <tr>
+          <td>la-brief-see-all</td>
+          <td>—</td>
+          <td>See all was pressed.</td>
+        </tr>
+      
+        <tr>
+          <td>la-insight-flag</td>
+          <td>—</td>
+          <td>From the lead card: Flag as incorrect was pressed.</td>
+        </tr>
+      
+    </tbody>
+  </table>
+</div>
+
+
+    
+  
+
+  
+
+</div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/doc-shell.js" defer></script>
+  
+
+<script>
+(function () {
+  var INS = [
+    {id: 'i1', headline: 'Register for payroll tax in California', area: 'employment', areaLabel: 'Employment', priority: 'high',
+     deadline: {state: 'soon', label: 'Due 18 Dec'}, jurisdictions: [{level: 'state', label: 'California'}],
+     why: 'You have an employee working in California. The state expects you to register within 15 days of paying wages there.'},
+    {id: 'i2', headline: 'Two contractor agreements are unsigned', area: 'commercial', areaLabel: 'Commercial', priority: 'medium'},
+    {id: 'i3', headline: 'File your annual report in Delaware', area: 'governance', areaLabel: 'Governance', priority: 'medium'}
+  ];
+  var SETUP = {done: 2, total: 6, nextLabel: 'Data Protection', areas: ['data', 'ip', 'fundraising', 'commercial']};
+  function set(el, k) {
+    el.stepDown = k === 'down';
+    el.insights = k === 'clear' ? [] : k === 'one' ? INS.slice(0, 1) : INS;
+    el.setup = k === 'row' || k === 'down' ? SETUP : k === 'lead' ? Object.assign({placement: 'lead'}, SETUP) : undefined;
+  }
+  function boot() {
+    var a = document.getElementById('b-anatomy'), s = document.getElementById('b-state'), n = document.getElementById('b-narrow');
+    if (!a || !s || !n) return;
+    set(a, 'insight'); set(s, 'insight'); set(n, 'row');
+    document.getElementById('b-buttons').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-b]'); if (b) set(s, b.getAttribute('data-b'));
+    });
+    var log = document.getElementById('b-log');
+    ['la-brief-open', 'la-brief-setup', 'la-brief-see-all', 'la-insight-flag'].forEach(function (n) {
+      s.addEventListener(n, function (e) {
+        log.textContent = n + (e.detail && e.detail.insight ? ' · ' + e.detail.insight.headline : '');
+      });
+    });
+  }
+  if (customElements.get('la-brief')) boot(); else customElements.whenDefined('la-brief').then(boot);
+})();
+</script>
+
+
+</body>
+</html>
