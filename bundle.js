@@ -19867,6 +19867,14 @@
            * keeps only the count.
            */
           this.checklistAction = '';
+          /**
+           * Show the card as a summary: its heading, its line and its button, with no
+           * steps to open. For a card whose list is reviewed somewhere else, such as
+           * the documents still to add after setup, where the button opens the page
+           * that lists them. The steps still decide when the card retires. In the
+           * folded rail it is the glyph alone, with no done count.
+           */
+          this.checklistSummary = false;
           this._snapped = false;
           this._userMenuOpen = false;
           this._userMenuClosing = false;
@@ -20177,6 +20185,27 @@
           if (done === steps.length)
               return A;
           const firstTodo = steps.find((s) => !s.done);
+          // Folded rail, summary card: the glyph alone. Its steps aren't the card's
+          // subject, so a done count would mislead; the heading and line go in the
+          // name and the tooltip.
+          if (this.collapsed && this.checklistSummary) {
+              const name = this.checklistSub
+                  ? `${this.checklistTitle}, ${this.checklistSub}`
+                  : this.checklistTitle;
+              return b `
+        <div class="checklist">
+          <button
+            type="button"
+            class="checklist-mini"
+            title=${name}
+            aria-label="${name}. Open the sidebar to see it."
+            @click=${() => this._toggleCollapse()}
+          >
+            <i class="ph ph-list-checks" aria-hidden="true"></i>
+          </button>
+        </div>
+      `;
+          }
           if (this.collapsed) {
               return b `
         <div class="checklist">
@@ -20190,6 +20219,21 @@
             <i class="ph ph-list-checks" aria-hidden="true"></i>
             <span>${done}/${steps.length}</span>
           </button>
+        </div>
+      `;
+          }
+          if (this.checklistSummary) {
+              return b `
+        <div class="checklist is-summary">
+          <div class="checklist-head">
+            <span class="checklist-head-text">
+              <span class="checklist-title">${this.checklistTitle}</span>
+              ${this.checklistSub
+                ? b `<span class="checklist-sub">${this.checklistSub}</span>`
+                : ''}
+            </span>
+          </div>
+          ${this._renderChecklistAction()}
         </div>
       `;
           }
@@ -20257,23 +20301,26 @@
           </div>
         </div>
 
-        ${this.checklistAction
-            ? b `
-              <div class="checklist-action">
-                <la-button
-                  variant="primary"
-                  size="sm"
-                  block
-                  @click=${() => this._actionClicked()}
-                >
-                  ${this.checklistAction}
-                  <i class="ph ph-arrow-right" slot="icon-right" aria-hidden="true"></i>
-                </la-button>
-              </div>
-            `
-            : A}
+        ${this._renderChecklistAction()}
       </div>
     `;
+      }
+      _renderChecklistAction() {
+          return this.checklistAction
+              ? b `
+          <div class="checklist-action">
+            <la-button
+              variant="primary"
+              size="sm"
+              block
+              @click=${() => this._actionClicked()}
+            >
+              ${this.checklistAction}
+              <i class="ph ph-arrow-right" slot="icon-right" aria-hidden="true"></i>
+            </la-button>
+          </div>
+        `
+              : A;
       }
       render() {
           return b `
@@ -21331,13 +21378,19 @@
         padding-top: 2px;
       }
 
+      /* Summary: the heading is a label, not a toggle; the button is the way in. */
+      .checklist.is-summary .checklist-head { cursor: default; }
+      .checklist.is-summary .checklist-head:hover { background: transparent; }
+
       /* Collapsed rail — glyph and count, nothing else. */
       .checklist-mini {
         display: flex;
         flex-direction: column;
         align-items: center;
+        justify-content: center;
         gap: 2px;
         width: 100%;
+        min-height: 32px;
         padding: 6px 0;
         border: 0;
         background: transparent;
@@ -21636,6 +21689,9 @@
   __decorate$G([
       n({ attribute: 'checklist-action' })
   ], exports.LaSidebar.prototype, "checklistAction", void 0);
+  __decorate$G([
+      n({ type: Boolean, attribute: 'checklist-summary' })
+  ], exports.LaSidebar.prototype, "checklistSummary", void 0);
   __decorate$G([
       r$1()
   ], exports.LaSidebar.prototype, "_snapped", void 0);

@@ -56,6 +56,8 @@
     
       <a href="#snapshots" class="docs-nav-item" data-nav-id="snapshots">Snapshots</a>
     
+      <a href="#checklist" class="docs-nav-item" data-nav-id="checklist">Checklist card</a>
+    
   </div>
   
 
@@ -204,6 +206,37 @@
 <div class="snapshot-card-label">Collapsed · Corp Gov active</div>
 <div class="snapshot-shell">
 <la-sidebar active-area="corp-gov" collapsed="" unlocked-areas='["corp-gov","fundraising"]'></la-sidebar>
+</div>
+</div>
+</div>
+
+<div class="preview-header" id="checklist" style="margin-top:40px;">
+<h1>Checklist card</h1>
+<p>A card above the account row for work the founder hasn't finished: setting up their legal areas, then the documents those areas ask for. Set <code style="font-family:monospace;color:#c3e88d;font-size:12px;">checklist</code> (an array of steps) and it shows; it retires itself once every step is done. <code style="font-family:monospace;color:#c3e88d;font-size:12px;">checklist-action</code> adds one button, which fires <code style="font-family:monospace;color:#c3e88d;font-size:12px;">la-checklist-action</code>. <code style="font-family:monospace;color:#c3e88d;font-size:12px;">checklist-summary</code> shows the card as its heading, line and button only, for a list the founder reviews on a page of its own (decision 216).</p>
+</div>
+<div class="snapshot-row">
+<div class="snapshot-card">
+<div class="snapshot-card-label">Steps · Complete setup</div>
+<div class="snapshot-shell">
+<la-sidebar active-area="dashboard" unlocked-areas='["corp-gov"]' id="ck-steps" checklist-title="Complete setup" checklist-sub="Next: Employment · about 3 minutes" checklist-action="Complete setup"></la-sidebar>
+</div>
+</div>
+<div class="snapshot-card">
+<div class="snapshot-card-label">Steps · folded rail</div>
+<div class="snapshot-shell">
+<la-sidebar active-area="dashboard" unlocked-areas='["corp-gov"]' collapsed="" id="ck-steps-mini" checklist-title="Complete setup" checklist-sub="Next: Employment · about 3 minutes" checklist-action="Complete setup"></la-sidebar>
+</div>
+</div>
+<div class="snapshot-card">
+<div class="snapshot-card-label">Summary · Documents to add</div>
+<div class="snapshot-shell">
+<la-sidebar active-area="dashboard" unlocked-areas='["corp-gov"]' id="ck-summary" checklist-summary="" checklist-title="Documents to add" checklist-sub="9 still to add, from your setup answers" checklist-action="See what to add"></la-sidebar>
+</div>
+</div>
+<div class="snapshot-card">
+<div class="snapshot-card-label">Summary · folded rail (glyph only)</div>
+<div class="snapshot-shell">
+<la-sidebar active-area="dashboard" unlocked-areas='["corp-gov"]' collapsed="" id="ck-summary-mini" checklist-summary="" checklist-title="Documents to add" checklist-sub="9 still to add, from your setup answers" checklist-action="See what to add"></la-sidebar>
 </div>
 </div>
 </div>
@@ -389,6 +422,18 @@ folded card is still one click from the next step. Clicking it fires
 keeps only the count.</td>
         </tr>
       
+        <tr>
+          <td>checklistSummary</td>
+          <td><span class="default">checklist-summary</span></td>
+          <td><span class="type">boolean</span></td>
+          <td><span class="default">false</span></td>
+          <td>Show the card as a summary: its heading, its line and its button, with no
+steps to open. For a card whose list is reviewed somewhere else, such as
+the documents still to add after setup, where the button opens the page
+that lists them. The steps still decide when the card retires. In the
+folded rail it is the glyph alone, with no done count.</td>
+        </tr>
+      
     </tbody>
   </table>
 </div>
@@ -537,6 +582,25 @@ sidebar.unlockedAreas = [
   }
 );</div>
 </div>
+<div>
+<p style="margin-bottom:8px;color:#666;font-size:12px;">Checklist card: steps, then a summary</p>
+<div class="docs-code"><span class="cm">// Areas left: one row per area, a button to the next.</span>
+sidebar.setAttribute(<span class="str">'checklist-title'</span>, <span class="str">'Complete setup'</span>);
+sidebar.checklist = [
+  { id: <span class="str">'employment'</span>, label: <span class="str">'Set up Employment'</span>, done: <span class="kw">false</span> },
+  { id: <span class="str">'data'</span>, label: <span class="str">'Data Protection'</span>, done: <span class="kw">true</span> },
+];
+sidebar.setAttribute(<span class="str">'checklist-action'</span>, <span class="str">'Complete setup'</span>);
+
+<span class="cm">// Then: a summary, reviewed on its own page.</span>
+sidebar.setAttribute(<span class="str">'checklist-summary'</span>, <span class="str">''</span>);
+sidebar.setAttribute(<span class="str">'checklist-title'</span>, <span class="str">'Documents to add'</span>);
+sidebar.setAttribute(<span class="str">'checklist-sub'</span>, <span class="str">'9 still to add, from your setup answers'</span>);
+sidebar.setAttribute(<span class="str">'checklist-action'</span>, <span class="str">'See what to add'</span>);
+
+sidebar.addEventListener(<span class="str">'la-checklist-action'</span>, () =&gt; router.go(<span class="str">'/documents'</span>));
+sidebar.addEventListener(<span class="str">'la-checklist-step'</span>, (e) =&gt; router.go(e.detail.id));</div>
+</div>
 </div>
 </div><div class="docs-divider"></div><div class="docs-section" id="notes">
 <h3>Notes</h3>
@@ -545,6 +609,9 @@ sidebar.unlockedAreas = [
 <div class="docs-note"><strong>Dashboard is always unlocked</strong> — Even with an empty <code style="font-family:monospace;font-size:11px;">unlockedAreas</code> array, the Dashboard item is always accessible. All other areas show a padlock icon and remain clickable when locked — the host should respond to the <code style="font-family:monospace;font-size:11px;">la-nav-change</code> event with an unlock prompt or upsell screen.</div>
 <div class="docs-note"><strong>Collapsed state persists automatically</strong> — The sidebar writes to <code style="font-family:monospace;font-size:11px;">localStorage</code> under the key <code style="font-family:monospace;font-size:11px;">la-sidebar-collapsed</code> whenever the collapse button is toggled. On load, the persisted value overrides whatever is set on the <code style="font-family:monospace;font-size:11px;">collapsed</code> property. Clear this key to reset to the default.</div>
 <div class="docs-note"><strong>Collapse animation timing</strong> — On collapse, icon positions snap to centre after the label-fade duration (<code style="font-family:monospace;font-size:11px;">--dur-fast</code>) so the transition appears sequenced (labels fade first, then icons snap). On expand, icons snap immediately so they spread outward as the sidebar widens.</div>
+<div class="docs-note"><strong>Checklist card: steps or a summary</strong> — With steps, the card folds and opens from its heading (the founder's choice is kept in <code style="font-family:monospace;font-size:11px;">localStorage</code> as <code style="font-family:monospace;font-size:11px;">la-sidebar-checklist-open</code>), shows a done count and a bar, and the button stays whether it is open or folded. With <code style="font-family:monospace;font-size:11px;">checklist-summary</code>, the heading is a label, not a toggle: no rows, no count, no bar, only the heading, its line and the button. Use the summary when the list is long or needs explaining and lives on a page of its own, such as the documents still to add after setup (decision 216). The steps still decide when it retires, so pass them even though they aren't drawn.</div>
+<div class="docs-note"><strong>Checklist card in the folded rail</strong> — The card becomes a 32px button that opens the rail. With steps it shows the checklist glyph and the done count (<em>3/6</em>). A summary shows the glyph alone: its steps aren't what the card is about, so a count would mislead. The heading and line become the button's name and tooltip.</div>
+<div class="docs-note"><strong>Checklist card basis</strong> — A persistent setup checklist with its own next action, dismissed when done, as <a href="https://polaris.shopify.com/" style="color:inherit">Shopify Polaris's setup guide</a> draws it; Complete setup was put in the rail on 2 Dec 2026 (PRO-359 D), and decision 216 makes Documents to add its summary.</div>
 <div class="docs-note"><strong>Icon fill convention</strong> — Active nav items use the Phosphor fill variant (<code style="font-family:monospace;font-size:11px;">ph-fill ph-icon-name</code>); resting items use the outline variant. This is handled internally — no configuration needed.</div>
 </div>
 </div>
@@ -670,6 +737,32 @@ sidebar.unlockedAreas = [
         function clearLog() {
           document.getElementById('event-log').innerHTML = '<div class="event-empty">No events yet — interact with the sidebar above</div>';
         }
+
+        // ── Checklist card snapshots ──────────────────────────────────
+        // The steps are a property, so the snapshots get them here. The
+        // summary ones get steps too: they decide when the card retires.
+        document.addEventListener('DOMContentLoaded', function () {
+          var areas = [
+            { id: 'governance', label: 'Corporate Governance', done: true },
+            { id: 'employment', label: 'Set up Employment', done: false },
+            { id: 'data', label: 'Data Protection', done: true },
+            { id: 'ip', label: 'Set up Intellectual Property', done: false },
+            { id: 'fundraising', label: 'Fundraising', sub: 'Doesn’t apply', done: true },
+            { id: 'commercial', label: 'Set up Commercial', done: false }
+          ];
+          var docs = [
+            { id: 'docs-employment', label: 'Employment', done: false },
+            { id: 'docs-data', label: 'Data Protection', done: false },
+            { id: 'docs-ip', label: 'Intellectual Property', done: false },
+            { id: 'docs-commercial', label: 'Commercial', done: false }
+          ];
+          customElements.whenDefined('la-sidebar').then(function () {
+            ['ck-steps', 'ck-steps-mini'].forEach(function (id) { var el = document.getElementById(id); if (el) el.checklist = areas; });
+            ['ck-summary', 'ck-summary-mini'].forEach(function (id) { var el = document.getElementById(id); if (el) el.checklist = docs; });
+            // A folded snapshot stays folded, whatever the page's saved rail state.
+            ['ck-steps-mini', 'ck-summary-mini'].forEach(function (id) { var el = document.getElementById(id); if (el) el.collapsed = true; });
+          });
+        });
 
         // ── Docs nav collapse ─────────────────────────────────────────
   })();
