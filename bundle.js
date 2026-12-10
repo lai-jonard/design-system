@@ -31196,7 +31196,7 @@
         /* The system's pill shape, as the tags had before — the ask was the
            padding and the inset, not a new corner (Jonard, 3 Nov 2026). */
         border-radius: var(--la-radius-pill);
-        background: #f3f4f6;
+        background: var(--la-color-bg-muted);
         font-size: var(--la-font-size-xs);
         font-weight: var(--la-font-weight-normal);
         line-height: 1;
@@ -31218,8 +31218,8 @@
         display: inline-flex;
         padding: var(--la-space-3xs, 3px);
         border-radius: calc(var(--la-radius-sm, 8px) + var(--la-space-3xs, 3px));
-        background: rgba(255, 255, 255, 0.95);
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+        background: var(--la-color-bg);
+        box-shadow: var(--la-shadow-sm);
       }
       .mark[hidden] {
         display: none;
