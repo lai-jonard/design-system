@@ -324,7 +324,7 @@
 </div>
 
 <div class="preview-group">
-  <div class="preview-label">Disabled option — skipped during keyboard navigation, click is a no-op</div>
+  <div class="preview-label">Disabled option: the arrows land on it and it's read as unavailable; Enter, Space and click do nothing (decision 218, point 9)</div>
   <div class="preview-frame" style="padding:32px;max-width:420px;">
     <la-select label="Jurisdiction">
       <la-option value="uk">United Kingdom</la-option>
@@ -633,7 +633,7 @@ sel.addEventListener(<span class="str">'la-change'</span>, (e) =&gt; {
         <td><span class="default">disabled</span> (reflected)</td>
         <td><span class="type">boolean</span></td>
         <td><span class="default">false</span></td>
-        <td>Skipped during keyboard navigation; click is a no-op.</td>
+        <td>The arrows land on it and it's read as unavailable; Enter, Space and click do nothing.</td>
       </tr>
       <tr>
         <td>selected</td>
@@ -666,7 +666,7 @@ sel.addEventListener(<span class="str">'la-change'</span>, (e) =&gt; {
   <div style="display:flex;flex-direction:column;gap:8px;">
     <div class="docs-note"><strong>Why custom, not native <code>&lt;select&gt;</code>.</strong> Native renders the open dropdown via the OS, which means we can't style options, hover, selected state, or icons inside the panel — every product surface would render differently across macOS / Windows / Linux. Custom is more code but gives us full token control and a consistent feel.</div>
 
-    <div class="docs-note"><strong>Keyboard.</strong> ↑/↓ cycle through options, Home / End jump to first / last enabled, Enter or Space selects, Esc closes (focus returns to the trigger), Tab closes-and-progresses to the next focusable element. Type a printable character to jump to the next option starting with that letter — single-character match only, no buffer in v1.</div>
+    <div class="docs-note"><strong>Keyboard.</strong> ↑/↓ move through options and stop at the ends; Home / End jump to the first / last option. Disabled options are reachable and read as unavailable (decision 218, points 8 and 9, as <code>la-multi-select</code>'s combobox). Enter or Space selects, Esc closes (focus returns to the trigger), Tab closes-and-progresses to the next focusable element. Type a printable character to jump to the next option starting with that letter — single-character match only, no buffer in v1.</div>
 
     <div class="docs-note"><strong>Positioning.</strong> Panel floats below by default. When there's not enough space below (e.g. select sits near the viewport bottom), it flips above. Panel uses <code>position: absolute</code> inside the host's shadow DOM — an ancestor with <code>overflow: hidden</code> will clip it. v2 candidate: switch to the Popover API for top-layer rendering when an overflow-clip case appears.</div>
 

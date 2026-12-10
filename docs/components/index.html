@@ -585,7 +585,7 @@ sentence case (decision 138).</p>
 <p><strong>Events:</strong> <code>la-menu-open</code> / <code>la-menu-close</code> (from <code>la-menu</code>), <code>la-menu-select</code> with <code>{label, value}</code> (from <code>la-menu-item</code>, bubbles), <code>la-menu-toggle-change</code> with <code>{label, value, checked}</code> (from <code>la-menu-toggle</code>, bubbles — does not trigger panel close).</p>
 <hr>
 <h3 id="la-select"><code>la-select</code></h3>
-<p>Custom single-select combobox. Trigger chrome mirrors <code>la-input</code> (height, border, focus ring, error, label, hint — and <code>size=&quot;sm&quot;</code> since 17 Sep 2026) so a select sits naturally in a form row alongside inputs or in a one-row filter bar. <code>la-option</code> takes a <code>count</code> slot (<code>&lt;span slot=&quot;count&quot;&gt;4&lt;/span&gt;</code>) for a quiet tabular count beside the label; the slot is not part of the label the trigger copies (<code>getLabel()</code> reads the default slot only). Source only until the bundle is rebuilt. Slotted <code>&lt;la-option&gt;</code> children carry the values; rich content (icons, multi-line) is allowed inside each option. Status: 🟢 v1 ready (2026-05-05) — full reference at <a href="../../components/la-select.html">docs-src/components/la-select.html</a>.</p>
+<p>Custom single-select combobox. Trigger chrome mirrors <code>la-input</code> (height, border, focus ring, error, label, hint — and <code>size=&quot;sm&quot;</code> since 17 Sep 2026) so a select sits naturally in a form row alongside inputs or in a one-row filter bar. <code>la-option</code> takes a <code>count</code> slot (<code>&lt;span slot=&quot;count&quot;&gt;4&lt;/span&gt;</code>) for a quiet tabular count beside the label; the slot is not part of the label the trigger copies (<code>getLabel()</code> reads the default slot only). Source only until the bundle is rebuilt. Slotted <code>&lt;la-option&gt;</code> children carry the values; rich content (icons, multi-line) is allowed inside each option. Keyboard: ↑/↓ stop at the ends, and disabled options are reachable and read as unavailable, as in <code>la-multi-select</code>'s combobox (decision 218, points 8 and 9). Status: 🟢 v1 ready (2026-05-05) — full reference at <a href="../../components/la-select.html">docs-src/components/la-select.html</a>.</p>
 <p><strong>Why custom (not native <code>&lt;select&gt;</code>):</strong> native renders the open dropdown via the OS, which means we can't style options, hover, selected state, or icons inside the panel — every product surface would render differently across macOS / Windows / Linux. Custom is more code but gives us full token control and a consistent feel.</p>
 <table>
 <thead>
@@ -625,7 +625,7 @@ sentence case (decision 138).</p>
 <p><strong>Selection glyph:</strong> the inline check on the chosen option is <code>ph-check</code> (plain). Distinct from <code>ph-check-circle</code> which is reserved for the success status — see <a href="../../docs/iconography/#form-selection">iconography.md § Form selection</a> and decision 59.</p>
 <p><strong>Keyboard:</strong> ↑/↓/Home/End cycle, Enter/Space select, Esc closes, Tab closes-and-progresses, type a printable character to jump to the next option starting with that letter. Type-ahead matches single characters only — no buffer in v1.</p>
 <p><strong>Positioning:</strong> panel floats below by default. When there's not enough space below (e.g. select sits near the viewport bottom), it flips above. Panel uses <code>position: absolute</code> inside the host's shadow DOM — an ancestor with <code>overflow: hidden</code> will clip it. v2 candidate: switch to the Popover API for top-layer rendering when an overflow-clip case appears.</p>
-<p><strong>Out of scope (deferred to v2 with a solve):</strong> multi-select, search input inside the panel, <code>ElementInternals</code> form-association.</p>
+<p><strong>Out of scope (deferred to v2 with a solve):</strong> multi-select (use <code>la-multi-select layout=&quot;combobox&quot;</code>, decision 218), search input inside the panel, <code>ElementInternals</code> form-association.</p>
 <hr>
 <h3 id="la-select-vs-filter-menu--when-to-reach-for-which">la-select vs filter-menu — when to reach for which</h3>
 <table>
@@ -654,10 +654,32 @@ sentence case (decision 138).</p>
 </tr>
 </tbody>
 </table>
-<p>If the answer is &quot;single + form-row,&quot; reach for <code>la-select</code>. For <strong>multiple values in a form row</strong> (capturing a set as data — jurisdictions, tags, OpCos), reach for <a href="#la-multi-select"><code>la-multi-select</code></a> (decision 103). For &quot;multiple + toolbar/filter&quot; (selections that filter other content), compose <code>la-checkbox</code> rows inside an overlay — pattern is documented in <code>la-data-table</code>'s filter-menu snapshot.</p>
+<p>If the answer is &quot;single + form-row,&quot; reach for <code>la-select</code>. For <strong>multiple values in a form row</strong> (capturing a set as data — jurisdictions, tags, places), reach for <a href="#la-multi-select"><code>la-multi-select</code></a>: its chips layout for a short set (decision 103), its combobox layout for ten or more options (decision 218). For &quot;multiple + toolbar/filter&quot; (selections that filter other content), compose <code>la-checkbox</code> rows inside an overlay — pattern is documented in <code>la-data-table</code>'s filter-menu snapshot.</p>
 <hr>
 <h3 id="la-multi-select"><code>la-multi-select</code></h3>
-<p><strong>Problem:</strong> forms need to collect several values from a known set while showing current selections and surfacing the rest at a glance, without a heavy overlay dropdown — uncovered by <code>la-select</code> (single, overlay) or <code>la-choice</code> (one-per-group). Token field: selections are removable chips behind a search glyph; remaining options render below as one-tap &quot;+&quot; suggestion pills; typing filters them inline (no overlay). <code>options</code>/<code>selected</code> accept comma-separated strings (HTML) or arrays (JS); <code>max-suggestions</code> caps pills; <code>allow-custom</code> permits typed values; standard <code>label</code>/<code>hint</code>/<code>required</code>/<code>error</code>/<code>disabled</code> chrome matched to <code>la-input</code>. Fires <code>la-change</code> <code>{selected, action, value}</code>. Docs at <code>docs-src/components/la-multi-select.html</code>; decision 103. This is the &quot;multiple + form-row&quot; primitive the table above previously said didn't exist. <strong>For long lists and for correcting a record, use the list layout instead</strong> (decision 114, <code>rule/choose-several-from-a-list</code>): one box with the search at its top and a list with check marks, grouped by On record and Added. The chips layout stays for short tag sets. The list layout is drawn by the Company Manual page until it is built here.</p>
+<p><strong>Problem:</strong> forms need to collect several values from a known set while showing every current selection, without the founder hunting for what they picked. <code>la-select</code> takes one value; <code>la-choice</code> is one per group. Two layouts share one API: <code>options</code>/<code>selected</code> (comma-separated strings in HTML, arrays or option objects in JS), <code>allow-custom</code>, standard <code>label</code>/<code>hint</code>/<code>required</code>/<code>error</code>/<code>disabled</code> chrome, and <code>la-change</code> <code>{selected, action, value, custom?}</code>. Docs at <code>docs-src/components/la-multi-select.html</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Layout</th>
+<th>Use it for</th>
+<th>What it draws</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>chips</code> (default, decision 103)</td>
+<td>A short tag set where every option should stay in view: jurisdictions on a matter, tags</td>
+<td>Selections as removable chips behind a search glyph; the rest below as one-tap &quot;+&quot; suggestion pills, filtered as you type; <code>max-suggestions</code> caps them. No overlay.</td>
+</tr>
+<tr>
+<td><code>combobox</code> (decision 218, after Astryx's MultiSelector)</td>
+<td>Ten or more options, or options that carry a mark or a section: US states and cities</td>
+<td><code>la-select</code>'s field, counting what's picked (&quot;3 selected&quot;), opens a list with check boxes; from ten options a search at its top (<code>rule/choose-several-from-a-list</code>). The list stays open as you tick. Picks sit below the field as chips with a remove button. Options may carry <code>section</code>, <code>icon</code>/<code>iconTone</code> with a <code>note</code> read out, <code>description</code>, <code>keywords</code> and <code>disabled</code>; <code>order=&quot;sections&quot;</code> (default) or <code>order=&quot;az&quot;</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Not yet built here:</strong> decision 114's list for correcting a record (On record, Added, Removing, a cap in words). The Company Manual's SIC codes draw it on the page until it is.</p>
 <hr>
 <h3 id="la-stepper"><code>la-stepper</code></h3>
 <p>A stepped progress indicator for multi-step flows. Shows where the user is in a sequence and what's been completed or skipped. Used in the unlock flow.</p>

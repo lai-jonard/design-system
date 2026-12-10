@@ -7502,7 +7502,8 @@
           super(...arguments);
           /** Required — written into la-select.value when this option is chosen. */
           this.value = '';
-          /** Skipped during keyboard navigation; click is a no-op. */
+          /** Can't be picked: the arrows still land on it and it's read as unavailable
+           *  (decision 218, point 9); Enter, Space and click do nothing. */
           this.disabled = false;
           this._hasCount = false;
           /** Reflected by la-select when value matches. Do not set directly. */
@@ -7581,8 +7582,12 @@
         background: var(--la-color-bg-active);
       }
       :host([disabled]) {
-        opacity: 0.4;
         cursor: not-allowed;
+      }
+      /* The content fades; the focus ring stays full strength, since the
+         arrows land here (decision 218, point 9). */
+      :host([disabled]) .row {
+        opacity: 0.4;
       }
       .label {
         flex: 1;
@@ -7942,34 +7947,22 @@
           }
           return null;
       }
+      /** ↓ and ↑ stop at the ends and land on disabled options, which read as
+       *  unavailable; as la-multi-select's combobox (decision 218, points 8 and 9). */
       _moveActive(delta) {
           const all = this._getOptions();
           if (all.length === 0)
               return;
           const focused = this._focusedOption();
-          let idx = focused ? all.indexOf(focused) : -1;
-          for (let i = 0; i < all.length; i++) {
-              idx = (idx + delta + all.length) % all.length;
-              if (!all[idx].disabled) {
-                  all[idx].focus({ preventScroll: true });
-                  return;
-              }
-          }
+          const idx = focused ? all.indexOf(focused) : delta > 0 ? -1 : all.length;
+          const next = idx + delta;
+          if (next >= 0 && next < all.length)
+              all[next].focus({ preventScroll: true });
       }
       _moveToEdge(edge) {
           const all = this._getOptions();
-          if (edge === 'first') {
-              const target = all.find(o => !o.disabled);
-              target?.focus({ preventScroll: true });
-          }
-          else {
-              for (let i = all.length - 1; i >= 0; i--) {
-                  if (!all[i].disabled) {
-                      all[i].focus({ preventScroll: true });
-                      return;
-                  }
-              }
-          }
+          const target = edge === 'first' ? all[0] : all[all.length - 1];
+          target?.focus({ preventScroll: true });
       }
       _typeahead(char) {
           const all = this._getOptions();
@@ -7981,8 +7974,6 @@
           for (let i = 0; i < all.length; i++) {
               const idx = (start + i) % all.length;
               const opt = all[idx];
-              if (opt.disabled)
-                  continue;
               if (opt.getLabel().toLowerCase().startsWith(lc)) {
                   opt.focus({ preventScroll: true });
                   return;
@@ -8246,50 +8237,219 @@
       fromAttribute: (v) => v ? v.split(',').map(s => s.trim()).filter(Boolean) : [],
       toAttribute: (v) => (Array.isArray(v) ? v.join(',') : ''),
   };
+  let uid = 0;
   /**
-   * la-multi-select — token multi-select with searchable input and suggestion pills.
+   * la-multi-select — choose several values from a known set.
    *
-   * Pick several values from a known set: current selections sit as removable chips
-   * inside a search field, and the remaining options show below as one-tap "+"
-   * suggestion pills. Typing filters the suggestions. No overlay dropdown — the
-   * choices are always in view, which suits short, scannable option sets
-   * (jurisdictions, tags, OpCos).
+   * Two layouts, one API, one event:
    *
-   * Options and selection accept comma-separated strings in HTML or arrays in JS.
-   * Each entry is a plain string (value = label); pass `{value,label}` objects via
-   * the JS property when they differ.
+   * `layout="chips"` (default, decision 103) — a token field: selections sit as
+   * removable chips inside a search field, and the remaining options show below
+   * as one-tap "+" suggestion pills. No overlay. For short, scannable sets.
    *
-   * @prop label           - Field label.
-   * @prop hint            - Helper text under the field.
-   * @prop placeholder     - Input placeholder (shown only when nothing is selected).
-   * @prop options         - Full set of selectable options ("A,B,C" or string[]).
-   * @prop selected        - Selected values ("A,B" or string[]). Reflects to the attribute.
-   * @prop max-suggestions - Cap the number of suggestion pills (0 = show all).
-   * @prop allow-custom    - Allow adding a typed value that isn't in `options`.
-   * @prop disabled / required / error - Standard form-control states.
-   * @fires la-change      - {selected:string[], action:'add'|'remove', value:string}
+   * `layout="combobox"` (decision 218, after Astryx's MultiSelector) — a field
+   * that opens a list with check boxes. From ten options up the list has a
+   * search at its top (rule/choose-several-from-a-list). The list stays open as
+   * you tick; the field counts what's picked ("3 selected"), and everything
+   * picked shows below it as chips, each with its own remove button. For long
+   * lists, and for options that carry more than a name (a mark, a section).
+   *
+   * Options and selection accept comma-separated strings in HTML, or arrays in
+   * JS. Each entry is a plain string (value = label) or an option object (JS
+   * only). A value with a comma in it must be set from JS.
+   *
+   * @fires la-change         - {selected:string[], action:'add'|'remove', value:string, custom?:true}
    *
    * @example
    * <la-multi-select label="Jurisdiction/s"
    *   options="California,New Jersey,Texas,New York,Florida,Illinois,Georgia"
    *   selected="California,New Jersey,Texas"></la-multi-select>
+   * <la-multi-select layout="combobox" label="States" placeholder="Choose states"></la-multi-select>
    */
   exports.LaMultiSelect = class LaMultiSelect extends i$3 {
       constructor() {
           super(...arguments);
+          /** Field label. Names the field, the list and the picks. */
           this.label = '';
+          /** Helper text under the field (under the picks in the combobox); red with `error`. */
           this.hint = '';
+          /** Kept on the element for your own code. It isn't form-associated, so it isn't sent with a form. */
           this.name = '';
-          this.placeholder = 'Search…';
+          /** Every option: "A,B,C", string[] or MultiSelectOption[] (JS). The combobox reads every option field; the chips layout reads value and label. */
           this.options = [];
+          /** Selected values, in the order picked: "A,B" or string[]. Reflects to the attribute. A value with a comma in it must be set from JS. */
           this.selected = [];
+          /** `chips` (default, decision 103): chips in a search field and "+" suggestion pills, no overlay. `combobox` (decision 218): a field that opens a list with check boxes, picks below it as chips. */
+          this.layout = 'chips';
+          /** combobox: `sections` (default) lists options in the order given, under their `section` headings; `az` lists them A to Z with no headings. */
+          this.order = 'sections';
+          /** combobox: the list's search placeholder. */
+          this.searchPlaceholder = 'Search…';
+          /** combobox: what the list says when a search finds nothing. Unset, it is No matches for “…”. */
+          this.emptyText = '';
+          /** chips: the most suggestion pills to show; 0 shows all. */
           this.maxSuggestions = 0;
+          /** Lets a typed value that isn't in `options` be added. In the combobox, "Add “…”" shows only when nothing matches, and the search shows at any length. */
           this.allowCustom = false;
+          /** combobox: whether the list is open. Reflects; set by the component. */
+          this.open = false;
+          /** Can't be changed; picks still read, with no remove buttons. */
           this.disabled = false;
+          /** Adds a red asterisk to the label. */
           this.required = false;
+          /** Red edge; the hint turns red. */
           this.error = false;
           this._query = '';
+          /** combobox: index into _rows() of the highlighted row; -1 for none. */
+          this._active = -1;
+          this._phase = '';
+          this._above = false;
+          /** The polite live region's words: match counts, removals. */
+          this._live = '';
+          /** combobox: the pick that takes Tab (one tab stop for every pick, SLDS's listbox of pills). */
+          this._pickFocus = 0;
+          this._id = `la-ms-${++uid}`;
+          this._closeTimer = null;
+          this._liveTimer = null;
+          /** Type-ahead with no search (APG): the letters typed in the last half second. */
+          this._typed = '';
+          this._typedTimer = null;
+          this._onResize = () => {
+              if (this.open)
+                  this._place();
+          };
+          this._onDocMousedown = (e) => {
+              if (this.open && !e.composedPath().includes(this))
+                  this._close(false);
+          };
+          /** The list follows its field when the page (or a modal's body) scrolls,
+           *  as an anchored popover does; a phone's keyboard scrolls the page on open. */
+          this._onDocScroll = (e) => {
+              if (!this.open)
+                  return;
+              const panel = this.shadowRoot?.querySelector('.panel');
+              const t = e.target;
+              if (panel && (panel === t || panel.contains(t)))
+                  return;
+              this._place();
+          };
+          this._onFocusout = () => {
+              // Let focus land first, then close once it has left the field and its list.
+              setTimeout(() => {
+                  const a = this.shadowRoot?.activeElement;
+                  const combo = this.shadowRoot?.querySelector('.combo');
+                  if (this.open && !(a && combo?.contains(a)))
+                      this._close(false);
+              });
+          };
+          this._onTriggerClick = () => {
+              if (this.disabled)
+                  return;
+              if (this.open)
+                  this._close();
+              else
+                  this._openList();
+          };
+          this._onTriggerKeydown = (e) => {
+              if (this.disabled)
+                  return;
+              const k = e.key;
+              if (!this.open) {
+                  if (k === 'ArrowDown' && e.altKey) {
+                      // APG: Alt+Down opens the list without moving the highlight.
+                      e.preventDefault();
+                      this._openList();
+                  }
+                  else if (k === 'ArrowDown' || k === 'Enter' || k === ' ') {
+                      e.preventDefault();
+                      this._openList();
+                      if (!this._searchable)
+                          this._edge('first');
+                  }
+                  else if (k === 'ArrowUp' || k === 'End') {
+                      e.preventDefault();
+                      this._openList();
+                      this._edge('last');
+                  }
+                  else if (k === 'Home') {
+                      e.preventDefault();
+                      this._openList();
+                      this._edge('first');
+                  }
+                  else if (this._isPrintable(e)) {
+                      e.preventDefault();
+                      this._openList();
+                      if (this._searchable) {
+                          // Typing on the field starts a search.
+                          this._query = k;
+                          this._move(1);
+                      }
+                      else {
+                          this._typeAhead(k);
+                      }
+                  }
+                  return;
+              }
+              if (this._searchable) {
+                  // The search takes focus a frame after opening. A key pressed on the
+                  // field before then still reaches the list, so fast typing isn't lost.
+                  if (k === 'Escape') {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      this._close();
+                  }
+                  else if (this._isPrintable(e)) {
+                      e.preventDefault();
+                      this._query += k;
+                      this._active = -1;
+                      this._move(1);
+                      this._searchEl?.focus({ preventScroll: true });
+                  }
+                  else if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Enter'].includes(k)) {
+                      this._listKeys(e, false);
+                  }
+                  return;
+              }
+              // Open with no search: the field keeps focus and drives the list.
+              this._listKeys(e, true);
+          };
+          this._onSearchKeydown = (e) => {
+              this._listKeys(e, false);
+          };
+          /** Keys on a focused pick: SLDS's listbox of pills. */
+          this._onPicksKeydown = (e) => {
+              if (this.disabled)
+                  return;
+              const el = e.composedPath()[0]?.closest?.('[data-pick]');
+              if (!el)
+                  return;
+              const i = Number(el.dataset.pick);
+              const k = e.key;
+              if (k === 'ArrowRight') {
+                  e.preventDefault();
+                  this._focusPick(i + 1);
+              }
+              else if (k === 'ArrowLeft') {
+                  e.preventDefault();
+                  this._focusPick(i - 1);
+              }
+              else if (k === 'Home') {
+                  e.preventDefault();
+                  this._focusPick(0);
+              }
+              else if (k === 'End') {
+                  e.preventDefault();
+                  this._focusPick(this._pickEls().length - 1);
+              }
+              else if (k === 'Delete' || k === 'Backspace') {
+                  e.preventDefault();
+                  const o = this._selectedItems[i];
+                  if (o)
+                      this._removePick(o.value, o.label, true);
+              }
+          };
       }
+      // ─── Options ───────────────────────────────────────────────────────────
       _norm(o) {
           return typeof o === 'string' ? { value: o, label: o } : o;
       }
@@ -8309,9 +8469,73 @@
               list = list.slice(0, this.maxSuggestions);
           return list;
       }
-      _emit(action, value) {
+      get _isCombobox() {
+          return this.layout === 'combobox';
+      }
+      get _placeholderText() {
+          return this.placeholder ?? (this._isCombobox ? 'Select…' : 'Search…');
+      }
+      /** rule/choose-several-from-a-list: a search from ten options up, or to type a new one. */
+      get _searchable() {
+          return this._allOptions.length >= 10 || this.allowCustom;
+      }
+      _matches() {
+          const q = this._query.trim().toLowerCase();
+          if (!q)
+              return this._allOptions;
+          return this._allOptions.filter(o => o.label.toLowerCase().includes(q) ||
+              (o.keywords || []).some(k => k.toLowerCase().includes(q)));
+      }
+      /** The typed value, offered with allow-custom only when nothing matches it,
+       *  as the chips layout does, so Enter never adds half a word. */
+      _customValue() {
+          const q = this._query.trim();
+          if (!this.allowCustom || !q)
+              return null;
+          if (this._matches().length)
+              return null;
+          if (this.selected.some(v => v.toLowerCase() === q.toLowerCase()))
+              return null;
+          return q;
+      }
+      /** Matching options as they list: with `order="sections"`, under their
+       *  sections in the order they first appear; with `order="az"`, one list,
+       *  A to Z, with no headings. */
+      _groups() {
+          if (this.order === 'az') {
+              const opts = [...this._matches()].sort((a, b) => a.label.localeCompare(b.label, undefined, { sensitivity: 'base', numeric: true }));
+              return opts.length ? [{ section: '', opts }] : [];
+          }
+          const map = new Map();
+          for (const o of this._matches()) {
+              const k = o.section || '';
+              if (!map.has(k))
+                  map.set(k, []);
+              map.get(k).push(o);
+          }
+          return [...map].map(([section, opts]) => ({ section, opts }));
+      }
+      /** Every row in the order it renders: the "Add" row, then the options. */
+      _rows() {
+          const rows = [];
+          const custom = this._customValue();
+          if (custom)
+              rows.push({ kind: 'custom', value: custom, id: `${this._id}-add` });
+          const all = this._allOptions;
+          for (const g of this._groups()) {
+              for (const opt of g.opts) {
+                  rows.push({ kind: 'option', opt, id: `${this._id}-opt-${all.indexOf(opt)}` });
+              }
+          }
+          return rows;
+      }
+      _rowDisabled(r) {
+          return r.kind === 'option' && !!r.opt.disabled;
+      }
+      // ─── Changes ───────────────────────────────────────────────────────────
+      _emit(action, value, custom = false) {
           this.dispatchEvent(new CustomEvent('la-change', {
-              detail: { selected: [...this.selected], action, value },
+              detail: { selected: [...this.selected], action, value, ...(custom ? { custom } : {}) },
               bubbles: true,
               composed: true,
           }));
@@ -8355,7 +8579,570 @@
               return;
           this._input?.focus();
       }
-      render() {
+      // ─── Combobox: lifecycle ───────────────────────────────────────────────
+      connectedCallback() {
+          super.connectedCallback();
+          document.addEventListener('mousedown', this._onDocMousedown, true);
+          document.addEventListener('scroll', this._onDocScroll, true);
+          window.addEventListener('resize', this._onResize);
+      }
+      disconnectedCallback() {
+          super.disconnectedCallback();
+          document.removeEventListener('mousedown', this._onDocMousedown, true);
+          document.removeEventListener('scroll', this._onDocScroll, true);
+          window.removeEventListener('resize', this._onResize);
+          if (this._closeTimer != null)
+              window.clearTimeout(this._closeTimer);
+          if (this._liveTimer != null)
+              window.clearTimeout(this._liveTimer);
+      }
+      /** "A,B" set from script reads as it does in HTML: a string becomes the list it names. */
+      willUpdate(changed) {
+          super.willUpdate(changed);
+          const opts = this.options;
+          if (typeof opts === 'string')
+              this.options = csv.fromAttribute(opts);
+          const sel = this.selected;
+          if (typeof sel === 'string')
+              this.selected = csv.fromAttribute(sel);
+      }
+      updated(changed) {
+          if (changed.has('disabled') && this.disabled && this.open)
+              this._close(false);
+          if (changed.has('open') && this._isCombobox) {
+              if (this.open) {
+                  if (this._closeTimer != null) {
+                      window.clearTimeout(this._closeTimer);
+                      this._closeTimer = null;
+                  }
+                  // Raise the host so the fixed panel clears its siblings (la-select).
+                  this.style.zIndex = '100';
+                  requestAnimationFrame(() => {
+                      if (!this.open)
+                          return;
+                      this._place();
+                      this._phase = 'is-open';
+                  });
+              }
+              else if (changed.get('open') === true) {
+                  this.style.zIndex = '';
+                  this._phase = 'is-closing';
+                  this._closeTimer = window.setTimeout(() => {
+                      this._phase = '';
+                      this._closeTimer = null;
+                  }, 150);
+              }
+          }
+          // A new order or new options while open: keep the highlight on a row that exists.
+          if ((changed.has('order') || changed.has('options')) && this.open && this._active >= 0) {
+              this._active = Math.min(this._active, this._rows().length - 1);
+          }
+          if (changed.has('_active') && this.open && this._active >= 0) {
+              const row = this._rows()[this._active];
+              const el = row && this.shadowRoot?.getElementById(row.id);
+              el?.scrollIntoView({ block: 'nearest' });
+          }
+      }
+      // ─── Combobox: open, close, place ──────────────────────────────────────
+      get _triggerEl() {
+          return this.shadowRoot?.querySelector('.trigger');
+      }
+      get _searchEl() {
+          return this.shadowRoot?.querySelector('.search input');
+      }
+      _openList() {
+          if (this.disabled || this.open)
+              return;
+          this._active = -1;
+          this.open = true;
+          if (this._searchable) {
+              // Once the panel is visible: a hidden input can't take focus.
+              requestAnimationFrame(() => requestAnimationFrame(() => this._searchEl?.focus({ preventScroll: true })));
+          }
+      }
+      _close(restoreFocus = true) {
+          if (!this.open)
+              return;
+          this.open = false;
+          this._active = -1;
+          this._query = '';
+          if (restoreFocus)
+              this._triggerEl?.focus({ preventScroll: true });
+      }
+      /** Below the field, or above it when there's more room there; as wide as the field. */
+      _place() {
+          const trigger = this._triggerEl;
+          const panel = this.shadowRoot?.querySelector('.panel');
+          if (!trigger || !panel)
+              return;
+          const r = trigger.getBoundingClientRect();
+          const gap = 4;
+          const edge = 8;
+          // Where position:fixed measures from inside this shadow root: la-select's
+          // probe, at both corners, since `bottom` counts from the block's bottom edge.
+          const probe = (css) => {
+              const p = document.createElement('div');
+              p.style.cssText = `position:fixed;${css};width:0;height:0;pointer-events:none;`;
+              this.shadowRoot.appendChild(p);
+              const rect = p.getBoundingClientRect();
+              p.remove();
+              return rect;
+          };
+          const tl = probe('top:0;left:0');
+          const cb = { top: tl.top, left: tl.left, bottom: probe('bottom:0;left:0').bottom };
+          const below = window.innerHeight - r.bottom - gap - edge;
+          const aboveRoom = r.top - gap - edge;
+          const want = 360;
+          const above = below < Math.min(want, 240) && aboveRoom > below;
+          this._above = above;
+          panel.style.left = `${r.left - cb.left}px`;
+          panel.style.width = `${r.width}px`;
+          panel.style.maxHeight = `${Math.max(160, Math.min(want, above ? aboveRoom : below))}px`;
+          if (above) {
+              panel.style.top = 'auto';
+              panel.style.bottom = `${cb.bottom - r.top + gap}px`;
+          }
+          else {
+              panel.style.top = `${r.bottom - cb.top + gap}px`;
+              panel.style.bottom = 'auto';
+          }
+      }
+      // ─── Combobox: choosing ────────────────────────────────────────────────
+      _toggleRow(r) {
+          if (this.disabled || this._rowDisabled(r))
+              return;
+          if (r.kind === 'custom') {
+              // As Astryx's hasCreate: add the typed value, then clear the search.
+              this.selected = [...this.selected, r.value];
+              this._emit('add', r.value, true);
+              this._query = '';
+              this._active = -1;
+              this._announceTick(r.value, true);
+              return;
+          }
+          const v = r.opt.value;
+          if (this.selected.includes(v)) {
+              this.selected = this.selected.filter(x => x !== v);
+              this._emit('remove', v);
+              this._announceTick(r.opt.label, false);
+          }
+          else {
+              this.selected = [...this.selected, v];
+              this._emit('add', v);
+              this._announceTick(r.opt.label, true);
+          }
+      }
+      /** VoiceOver doesn't read a change of aria-selected on the active option,
+       *  so Apple devices hear it from the live region, as React Aria does.
+       *  Other screen readers read the change themselves, so they don't hear it twice. */
+      _announceTick(label, on) {
+          const ua = navigator.userAgent;
+          const apple = /Mac|iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+          if (apple)
+              this._announce(`${label}, ${on ? 'selected' : 'not selected'}`);
+      }
+      /** ↓ and ↑ (decision 218, points 8 and 9): the highlight stops at the ends,
+       *  and lands on options that can't be picked, which read as unavailable. */
+      _move(delta) {
+          const rows = this._rows();
+          if (!rows.length)
+              return;
+          const from = this._active < 0 ? (delta > 0 ? -1 : rows.length) : this._active;
+          const i = from + delta;
+          if (i >= 0 && i < rows.length)
+              this._active = i;
+      }
+      _edge(which) {
+          this._active = -1;
+          this._move(which === 'first' ? 1 : -1);
+      }
+      /** Page Up and Page Down (APG): ten rows at a time, stopping at the ends. */
+      _page(delta) {
+          const rows = this._rows();
+          if (!rows.length)
+              return;
+          const from = this._active < 0 ? (delta > 0 ? -1 : rows.length) : this._active;
+          this._active = Math.max(0, Math.min(rows.length - 1, from + delta * 10));
+      }
+      /** With no search, a letter moves the highlight to the next option that
+       *  starts with what's typed (APG select-only combobox, la-select). Typing the
+       *  same letter again cycles through the options that start with it. */
+      _typeAhead(ch) {
+          const c = ch.toLowerCase();
+          const repeat = this._typed.length > 0 && [...this._typed].every(x => x === c);
+          this._typed += c;
+          if (this._typedTimer != null)
+              window.clearTimeout(this._typedTimer);
+          this._typedTimer = window.setTimeout(() => {
+              this._typed = '';
+              this._typedTimer = null;
+          }, 500);
+          const rows = this._rows();
+          const n = rows.length;
+          if (!n)
+              return;
+          const prefix = repeat ? c : this._typed;
+          const start = repeat || this._typed.length === 1 ? this._active + 1 : Math.max(this._active, 0);
+          for (let k = 0; k < n; k++) {
+              const i = (((start + k) % n) + n) % n;
+              const r = rows[i];
+              if (r.kind === 'option' && r.opt.label.toLowerCase().startsWith(prefix)) {
+                  this._active = i;
+                  return;
+              }
+          }
+      }
+      _isPrintable(e) {
+          return e.key.length === 1 && /\S/.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey;
+      }
+      _announce(text, delay = 0) {
+          if (this._liveTimer != null)
+              window.clearTimeout(this._liveTimer);
+          this._liveTimer = window.setTimeout(() => {
+              // Clear, then set, so the same words are read again.
+              this._live = '';
+              requestAnimationFrame(() => (this._live = text));
+          }, delay);
+      }
+      _noMatchText(q) {
+          return this.emptyText || `No matches for “${q}”.`;
+      }
+      _onSearchInput(e) {
+          this._query = e.target.value;
+          const q = this._query.trim();
+          // List autocomplete with automatic selection (APG): the first row is
+          // highlighted as you type, so Enter ticks the top match.
+          this._active = -1;
+          if (q)
+              this._move(1);
+          const n = this._matches().length;
+          if (q)
+              this._announce(n ? `${n} ${n === 1 ? 'match' : 'matches'}` : this._noMatchText(q), 300);
+      }
+      _clearSearch() {
+          this._query = '';
+          this._active = -1;
+          this._searchEl?.focus();
+      }
+      /** Keys while the list is open, from its search or from a field with no search. */
+      _listKeys(e, fromTrigger) {
+          const k = e.key;
+          if (k === 'ArrowUp' && e.altKey) {
+              // APG: Alt+Up closes the list and returns to the field.
+              e.preventDefault();
+              this._close();
+          }
+          else if (k === 'ArrowDown' && e.altKey) {
+              e.preventDefault();
+          }
+          else if (k === 'ArrowDown') {
+              e.preventDefault();
+              this._move(1);
+          }
+          else if (k === 'ArrowUp') {
+              e.preventDefault();
+              this._move(-1);
+          }
+          else if (k === 'PageDown') {
+              e.preventDefault();
+              this._page(1);
+          }
+          else if (k === 'PageUp') {
+              e.preventDefault();
+              this._page(-1);
+          }
+          else if (fromTrigger && k === 'Home') {
+              // With a search, Home and End move the caret in it, as APG asks.
+              e.preventDefault();
+              this._edge('first');
+          }
+          else if (fromTrigger && k === 'End') {
+              e.preventDefault();
+              this._edge('last');
+          }
+          else if (fromTrigger && this._isPrintable(e)) {
+              e.preventDefault();
+              this._typeAhead(k);
+          }
+          else if (k === 'Enter' || (fromTrigger && k === ' ')) {
+              e.preventDefault();
+              const r = this._rows()[this._active];
+              if (r)
+                  this._toggleRow(r);
+          }
+          else if (k === 'Escape') {
+              // Never let this Escape reach a modal behind the list.
+              e.preventDefault();
+              e.stopPropagation();
+              // decision 114: Escape clears the search first, then closes.
+              if (this._query)
+                  this._clearSearch();
+              else
+                  this._close();
+          }
+          else if (k === 'Tab') {
+              this._close(false);
+          }
+      }
+      /** Keep focus in the search, or on the field, while ticking. */
+      _onPanelMousedown(e) {
+          if (e.composedPath()[0]?.tagName !== 'INPUT')
+              e.preventDefault();
+      }
+      _onRowClick(r, i) {
+          if (this._rowDisabled(r))
+              return;
+          this._active = i;
+          this._toggleRow(r);
+      }
+      _pickEls() {
+          return [...(this.shadowRoot?.querySelectorAll('.picks [data-pick]') ?? [])];
+      }
+      _focusPick(i) {
+          const els = this._pickEls();
+          if (!els.length)
+              return;
+          const n = (i + els.length) % els.length;
+          this._pickFocus = n;
+          els[n].focus();
+      }
+      /** Remove a pick from below the field. From the keyboard, focus moves to
+       *  the nearest pick, or to the field when none is left. */
+      _removePick(value, label, fromKeyboard) {
+          if (this.disabled)
+              return;
+          const i = this.selected.indexOf(value);
+          this.selected = this.selected.filter(v => v !== value);
+          this._emit('remove', value);
+          this._announce(`Removed ${label}`);
+          if (!fromKeyboard) {
+              this._pickFocus = Math.max(0, Math.min(this._pickFocus, this.selected.length - 1));
+              return;
+          }
+          this.updateComplete.then(() => {
+              const left = this._pickEls().length;
+              if (left)
+                  this._focusPick(Math.min(i, left - 1));
+              else {
+                  this._pickFocus = 0;
+                  this._triggerEl?.focus();
+              }
+          });
+      }
+      // ─── Render ────────────────────────────────────────────────────────────
+      _label(o, q = '') {
+          if (!q)
+              return o.label;
+          const i = o.label.toLowerCase().indexOf(q.toLowerCase());
+          if (i < 0)
+              return o.label;
+          return b `${o.label.slice(0, i)}<mark>${o.label.slice(i, i + q.length)}</mark>${o.label.slice(i + q.length)}`;
+      }
+      _icon(o) {
+          return o.icon
+              ? b `<i class="ico ${o.iconTone ?? ''} ${o.icon}" aria-hidden="true"></i>`
+              : A;
+      }
+      _note(o) {
+          return o.note ? b `<span class="sr">, ${o.note}</span>` : A;
+      }
+      /** Picks below the field: a horizontal listbox of pills, as SLDS draws them.
+       *  One tab stop; Left and Right move between them; Delete or Backspace
+       *  removes one. The x is for a pointer and takes no focus. */
+      _renderPicks() {
+          const items = this._selectedItems;
+          if (!items.length)
+              return A;
+          const labelId = `${this._id}-label`;
+          const nameId = `${this._id}-picks`;
+          const tipId = `${this._id}-picks-tip`;
+          const current = Math.min(this._pickFocus, items.length - 1);
+          return b `<span class="sr" id=${nameId}>picked</span>
+      ${this.disabled ? A : b `<span class="sr" id=${tipId}>Press Delete or Backspace to remove.</span>`}
+      <ul
+        class="picks chips"
+        role="listbox"
+        aria-orientation="horizontal"
+        aria-labelledby=${`${labelId} ${nameId}`}
+        @keydown=${this._onPicksKeydown}
+      >
+        ${items.map((o, i) => b `<li
+            class="chip ${this.disabled ? 'no-x' : ''}"
+            role="option"
+            aria-selected="true"
+            aria-disabled=${this.disabled ? 'true' : A}
+            aria-describedby=${this.disabled ? A : tipId}
+            tabindex=${this.disabled ? A : i === current ? '0' : '-1'}
+            data-pick=${i}
+            @focus=${() => (this._pickFocus = i)}
+          >
+            ${this._icon(o)}
+            <span class="chip-label">${o.label}${this._note(o)}</span>
+            ${this.disabled
+            ? A
+            : b `<span
+                  class="chip-x"
+                  aria-hidden="true"
+                  title=${`Remove ${o.label}`}
+                  @mousedown=${(e) => e.preventDefault()}
+                  @click=${() => this._removePick(o.value, o.label, false)}
+                  ><i class="ph ph-x"></i
+                ></span>`}
+          </li>`)}
+      </ul>`;
+      }
+      _renderRow(r, i, q) {
+          const active = i === this._active;
+          if (r.kind === 'custom') {
+              return b `<div
+        id=${r.id}
+        class="row ${active ? 'active' : ''}"
+        role="option"
+        aria-selected="false"
+        @click=${() => this._onRowClick(r, i)}
+      >
+        <i class="add ph ph-plus" aria-hidden="true"></i>
+        <span class="text"><span class="line">Add “${r.value}”</span></span>
+      </div>`;
+          }
+          const o = r.opt;
+          const sel = this.selected.includes(o.value);
+          return b `<div
+      id=${r.id}
+      class="row ${active ? 'active' : ''}"
+      role="option"
+      aria-selected=${String(sel)}
+      aria-disabled=${o.disabled ? 'true' : A}
+      @click=${() => this._onRowClick(r, i)}
+    >
+      <la-checkbox .checked=${sel} ?disabled=${!!o.disabled} inert aria-hidden="true"></la-checkbox>
+      ${this._icon(o)}
+      <span class="text">
+        <span class="line"><span>${this._label(o, q)}${this._note(o)}</span></span>
+        ${o.description ? b `<span class="desc">${o.description}</span>` : A}
+      </span>
+    </div>`;
+      }
+      _renderList() {
+          const q = this._query.trim();
+          const rows = this._rows();
+          const listId = `${this._id}-list`;
+          const labelId = `${this._id}-label`;
+          let i = 0;
+          const body = [];
+          if (rows[0]?.kind === 'custom')
+              body.push(this._renderRow(rows[0], i++, q));
+          this._groups().forEach((g, gi) => {
+              const headId = `${this._id}-sec-${gi}`;
+              const opts = g.opts.map(() => this._renderRow(rows[i], i++, q));
+              body.push(g.section
+                  ? b `<div class="group" role="group" aria-labelledby=${headId}>
+              <div class="section" id=${headId} role="presentation">${g.section}</div>
+              ${opts}
+            </div>`
+                  : b `<div class="group" role="presentation">${opts}</div>`);
+          });
+          return b `<div
+      class="list"
+      id=${listId}
+      role="listbox"
+      aria-multiselectable="true"
+      aria-labelledby=${labelId}
+    >
+      ${body}
+      ${rows.length
+            ? A
+            : b `<div class="empty" role="presentation">${q ? this._noMatchText(q) : 'No options'}</div>`}
+    </div>`;
+      }
+      _renderCombobox() {
+          const n = this.selected.length;
+          const labelId = `${this._id}-label`;
+          const triggerId = `${this._id}-trigger`;
+          const listId = `${this._id}-list`;
+          const hintId = `${this._id}-hint`;
+          const searchable = this._searchable;
+          const rows = this.open ? this._rows() : [];
+          const activeId = this.open && this._active >= 0 ? rows[this._active]?.id : undefined;
+          const showCount = n > 0;
+          const valueText = showCount ? `${n} selected` : this._placeholderText;
+          const panelClass = ['panel', this._phase, this._above ? 'above' : ''].filter(Boolean).join(' ');
+          return b `
+      ${iconStyles}
+      ${this.label
+            ? b `<span class="field-label" id=${labelId}
+            >${this.label}${this.required
+                ? b `<span class="req" aria-hidden="true">*</span>`
+                : A}</span
+          >`
+            : b `<span class="sr" id=${labelId}>Choose several</span>`}
+      <div class="combo" @focusout=${this._onFocusout}>
+        <button
+          id=${triggerId}
+          class="trigger"
+          type="button"
+          role=${searchable ? A : 'combobox'}
+          aria-haspopup="listbox"
+          aria-expanded=${String(this.open)}
+          aria-controls=${listId}
+          aria-labelledby=${`${labelId} ${triggerId}`}
+          aria-describedby=${this.hint ? hintId : A}
+          aria-activedescendant=${!searchable && activeId ? activeId : A}
+          aria-invalid=${this.error ? 'true' : A}
+          aria-required=${!searchable && this.required ? 'true' : A}
+          ?disabled=${this.disabled}
+          @click=${this._onTriggerClick}
+          @keydown=${this._onTriggerKeydown}
+        >
+          <span class="value ${showCount ? '' : 'placeholder'}">${valueText}</span>
+          <span class="caret" aria-hidden="true"><i class="ph ph-caret-down"></i></span>
+        </button>
+        <div class=${panelClass} aria-hidden=${String(!this.open)} @mousedown=${this._onPanelMousedown}>
+          ${searchable
+            ? b `<div class="search">
+                <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+                <input
+                  type="text"
+                  role="combobox"
+                  autocomplete="off"
+                  spellcheck="false"
+                  aria-autocomplete="list"
+                  aria-expanded=${String(this.open)}
+                  aria-controls=${listId}
+                  aria-labelledby=${labelId}
+                  aria-describedby=${this.hint ? hintId : A}
+                  aria-activedescendant=${activeId ?? A}
+                  aria-invalid=${this.error ? 'true' : A}
+                  aria-required=${this.required ? 'true' : A}
+                  placeholder=${this.searchPlaceholder}
+                  .value=${this._query}
+                  @input=${this._onSearchInput}
+                  @keydown=${this._onSearchKeydown}
+                />
+                ${this._query
+                ? b `<button
+                      class="chip-x"
+                      type="button"
+                      tabindex="-1"
+                      aria-label="Clear search"
+                      @click=${this._clearSearch}
+                    >
+                      <i class="ph ph-x" aria-hidden="true"></i>
+                    </button>`
+                : A}
+              </div>`
+            : A}
+          ${this.open || this._phase
+            ? this._renderList()
+            : b `<div id=${listId} role="listbox" aria-labelledby=${labelId} hidden></div>`}
+        </div>
+      </div>
+      ${this._renderPicks()}
+      ${this.hint ? b `<div class="hint" id=${hintId}>${this.hint}</div>` : A}
+      <div class="sr" role="status" aria-live="polite">${this._live}</div>
+    `;
+      }
+      _renderChipsLayout() {
           const sel = this._selectedItems;
           const sugg = this._suggestions;
           const q = this._query.trim();
@@ -8388,7 +9175,7 @@
           aria-expanded=${sugg.length > 0}
           aria-label=${this.label || 'Search and select'}
           .value=${this._query}
-          placeholder=${this.selected.length ? '' : this.placeholder}
+          placeholder=${this.selected.length ? '' : this._placeholderText}
           ?disabled=${this.disabled}
           @input=${this._onInput}
           @keydown=${this._onKeydown}
@@ -8423,14 +9210,18 @@
       ${this.hint ? b `<div class="hint">${this.hint}</div>` : A}
     `;
       }
+      render() {
+          return this._isCombobox ? this._renderCombobox() : this._renderChipsLayout();
+      }
   };
   exports.LaMultiSelect.styles = [
       tokens,
       i$6 `
       :host {
         display: block;
+        position: relative;
       }
-      label.field-label {
+      .field-label {
         display: block;
         font-size: var(--la-font-size-base);
         font-weight: var(--la-font-weight-normal);
@@ -8440,6 +9231,17 @@
       .req {
         color: var(--la-color-danger);
         margin-left: 2px;
+      }
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
       }
       /* ── Field — search icon + chips + text input ── */
       .field {
@@ -8479,7 +9281,7 @@
         flex-shrink: 0;
         font-size: var(--la-font-size-lg);
       }
-      input {
+      .field input {
         flex: 1;
         min-width: 90px;
         border: none;
@@ -8562,8 +9364,8 @@
         transform: scale(var(--scale-press));
       }
       .suggest:focus-visible {
-        outline: 2px solid var(--la-color-border-focus);
-        outline-offset: 2px;
+        outline: var(--la-focus-ring-width) solid var(--la-color-border-focus);
+        outline-offset: var(--la-focus-ring-offset);
       }
       .suggest i {
         color: var(--la-color-text-muted);
@@ -8582,8 +9384,306 @@
       :host([error]) .hint {
         color: var(--la-color-danger-text);
       }
+
+      /* ══ Combobox layout ══════════════════════════════════════════════
+         The field is la-select's trigger: same height, border, focus ring,
+         caret and error edge, so the two sit level in a form row. */
+      .trigger {
+        width: 100%;
+        box-sizing: border-box;
+        font-family: inherit;
+        font-size: var(--la-font-size-base);
+        font-weight: var(--la-font-weight-normal);
+        color: var(--la-color-text);
+        height: var(--la-button-height-md);
+        padding: 0 var(--la-space-md);
+        border-radius: var(--la-radius-md);
+        border: 1px solid var(--la-color-border);
+        background: var(--la-color-bg);
+        outline: none;
+        line-height: var(--la-line-height);
+        text-align: left;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: var(--la-space-sm);
+        transition:
+          border-color var(--dur-fast) var(--ease),
+          box-shadow var(--dur-fast) var(--ease);
+      }
+      .trigger:focus,
+      :host([open]) .trigger {
+        border-color: var(--la-color-border-focus);
+        box-shadow: var(--la-input-shadow-focus);
+      }
+      .trigger:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+      :host([error]) .trigger {
+        border-color: var(--la-color-border-danger);
+      }
+      :host([error]) .trigger:focus,
+      :host([error][open]) .trigger {
+        box-shadow: none;
+      }
+      .value {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .value.placeholder {
+        color: var(--la-color-text-disabled);
+      }
+      .caret {
+        display: inline-flex;
+        align-items: center;
+        font-size: var(--la-font-size-base);
+        color: var(--la-color-text-muted);
+        transition: transform var(--dur-fast) var(--ease);
+      }
+      :host([open]) .caret {
+        transform: rotate(180deg);
+      }
+
+      /* Panel — la-select's: fixed, so an ancestor's overflow never clips it,
+         placed from the field by _place(). Hidden, and out of the tab order,
+         until it opens. */
+      .panel {
+        position: fixed;
+        z-index: 1001;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        background: var(--la-color-bg);
+        border-radius: var(--la-radius-md);
+        box-shadow: var(--la-shadow-popover);
+        overflow: hidden;
+        visibility: hidden;
+        transform: scale(0.97);
+        transform-origin: top left;
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          transform var(--dur-modal) var(--ease-spring-sm),
+          opacity var(--dur-modal) var(--ease-spring-sm);
+      }
+      .panel.above {
+        transform-origin: bottom left;
+      }
+      .panel.is-open {
+        visibility: visible;
+        transform: scale(1);
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .panel.is-closing {
+        visibility: visible;
+        transform: scale(0.99);
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          transform var(--dur-fast) var(--ease-spring-sm),
+          opacity var(--dur-fast) var(--ease-spring-sm);
+      }
+      .search {
+        display: flex;
+        align-items: center;
+        gap: var(--la-space-sm);
+        padding: 0 var(--la-space-xs) 0 var(--la-space-md);
+        min-height: var(--la-button-height-md);
+        border-bottom: 1px solid var(--la-color-border-light);
+        flex-shrink: 0;
+      }
+      .search > i {
+        color: var(--la-color-text-muted);
+        font-size: var(--la-font-size-lg);
+        flex-shrink: 0;
+      }
+      .search input {
+        flex: 1;
+        min-width: 0;
+        border: none;
+        outline: none;
+        background: transparent;
+        font-family: inherit;
+        font-size: var(--la-font-size-base);
+        color: var(--la-color-text);
+        padding: var(--la-space-sm) 0;
+        line-height: var(--la-line-height);
+      }
+      .search .chip-x {
+        flex-shrink: 0;
+        width: 24px;
+        height: 24px;
+      }
+      .list {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        padding: var(--la-space-xs);
+      }
+      .section {
+        padding: var(--la-space-sm) var(--la-space-sm) var(--la-space-2xs);
+        font-size: var(--la-font-size-sm);
+        color: var(--la-color-text-muted);
+      }
+      .group + .group {
+        margin-top: var(--la-space-2xs);
+        border-top: 1px solid var(--la-color-border-light);
+        padding-top: var(--la-space-2xs);
+      }
+      .row {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--la-space-sm);
+        min-height: var(--la-button-height-default);
+        box-sizing: border-box;
+        padding: var(--la-space-2xs) var(--la-space-sm);
+        border-radius: var(--la-radius-sm);
+        font-size: var(--la-font-size-base);
+        line-height: var(--la-line-height);
+        color: var(--la-color-text);
+        cursor: pointer;
+        user-select: none;
+      }
+      .row:hover {
+        background: var(--la-color-bg-muted);
+      }
+      .row.active {
+        background: var(--la-color-bg-muted);
+        outline: var(--la-focus-ring-width) solid var(--la-color-border-focus);
+        outline-offset: calc(var(--la-focus-ring-width) * -1);
+      }
+      .row[aria-disabled='true'] {
+        cursor: not-allowed;
+      }
+      /* The content fades; the highlight keeps its full ring, since the
+         arrows land here (decision 218, point 9). */
+      .row[aria-disabled='true'] > * {
+        opacity: 0.4;
+      }
+      .row la-checkbox {
+        flex-shrink: 0;
+        margin-top: 2px;
+        pointer-events: none;
+      }
+      .row > .ico,
+      .row > .add {
+        flex-shrink: 0;
+        margin-top: 3px;
+      }
+      .row .text {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        overflow-wrap: anywhere;
+      }
+      .row .line {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--la-space-2xs) var(--la-space-sm);
+      }
+      .row .desc {
+        font-size: var(--la-font-size-sm);
+        color: var(--la-color-text-muted);
+      }
+      /* The typed words, marked as decision 114 marks them; medium rather
+         than bold, for the lighter type weight. */
+      mark {
+        background: none;
+        color: inherit;
+        font-weight: var(--la-font-weight-medium);
+      }
+      .ico {
+        font-size: var(--la-font-size-base);
+        color: var(--la-color-text-secondary);
+        display: inline-flex;
+      }
+      .ico.success {
+        color: var(--la-color-success);
+      }
+      .ico.muted {
+        color: var(--la-color-text-muted);
+      }
+      .add {
+        color: var(--la-color-text-muted);
+        display: inline-flex;
+        width: var(--la-checkbox-size);
+        justify-content: center;
+      }
+      .empty {
+        padding: var(--la-space-md) var(--la-space-sm);
+        font-size: var(--la-font-size-sm);
+        color: var(--la-color-text-muted);
+      }
+
+      /* ── What's picked, below the field ── */
+      .picks {
+        list-style: none;
+        margin: var(--la-space-sm) 0 0;
+        padding: 0;
+      }
+      .picks.chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--la-space-xs);
+      }
+      .picks .chip {
+        min-height: var(--la-button-height-sm);
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: var(--la-space-3xs) var(--la-space-3xs) var(--la-space-3xs) var(--la-space-sm);
+        white-space: normal;
+      }
+      .picks .chip.no-x {
+        padding-right: var(--la-space-sm);
+      }
+      .picks .chip-x {
+        position: relative;
+        flex-shrink: 0;
+        width: 24px;
+        height: 24px;
+      }
+      .picks .chip:focus-visible {
+        outline: var(--la-focus-ring-width) solid var(--la-color-border-focus);
+        outline-offset: 1px;
+      }
+      .search .chip-x:focus-visible {
+        outline: var(--la-focus-ring-width) solid var(--la-color-border-focus);
+        outline-offset: 1px;
+      }
+      .chip-label {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      /* Touch layouts take 44px targets (rule/responsive-layout-contract). */
+      @media (pointer: coarse) {
+        .trigger { height: var(--la-button-height-lg); }
+        .search { min-height: var(--la-button-height-lg); }
+        .row { min-height: var(--la-button-height-lg); padding-top: var(--la-space-sm); padding-bottom: var(--la-space-sm); }
+        .picks .chip-x::after {
+          content: '';
+          position: absolute;
+          /* A 24px button grows to the large button's 44px. */
+          inset: calc((24px - var(--la-button-height-lg)) / 2);
+        }
+      }
+      /* High contrast drops backgrounds: the highlighted row keeps an outline. */
+      @media (forced-colors: active) {
+        .row.active {
+          outline: var(--la-focus-ring-width) solid Highlight;
+          outline-offset: calc(-1 * var(--la-focus-ring-width));
+        }
+      }
       @media (prefers-reduced-motion: reduce) {
-        .field, .chip-x, .suggest { transition: none; }
+        .field, .chip-x, .suggest, .trigger, .caret, .panel { transition: none !important; }
         .suggest:active { transform: none; }
       }
     `,
@@ -8607,11 +9707,26 @@
       n({ converter: csv, reflect: true })
   ], exports.LaMultiSelect.prototype, "selected", void 0);
   __decorate$1n([
+      n({ reflect: true })
+  ], exports.LaMultiSelect.prototype, "layout", void 0);
+  __decorate$1n([
+      n({ reflect: true })
+  ], exports.LaMultiSelect.prototype, "order", void 0);
+  __decorate$1n([
+      n({ attribute: 'search-placeholder' })
+  ], exports.LaMultiSelect.prototype, "searchPlaceholder", void 0);
+  __decorate$1n([
+      n({ attribute: 'empty-text' })
+  ], exports.LaMultiSelect.prototype, "emptyText", void 0);
+  __decorate$1n([
       n({ type: Number, attribute: 'max-suggestions' })
   ], exports.LaMultiSelect.prototype, "maxSuggestions", void 0);
   __decorate$1n([
       n({ type: Boolean, attribute: 'allow-custom' })
   ], exports.LaMultiSelect.prototype, "allowCustom", void 0);
+  __decorate$1n([
+      n({ type: Boolean, reflect: true })
+  ], exports.LaMultiSelect.prototype, "open", void 0);
   __decorate$1n([
       n({ type: Boolean, reflect: true })
   ], exports.LaMultiSelect.prototype, "disabled", void 0);
@@ -8624,6 +9739,21 @@
   __decorate$1n([
       r$1()
   ], exports.LaMultiSelect.prototype, "_query", void 0);
+  __decorate$1n([
+      r$1()
+  ], exports.LaMultiSelect.prototype, "_active", void 0);
+  __decorate$1n([
+      r$1()
+  ], exports.LaMultiSelect.prototype, "_phase", void 0);
+  __decorate$1n([
+      r$1()
+  ], exports.LaMultiSelect.prototype, "_above", void 0);
+  __decorate$1n([
+      r$1()
+  ], exports.LaMultiSelect.prototype, "_live", void 0);
+  __decorate$1n([
+      r$1()
+  ], exports.LaMultiSelect.prototype, "_pickFocus", void 0);
   __decorate$1n([
       e$2('input')
   ], exports.LaMultiSelect.prototype, "_input", void 0);

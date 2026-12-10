@@ -558,6 +558,13 @@ body.nav-collapsed .page-content {
   white-space: nowrap;
   width: 1%;
 }
+.docs-table--prose td:first-child {
+  /* Sentences in the first column wrap, in the body face (no sideways scroll). */
+  font-family: inherit;
+  font-size: 13px;
+  white-space: normal;
+  width: 30%;
+}
 .docs-table td .type {
   color: var(--doc-accent);
   font-family: ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, monospace;

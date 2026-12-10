@@ -52,6 +52,8 @@
     
       <a href="#overview" class="docs-nav-item" data-nav-id="overview">Overview</a>
     
+      <a href="#when-to-use" class="docs-nav-item" data-nav-id="when-to-use">When to use</a>
+    
       <a href="#anatomy" class="docs-nav-item" data-nav-id="anatomy">Anatomy</a>
     
       <a href="#controls" class="docs-nav-item" data-nav-id="controls">Controls</a>
@@ -59,6 +61,8 @@
       <a href="#preview" class="docs-nav-item" data-nav-id="preview">Live preview</a>
     
       <a href="#snapshots" class="docs-nav-item" data-nav-id="snapshots">Snapshots</a>
+    
+      <a href="#accessibility" class="docs-nav-item" data-nav-id="accessibility">Accessibility</a>
     
   </div>
   
@@ -73,7 +77,7 @@
     <a href="#css-tokens" class="docs-nav-item docs-nav-item--subsection" data-nav-id="css-tokens">CSS tokens</a>
     <a href="#usage" class="docs-nav-item docs-nav-item--subsection" data-nav-id="usage">Usage examples</a>
     <a href="#notes" class="docs-nav-item docs-nav-item--subsection" data-nav-id="notes">Notes</a>
-    
+    <a href="#basis" class="docs-nav-item docs-nav-item--subsection" data-nav-id="basis">Basis</a>
   </div>
 </nav>
 
@@ -88,16 +92,65 @@
 <!-- Overview -->
 <div id="overview" class="preview-header">
   <h1>la-multi-select</h1>
-  <p>Pick several values from a known set. Current selections sit as removable chips inside a search field; the remaining options show below as one-tap "+" suggestion pills. Typing filters the suggestions. There is no overlay dropdown — the choices stay in view, which suits short, scannable option sets (jurisdictions, tags, OpCos). Options and selection accept comma-separated strings in HTML or arrays in JS.</p>
+  <p>Pick several values from a known set, and see every one you picked. Two layouts share one API (<code>options</code>, <code>selected</code>, <code>la-change</code>), so a page switches with one attribute.</p>
+  <p><strong>Chips</strong>, the default (decision 103): current selections sit as removable chips inside a search field, and the remaining options show below as one-tap "+" suggestion pills. There is no overlay, so the choices stay in view. For short, scannable sets.</p>
+  <p><strong>Combobox</strong> (<code>layout="combobox"</code>, decision 218, after <a href="https://astryx.atmeta.com/components/MultiSelector">Astryx's MultiSelector</a>): a field opens a list with check boxes and, from ten options up, a search. The list stays open as you tick. The field counts what's picked, and every pick shows below it as a chip with its own remove button. For long lists, and for options that carry a mark or a section.</p>
+</div>
+
+<!-- When to use -->
+<div id="when-to-use" class="preview-header" style="margin-top:8px;">
+  <h1>When to use</h1>
+</div>
+
+<div class="preview-group">
+  <table class="docs-table docs-table--prose">
+    <thead><tr><th>You need</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td>Several from ten or more options, or options that carry a mark or a section</td><td><code>la-multi-select layout="combobox"</code>. US states and cities in Where Your Company Works.</td></tr>
+      <tr><td>Several from a short tag set, every option in view</td><td><code>la-multi-select</code>, the chips layout.</td></tr>
+      <tr><td>Several from fewer than ten, in a form that has the room</td><td>All of them as <code>la-choice</code> rows, with no search (<code>rule/choose-several-from-a-list</code>).</td></tr>
+      <tr><td>Exactly one, or options that exclude each other</td><td><code>la-select</code>.</td></tr>
+      <tr><td>Selections that filter other content, from a toolbar</td><td>A filter menu of <code>la-checkbox</code> rows (see <code>la-data-table</code>).</td></tr>
+      <tr><td>Correcting a record: On record, Added, Removing</td><td>Decision 114's list. Not built here yet; the Company Manual's SIC codes draw it on the page.</td></tr>
+    </tbody>
+  </table>
 </div>
 
 <!-- Anatomy -->
 <div id="anatomy" class="preview-header" style="margin-top:8px;">
   <h1>Anatomy</h1>
-  <p>A bordered field with a leading search glyph, the selected values as chips, and a flex-grow text input. Below the field, the unselected options render as outlined "+" pills. The field shows the standard focus ring; chips carry a remove button; pills add on click.</p>
+  <p>The combobox first, then the chips layout.</p>
 </div>
 
 <div class="preview-group">
+  <div class="preview-label">Combobox: the field, a count, and the picks below</div>
+  <div class="preview-frame" style="padding:32px;display:block;max-width:620px;">
+    <la-multi-select id="anatomy-combo" layout="combobox" label="Cities"
+      hint="Add every city where your company has people or does business."
+      search-placeholder="Search cities" empty-text="No city matches that." allow-custom></la-multi-select>
+  </div>
+</div>
+
+<div class="preview-group">
+  <table class="docs-table docs-table--prose">
+    <thead><tr><th>Part</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Label</td><td>Names the field, the list and the picks. <code>required</code> adds a red asterisk, as on <code>la-select</code>.</td></tr>
+      <tr><td>Field</td><td><code>la-select</code>'s trigger: the same height, border, focus ring, caret and red edge. Shows the placeholder ("Select…"), then a count ("3 selected").</td></tr>
+      <tr><td>List</td><td>A popover as wide as the field, below it, or above it when there is more room there. Up to 360px tall. It follows the field when the page scrolls and isn't clipped by a modal.</td></tr>
+      <tr><td>Search</td><td>The list's first row, from ten options up or with <code>allow-custom</code>. A clear button shows once you type.</td></tr>
+      <tr><td>Section heading</td><td>With <code>order="sections"</code> (default), options with a <code>section</code> sit under it, in the order the sections first appear. <code>order="az"</code> drops the headings and lists A to Z.</td></tr>
+      <tr><td>Option row</td><td>An <code>la-checkbox</code>, the option's mark, its label with the typed letters marked, and its description. 32px; 44px on touch.</td></tr>
+      <tr><td>Add row</td><td>With <code>allow-custom</code>, "Add “…”" when nothing matches what you typed.</td></tr>
+      <tr><td>Empty message</td><td><code>empty-text</code>, or No matches for “…”.</td></tr>
+      <tr><td>Picks</td><td>Below the field, in the order picked: a chip for each, with its mark and an ×. One tab stop for all of them. A long name wraps inside its chip.</td></tr>
+      <tr><td>Hint</td><td>Under the picks; red with <code>error</code>. It is the field's description either way.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="preview-group">
+  <div class="preview-label">Chips: selections in the field, the rest as "+" pills</div>
   <div class="preview-frame" style="padding:32px;display:block;max-width:620px;">
     <la-multi-select
       label="Jurisdiction/s"
@@ -107,7 +160,6 @@
 </div>
 
 <div class="preview-group">
-  <div class="preview-label">Regions</div>
   <table class="docs-table">
     <thead><tr><th>Region</th><th>Source</th><th>Role</th></tr></thead>
     <tbody>
@@ -122,18 +174,34 @@
 <!-- Controls -->
 <div id="controls" class="preview-header" style="margin-top:8px;">
   <h1>Controls</h1>
-  <p>Drive the live preview below.</p>
+  <p>Drive the live preview below. The combobox lists the 50 states and DC, with a mark for the four we cover.</p>
 </div>
 
 <div class="controls">
   <div class="controls-row">
     <div class="control-group">
+      <label>layout</label>
+      <div class="btn-group" data-control="layout">
+        <button class="btn-toggle" data-value="chips" type="button">chips</button>
+        <button class="btn-toggle active" data-value="combobox" type="button">combobox</button>
+      </div>
+    </div>
+    <div class="control-group">
+      <label>order (combobox)</label>
+      <div class="btn-group" data-control="order">
+        <button class="btn-toggle active" data-value="sections" type="button">sections</button>
+        <button class="btn-toggle" data-value="az" type="button">az</button>
+      </div>
+    </div>
+  </div>
+  <div class="controls-row">
+    <div class="control-group">
       <label for="ctl-label">label</label>
-      <input id="ctl-label" type="text" value="Jurisdiction/s" style="width:200px;">
+      <input id="ctl-label" type="text" value="States" style="width:200px;">
     </div>
     <div class="control-group">
       <label for="ctl-ph">placeholder</label>
-      <input id="ctl-ph" type="text" value="Search…" style="width:160px;">
+      <input id="ctl-ph" type="text" value="" placeholder="Select… / Search…" style="width:160px;">
     </div>
   </div>
   <div class="controls-row">
@@ -169,11 +237,10 @@
 
 <div class="preview-group">
   <div class="preview-frame" style="padding:32px;display:block;max-width:620px;">
-    <la-multi-select id="live"
-      label="Jurisdiction/s"
-      hint="Add every state the action touches."
-      options="California,New Jersey,Texas,New York,Florida,Illinois,Georgia,Washington,Massachusetts,Colorado,Arizona,North Carolina,Ohio,Pennsylvania,Michigan"
-      selected="California,New Jersey,Texas"></la-multi-select>
+    <la-multi-select id="live" layout="combobox"
+      label="States"
+      hint="Add every state where your company has people or does business."
+      search-placeholder="Search states" empty-text="No state matches that."></la-multi-select>
     <div id="event-log" style="font-family:ui-monospace,monospace;font-size:11px;color:var(--la-color-text-faint);min-height:16px;margin-top:16px;"></div>
   </div>
 </div>
@@ -181,10 +248,49 @@
 <!-- Snapshots -->
 <div id="snapshots" class="preview-header" style="margin-top:8px;">
   <h1>Snapshots</h1>
+  <p>The combobox first, then the chips layout.</p>
 </div>
 
 <div class="preview-group">
-  <div class="preview-label">Empty — placeholder shown, all options suggested</div>
+  <div class="preview-label">Combobox, empty: the field reads "Select…" and nothing shows below it</div>
+  <div class="preview-frame" style="padding:32px;display:block;max-width:620px;">
+    <la-multi-select data-snap="states" layout="combobox" label="States" search-placeholder="Search states" empty-text="No state matches that."></la-multi-select>
+  </div>
+</div>
+
+<div class="preview-group">
+  <div class="preview-label">Combobox, several picked, <code>order="sections"</code>: the field counts them; the list opens on Covered, then Not covered yet</div>
+  <div class="preview-frame" style="padding:32px;display:flex;flex-direction:column;align-items:flex-start;gap:16px;max-width:620px;">
+    <la-multi-select data-snap="states-picked" layout="combobox" label="States" search-placeholder="Search states" empty-text="No state matches that." style="align-self:stretch;"></la-multi-select>
+    <la-button size="sm" variant="secondary" data-open="states-picked">Open the list</la-button>
+  </div>
+</div>
+
+<div class="preview-group">
+  <div class="preview-label">Combobox, <code>order="az"</code>: one list, A to Z, no headings; the marks still say which places we cover</div>
+  <div class="preview-frame" style="padding:32px;display:flex;flex-direction:column;align-items:flex-start;gap:16px;max-width:620px;">
+    <la-multi-select data-snap="cities-az" layout="combobox" order="az" label="Cities" search-placeholder="Search cities" empty-text="No city matches that." allow-custom style="align-self:stretch;"></la-multi-select>
+    <la-button size="sm" variant="secondary" data-open="cities-az">Open the list</la-button>
+  </div>
+</div>
+
+<div class="preview-group">
+  <div class="preview-label">Combobox, fewer than ten options: no search; the field keeps focus and the arrows move through the list</div>
+  <div class="preview-frame" style="padding:32px;display:block;max-width:620px;">
+    <la-multi-select data-snap="short" layout="combobox" label="Covered states"></la-multi-select>
+  </div>
+</div>
+
+<div class="preview-group">
+  <div class="preview-label">Combobox, error and disabled</div>
+  <div class="preview-frame" style="padding:32px;display:flex;flex-direction:column;gap:24px;max-width:620px;">
+    <la-multi-select data-snap="error" layout="combobox" label="States" required error hint="Add at least one state." search-placeholder="Search states"></la-multi-select>
+    <la-multi-select data-snap="disabled" layout="combobox" label="States" disabled></la-multi-select>
+  </div>
+</div>
+
+<div class="preview-group">
+  <div class="preview-label">Chips, empty: placeholder shown, all options suggested</div>
   <div class="preview-frame" style="padding:32px;display:block;max-width:620px;">
     <la-multi-select label="OpCos" placeholder="Search operating companies…"
       options="Halden Diagnostics,Corvane Filtration,Tessel Water,Ardent Bio,Lumen Optics,Calder Instruments,Vireo Analytics"></la-multi-select>
@@ -192,7 +298,7 @@
 </div>
 
 <div class="preview-group">
-  <div class="preview-label">Capped suggestions + free entry (max-suggestions, allow-custom)</div>
+  <div class="preview-label">Chips, capped suggestions and free entry (<code>max-suggestions</code>, <code>allow-custom</code>)</div>
   <div class="preview-frame" style="padding:32px;display:block;max-width:620px;">
     <la-multi-select label="Tags" allow-custom max-suggestions="6"
       hint="Type to add a tag that isn't listed."
@@ -202,7 +308,7 @@
 </div>
 
 <div class="preview-group">
-  <div class="preview-label">Error · disabled</div>
+  <div class="preview-label">Chips, error and disabled</div>
   <div class="preview-frame" style="padding:32px;display:flex;flex-direction:column;gap:24px;max-width:620px;">
     <la-multi-select label="Jurisdiction/s" required error hint="Select at least one jurisdiction."
       options="California,New Jersey,Texas,New York,Florida"></la-multi-select>
@@ -211,12 +317,62 @@
   </div>
 </div>
 
+<!-- Accessibility -->
+<div id="accessibility" class="preview-header" style="margin-top:8px;">
+  <h1>Accessibility</h1>
+  <p>The combobox follows the <a href="https://www.w3.org/WAI/ARIA/apg/patterns/combobox/">WAI-ARIA combobox pattern</a> with a multi-select listbox. Focus stays in the search (or on the field) while you pick, and the highlighted row is its active descendant.</p>
+</div>
+
+<div class="preview-group">
+  <div class="preview-label">Roles and names</div>
+  <table class="docs-table docs-table--prose">
+    <thead><tr><th>Part</th><th>Role and name</th></tr></thead>
+    <tbody>
+      <tr><td>Search (from ten options)</td><td><code>role="combobox"</code>, <code>aria-autocomplete="list"</code>, <code>aria-expanded</code>, <code>aria-controls</code> the list, <code>aria-activedescendant</code> the highlighted row. Named by the label.</td></tr>
+      <tr><td>Field</td><td>A button with <code>aria-haspopup="listbox"</code> and <code>aria-expanded</code>, named "label, field text" ("States, 3 selected"). With no search it is the combobox itself and carries <code>aria-activedescendant</code>.</td></tr>
+      <tr><td>List</td><td><code>role="listbox"</code>, <code>aria-multiselectable="true"</code>, named by the label. Sections are <code>role="group"</code>, named by their heading.</td></tr>
+      <tr><td>Row</td><td><code>role="option"</code> with <code>aria-selected</code>; <code>aria-disabled</code> when disabled. Its check box is drawn only (<code>inert</code>, hidden from screen readers). The option's <code>note</code> is read after its label: "California, covered".</td></tr>
+      <tr><td>Picks</td><td>A horizontal <code>role="listbox"</code> of pills, named "<i>label</i> picked", as Salesforce Lightning draws pills below a field. Each pill is <code>role="option"</code>, <code>aria-selected="true"</code>, described by "Press Delete or Backspace to remove." One pill takes Tab (roving <code>tabindex</code>). The × is for a pointer only: hidden from screen readers, no tab stop, named by its tooltip.</td></tr>
+      <tr><td>Announcements</td><td>A polite live region: "4 matches", the empty text, "Removed Texas". On Apple devices also "California, selected" and "not selected" as you tick, since VoiceOver doesn't read that change (as React Aria does).</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="preview-group">
+  <div class="preview-label">Keyboard</div>
+  <table class="docs-table docs-table--prose">
+    <thead><tr><th>Key</th><th>Does</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>↓</kbd> <kbd>Enter</kbd> <kbd>Space</kbd> on the field</td><td>Opens the list. With a search, focus moves into it; with none, the first option is highlighted.</td></tr>
+      <tr><td><kbd>↑</kbd> or <kbd>End</kbd> on the field</td><td>Opens the list on the last option. <kbd>Home</kbd> opens it on the first.</td></tr>
+      <tr><td><kbd>Alt</kbd> + <kbd>↓</kbd> on the field</td><td>Opens the list without highlighting anything.</td></tr>
+      <tr><td>A letter on the field</td><td>Opens the list. With a search, the letter starts it; with none, the first option starting with it is highlighted.</td></tr>
+      <tr><td>Typing in the search</td><td>Filters, and highlights the first match. <kbd>Space</kbd> types a space; <kbd>Home</kbd> and <kbd>End</kbd> move the caret.</td></tr>
+      <tr><td>Letters, with no search</td><td>Type-ahead: the highlight moves to the next option starting with what's typed in the last half second. The same letter again cycles through them.</td></tr>
+      <tr><td><kbd>↓</kbd> <kbd>↑</kbd></td><td>Move the highlight one option. It stops at the ends, and lands on options that can't be picked, which are read as unavailable (decision 218, points 8 and 9).</td></tr>
+      <tr><td><kbd>Page Down</kbd> <kbd>Page Up</kbd></td><td>Move the highlight ten options, stopping at the ends.</td></tr>
+      <tr><td><kbd>Home</kbd> <kbd>End</kbd>, with no search</td><td>Highlight the first or last option.</td></tr>
+      <tr><td><kbd>Enter</kbd> (<kbd>Space</kbd> with no search)</td><td>Ticks or unticks the highlighted option. The list stays open. On an option that can't be picked, nothing happens.</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Clears the search; pressed again, closes the list and returns focus to the field. It never reaches a modal behind.</td></tr>
+      <tr><td><kbd>Alt</kbd> + <kbd>↑</kbd></td><td>Closes the list and returns focus to the field.</td></tr>
+      <tr><td><kbd>Tab</kbd></td><td>Closes the list without ticking anything, and moves on to the picks.</td></tr>
+      <tr><td><kbd>Tab</kbd> into the picks</td><td>Lands on the pick you were last on; <kbd>Tab</kbd> again leaves them.</td></tr>
+      <tr><td><kbd>←</kbd> <kbd>→</kbd> on a pick</td><td>Move between picks, wrapping at the ends. <kbd>Home</kbd> and <kbd>End</kbd> go to the first and last.</td></tr>
+      <tr><td><kbd>Delete</kbd> or <kbd>Backspace</kbd> on a pick</td><td>Removes it; focus moves to the nearest pick, or to the field when none is left.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="preview-group">
+  <p style="font-size:13px;color:var(--la-color-text-secondary);margin:0;">On touch screens the field, the search and the rows are 44px, and each pick's × reaches 44px (<code>rule/responsive-layout-contract</code>). With a touch screen reader, untick a pick in the list to remove it. In high contrast mode the highlighted option keeps an outline in the system's highlight colour. Reduced motion turns the list's scale and fade off. A mark is a shape and a word, never colour alone.</p>
+</div>
+
 
 <div class="docs">
 
   <div id="reference" class="docs-section">
     <h2>la-multi-select</h2>
-    <p>Token multi-select with a searchable field and add-on suggestion pills. Selections sit as removable chips inside the field; the remaining options show below as one-tap '+' pills. Typing filters them. No overlay dropdown.</p>
+    <p>Choose several values from a known set. Two layouts: chips (the default), with selections as chips inside a search field and the rest as '+' suggestion pills, no overlay; and combobox, a field that opens a list with check boxes and a search, with every pick shown below the field as a chip.</p>
   </div>
 
   
@@ -240,7 +396,7 @@
           <td><span class="default">label</span></td>
           <td><span class="type">string</span></td>
           <td><span class="default">&#39;&#39;</span></td>
-          <td>Field label.</td>
+          <td>Field label. Names the field, the list and the picks.</td>
         </tr>
       
         <tr>
@@ -248,7 +404,7 @@
           <td><span class="default">hint</span></td>
           <td><span class="type">string</span></td>
           <td><span class="default">&#39;&#39;</span></td>
-          <td>Helper text under the field.</td>
+          <td>Helper text under the field (under the picks in the combobox); red with `error`.</td>
         </tr>
       
         <tr>
@@ -256,15 +412,15 @@
           <td><span class="default">name</span></td>
           <td><span class="type">string</span></td>
           <td><span class="default">&#39;&#39;</span></td>
-          <td>—</td>
+          <td>Kept on the element for your own code. It isn't form-associated, so it isn't sent with a form.</td>
         </tr>
       
         <tr>
           <td>placeholder</td>
           <td><span class="default">placeholder</span></td>
-          <td><span class="type">string</span></td>
-          <td><span class="default">&#39;Search…&#39;</span></td>
-          <td>Input placeholder (shown only when nothing is selected).</td>
+          <td><span class="type">string | undefined</span></td>
+          <td>—</td>
+          <td>chips: the search's placeholder, "Search…" when unset. combobox: the field's text when nothing is picked, "Select…" when unset.</td>
         </tr>
       
         <tr>
@@ -272,7 +428,7 @@
           <td><span class="default">options</span></td>
           <td><span class="type">Array&lt;string | Option&gt;</span></td>
           <td><span class="default">[]</span></td>
-          <td>Full set of selectable options ("A,B,C" or string[]).</td>
+          <td>Every option: "A,B,C", string[] or MultiSelectOption[] (JS). The combobox reads every option field; the chips layout reads value and label.</td>
         </tr>
       
         <tr>
@@ -280,7 +436,39 @@
           <td><span class="default">selected</span></td>
           <td><span class="type">string[]</span></td>
           <td><span class="default">[]</span></td>
-          <td>Selected values ("A,B" or string[]). Reflects to the attribute.</td>
+          <td>Selected values, in the order picked: "A,B" or string[]. Reflects to the attribute. A value with a comma in it must be set from JS.</td>
+        </tr>
+      
+        <tr>
+          <td>layout</td>
+          <td><span class="default">layout</span></td>
+          <td><span class="type">&#39;chips&#39; | &#39;combobox&#39;</span></td>
+          <td><span class="default">&#39;chips&#39;</span></td>
+          <td>`chips` (default, decision 103): chips in a search field and "+" suggestion pills, no overlay. `combobox` (decision 218): a field that opens a list with check boxes, picks below it as chips.</td>
+        </tr>
+      
+        <tr>
+          <td>order</td>
+          <td><span class="default">order</span></td>
+          <td><span class="type">&#39;sections&#39; | &#39;az&#39;</span></td>
+          <td><span class="default">&#39;sections&#39;</span></td>
+          <td>combobox: `sections` (default) lists options in the order given, under their `section` headings; `az` lists them A to Z with no headings.</td>
+        </tr>
+      
+        <tr>
+          <td>searchPlaceholder</td>
+          <td><span class="default">search-placeholder</span></td>
+          <td><span class="type">string</span></td>
+          <td><span class="default">&#39;Search…&#39;</span></td>
+          <td>combobox: the list's search placeholder.</td>
+        </tr>
+      
+        <tr>
+          <td>emptyText</td>
+          <td><span class="default">empty-text</span></td>
+          <td><span class="type">string</span></td>
+          <td><span class="default">&#39;&#39;</span></td>
+          <td>combobox: what the list says when a search finds nothing. Unset, it is No matches for “…”.</td>
         </tr>
       
         <tr>
@@ -288,7 +476,7 @@
           <td><span class="default">max-suggestions</span></td>
           <td><span class="type">number</span></td>
           <td><span class="default">0</span></td>
-          <td>—</td>
+          <td>chips: the most suggestion pills to show; 0 shows all.</td>
         </tr>
       
         <tr>
@@ -296,7 +484,15 @@
           <td><span class="default">allow-custom</span></td>
           <td><span class="type">boolean</span></td>
           <td><span class="default">false</span></td>
-          <td>—</td>
+          <td>Lets a typed value that isn't in `options` be added. In the combobox, "Add “…”" shows only when nothing matches, and the search shows at any length.</td>
+        </tr>
+      
+        <tr>
+          <td>open</td>
+          <td><span class="default">open</span></td>
+          <td><span class="type">boolean</span></td>
+          <td><span class="default">false</span></td>
+          <td>combobox: whether the list is open. Reflects; set by the component.</td>
         </tr>
       
         <tr>
@@ -304,7 +500,7 @@
           <td><span class="default">disabled</span></td>
           <td><span class="type">boolean</span></td>
           <td><span class="default">false</span></td>
-          <td>/ required / error - Standard form-control states.</td>
+          <td>Can't be changed; picks still read, with no remove buttons.</td>
         </tr>
       
         <tr>
@@ -312,7 +508,7 @@
           <td><span class="default">required</span></td>
           <td><span class="type">boolean</span></td>
           <td><span class="default">false</span></td>
-          <td>—</td>
+          <td>Adds a red asterisk to the label.</td>
         </tr>
       
         <tr>
@@ -320,23 +516,7 @@
           <td><span class="default">error</span></td>
           <td><span class="type">boolean</span></td>
           <td><span class="default">false</span></td>
-          <td>—</td>
-        </tr>
-      
-        <tr>
-          <td>max-suggestions</td>
-          <td>—</td>
-          <td>—</td>
-          <td>—</td>
-          <td>Cap the number of suggestion pills (0 = show all).</td>
-        </tr>
-      
-        <tr>
-          <td>allow-custom</td>
-          <td>—</td>
-          <td>—</td>
-          <td>—</td>
-          <td>Allow adding a typed value that isn't in `options`.</td>
+          <td>Red edge; the hint turns red.</td>
         </tr>
       
     </tbody>
@@ -359,7 +539,7 @@
         <tr>
           <td>la-change</td>
           <td><span class="type">CustomEvent</span></td>
-          <td>{selected:string[], action:'add'|'remove', value:string}</td>
+          <td>{selected:string[], action:'add'|'remove', value:string, custom?:true}</td>
         </tr>
       
     </tbody>
@@ -372,8 +552,68 @@
 
   
 <div class="docs-section" id="css-tokens">
-  <h3>CSS custom properties</h3>
-  <p>No public custom properties. Field chrome (border, focus ring, radii) and the chip/pill surfaces are fixed to design tokens to match <code>la-input</code> and <code>la-select</code>.</p>
+  <h3>CSS tokens</h3>
+  <p>No public custom properties. Every value comes from <code>tokens.ts</code>: the field reuses <code>la-select</code>’s trigger tokens, and the list uses the elevation and motion tokens. Reduced motion turns every transition off.</p>
+
+  <h4>Field and picks</h4>
+      <table class="docs-table docs-table--prose">
+        <thead><tr><th>Token</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td><code>--la-color-bg</code></td><td>Field and “+” pill background</td></tr>
+          <tr><td><code>--la-color-border</code></td><td>Field and “+” pill resting border</td></tr>
+          <tr><td><code>--la-color-border-focus</code></td><td>Field border when focused or open; the ring on a focused pick, × or pill</td></tr>
+          <tr><td><code>--la-input-shadow-focus</code></td><td>Field focus ring, paired with the focus border</td></tr>
+          <tr><td><code>--la-color-border-danger</code></td><td>Field border with <code>error</code></td></tr>
+          <tr><td><code>--la-color-border-light</code></td><td>Chip border</td></tr>
+          <tr><td><code>--la-color-text</code></td><td>Label, field text, chip text</td></tr>
+          <tr><td><code>--la-color-text-muted</code></td><td>Caret, hint, ×, a muted mark</td></tr>
+          <tr><td><code>--la-color-text-secondary</code></td><td>A mark with no tone</td></tr>
+          <tr><td><code>--la-color-success</code></td><td>A mark with <code>iconTone: 'success'</code></td></tr>
+          <tr><td><code>--la-color-text-disabled</code></td><td>Placeholder</td></tr>
+          <tr><td><code>--la-color-text-faint</code></td><td>Chips: the line when nothing matches</td></tr>
+          <tr><td><code>--la-color-danger</code></td><td>Required asterisk</td></tr>
+          <tr><td><code>--la-color-danger-text</code></td><td>Hint with <code>error</code></td></tr>
+          <tr><td><code>--la-color-bg-subtle</code></td><td>Chips: a “+” pill on hover; the field when disabled</td></tr>
+          <tr><td><code>--la-color-bg-active</code></td><td>× on hover</td></tr>
+          <tr><td><code>--la-radius-md</code></td><td>Field corners</td></tr>
+          <tr><td><code>--la-radius-pill</code></td><td>Chips and “+” pills</td></tr>
+          <tr><td><code>--la-radius-circle</code></td><td>× button</td></tr>
+          <tr><td><code>--la-button-height-md</code></td><td>Field height (36px)</td></tr>
+          <tr><td><code>--la-button-height-sm</code></td><td>A pick’s chip in the combobox (28px)</td></tr>
+          <tr><td><code>--la-button-height-lg</code></td><td>On touch screens: the field, and the reach of each × (44px)</td></tr>
+          <tr><td><code>--la-focus-ring-width / -offset</code></td><td>Focus ring on a pick, × or pill; the offset on a pill only</td></tr>
+          <tr><td><code>--la-font-size-base / -sm</code></td><td>Field text / chips, hint</td></tr>
+          <tr><td><code>--la-font-weight-normal</code></td><td>Label and field text</td></tr>
+          <tr><td><code>--la-line-height</code></td><td>Field line height</td></tr>
+          <tr><td><code>--la-space-3xs / -2xs / -xs / -sm / -md</code></td><td>Internal spacing</td></tr>
+        </tbody>
+      </table>
+  <h4>List and motion</h4>
+      <table class="docs-table docs-table--prose">
+        <thead><tr><th>Token</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td><code>--la-color-bg</code></td><td>List background</td></tr>
+          <tr><td><code>--la-shadow-popover</code></td><td>List elevation, in place of a border</td></tr>
+          <tr><td><code>--la-radius-md</code></td><td>List corners</td></tr>
+          <tr><td><code>--la-color-border-light</code></td><td>The search’s rule and the line between sections</td></tr>
+          <tr><td><code>--la-color-text</code></td><td>Row and search text</td></tr>
+          <tr><td><code>--la-color-bg-muted</code></td><td>Highlighted or hovered row</td></tr>
+          <tr><td><code>--la-color-border-focus</code></td><td>Ring on the highlighted row</td></tr>
+          <tr><td><code>--la-focus-ring-width</code></td><td>Width of that ring</td></tr>
+          <tr><td><code>--la-radius-sm</code></td><td>Row corners</td></tr>
+          <tr><td><code>--la-button-height-default</code></td><td>Row height (32px)</td></tr>
+          <tr><td><code>--la-button-height-lg</code></td><td>On touch screens: the search and each row (44px)</td></tr>
+          <tr><td><code>--la-checkbox-size</code></td><td>The add row’s “+”, as wide as a check box</td></tr>
+          <tr><td><code>--la-color-text-muted</code></td><td>Search glyph, section headings, descriptions, the empty message</td></tr>
+          <tr><td><code>--la-font-size-lg</code></td><td>Search glyph, in the list (combobox) or the field (chips)</td></tr>
+          <tr><td><code>--la-font-weight-medium</code></td><td>The typed letters, marked in each label</td></tr>
+          <tr><td><code>--dur-fast</code></td><td>Field, caret, × and pill transitions; list close</td></tr>
+          <tr><td><code>--dur-modal</code></td><td>List open</td></tr>
+          <tr><td><code>--ease</code></td><td>Field, caret, × and pill easing</td></tr>
+          <tr><td><code>--ease-spring-sm</code></td><td>List open and close easing</td></tr>
+          <tr><td><code>--scale-press</code></td><td>Chips: a “+” pill when pressed</td></tr>
+        </tbody>
+      </table>
 </div>
 
 <div class="docs-divider"></div>
@@ -381,20 +621,42 @@
 <div id="usage" class="docs-section">
   <h3>Usage examples</h3>
 
-  <h4>Comma-separated in HTML</h4>
+  <h4>Combobox, with a mark and a section on each option</h4>
+  <pre><code>&lt;la-multi-select id="states" layout="combobox"
+  label="States" search-placeholder="Search states"
+  empty-text="No state matches that."&gt;&lt;/la-multi-select&gt;
+
+const covered = ['California', 'Delaware',
+  'New York', 'Texas'];
+states.options = allStates.map((name) =&gt;
+  covered.includes(name)
+    ? { value: name, label: name,
+        section: 'Covered',
+        icon: 'ph-fill ph-check-circle',
+        iconTone: 'success', note: 'covered' }
+    : { value: name, label: name,
+        section: 'Not covered yet',
+        icon: 'ph ph-minus-circle',
+        iconTone: 'muted', note: 'not covered yet' });
+// Pass them covered first: order="sections",
+// the default, keeps the order given.</code></pre>
+
+  <h4>Combobox, A to Z</h4>
+  <pre><code>&lt;la-multi-select layout="combobox" order="az"
+  label="Cities" allow-custom&gt;&lt;/la-multi-select&gt;</code></pre>
+
+  <h4>Chips, comma-separated in HTML</h4>
   <pre><code>&lt;la-multi-select label="Jurisdiction/s"
   options="California,New Jersey,Texas,New York,Florida"
   selected="California,New Jersey,Texas"&gt;&lt;/la-multi-select&gt;</code></pre>
 
-  <h4>Arrays + reacting to change</h4>
-  <pre><code>el.options = ['California', 'New Jersey', 'Texas'];
-el.addEventListener('la-change', (e) =&gt; {
-  // e.detail: { selected: string[], action: 'add' | 'remove', value: string }
+  <h4>Reacting to change (both layouts)</h4>
+  <pre><code>el.addEventListener('la-change', (e) =&gt; {
+  // e.detail: { selected: string[],
+  //   action: 'add' | 'remove', value: string,
+  //   custom?: true }
   save(e.detail.selected);
 });</code></pre>
-
-  <h4>Allow values that aren't in the list</h4>
-  <pre><code>&lt;la-multi-select label="Tags" allow-custom max-suggestions="6"&gt;&lt;/la-multi-select&gt;</code></pre>
 </div>
 
 <div class="docs-divider"></div>
@@ -402,12 +664,44 @@ el.addEventListener('la-change', (e) =&gt; {
 <div id="notes" class="docs-section">
   <h3>Notes</h3>
   <ul>
-    <li><strong>No overlay dropdown.</strong> Suggestions render inline below the field, so they never clip and there's no open/close state to manage. Best for short-to-medium option sets; for very long lists, cap with <code>max-suggestions</code> or pair with search.</li>
-    <li><strong>Keyboard.</strong> Type to filter; <kbd>Enter</kbd> adds the top match (or the typed value when <code>allow-custom</code>); <kbd>Backspace</kbd> on an empty input removes the last chip. Each chip's remove button and each suggestion is independently focusable.</li>
-    <li><strong>Data shape.</strong> Entries are plain strings (value = label). Pass <code>{value, label}</code> objects via the JS <code>options</code>/selection when they differ; comma-separated attributes are string-only.</li>
-    <li><strong>State, not store.</strong> The component owns <code>selected</code> and reflects it to the attribute, firing <code>la-change</code> on every add/remove — the consumer persists.</li>
-    <li><strong>Not <a href="../components/la-select.html">la-select</a>.</strong> Use <code>la-select</code> for a single value from a dropdown; <code>la-multi-select</code> for several values shown as chips with always-visible suggestions.</li>
+    <li><strong>Two layouts, one contract.</strong> <code>options</code>, <code>selected</code>, <code>allow-custom</code>, the form-control states and <code>la-change</code> work the same in both. The chips layout reads <code>value</code> and <code>label</code> only.</li>
+    <li><strong>Chips: no overlay.</strong> Suggestions render inline below the field, so they never clip and there's no open or closed state. Best for short sets; for ten or more options use the combobox.</li>
+    <li><strong>Combobox: the list follows its field.</strong> It sits below the field, or above when there is more room there; it moves with the field as the page scrolls and isn't clipped by a modal or a scrolling container.</li>
+    <li><strong>Search from ten.</strong> The combobox's search appears from ten options up, or with <code>allow-custom</code>. Search matches the label and the option's <code>keywords</code>.</li>
+    <li><strong>Data shape.</strong> Comma-separated attributes are string-only (value = label). Option objects, and any value with a comma in it ("Austin, TX"), go through the JS <code>options</code> and <code>selected</code> properties.</li>
+    <li><strong>State, not store.</strong> The component owns <code>selected</code> and reflects it to the attribute, firing <code>la-change</code> on every add and remove; the page persists it.</li>
+    <li><strong>Removable chips are drawn here.</strong> <code>la-chip</code> names its remove button "Remove filter: …", so <code>la-multi-select</code> draws its own (a gap in <code>coverage-gaps.md</code>).</li>
+    <li><strong>Not <a href="../components/la-select.html">la-select</a>.</strong> Use <code>la-select</code> for a single value.</li>
   </ul>
+</div>
+
+<div class="docs-divider"></div>
+
+<div id="basis" class="docs-section">
+  <h3>Basis</h3>
+  <table class="docs-table docs-table--prose">
+    <thead><tr><th>Choice</th><th>Elsewhere</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Chips layout: chips in the field, "+" suggestion pills, no overlay</td><td>Token fields with suggestion chips</td><td>Decision 103</td></tr>
+      <tr><td>Combobox: a field that opens a list with check boxes and a search, open while you tick</td><td><a href="https://astryx.atmeta.com/components/MultiSelector">Astryx MultiSelector</a>; uxpatterns.dev multi-select input</td><td>Decisions 114 and 218</td></tr>
+      <tr><td>Roles, keys, active descendant, the first match highlighted</td><td><a href="https://www.w3.org/WAI/ARIA/apg/patterns/combobox/">WAI-ARIA APG combobox</a> and <a href="https://www.w3.org/WAI/ARIA/apg/patterns/listbox/">listbox</a> patterns</td><td>Followed</td></tr>
+      <tr><td>Alt + ↓ opens without a highlight; Alt + ↑ closes; Page Up and Page Down move ten; Home and End; type-ahead with no search</td><td>APG's <a href="https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-select-only/">select-only combobox</a>; APG listbox (type-ahead "recommended for all listboxes")</td><td>Followed</td></tr>
+      <tr><td>↑ on the field opens on the last option</td><td>APG's combobox pattern; React Aria; react-select (Atlassian). APG's select-only example opens on the first</td><td>Followed (the majority)</td></tr>
+      <tr><td>With a search, Home and End move the caret; Space types</td><td>APG's list autocomplete example; Carbon's combo box; MUI</td><td>Followed</td></tr>
+      <tr><td>Tab closes without ticking</td><td>Carbon's multiselect ("without changing the selected option"); MUI. APG and react-select tick on Tab, for single choice</td><td>Followed (multi-select systems)</td></tr>
+      <tr><td>Picks as one tab stop: ← → wrap, Delete or Backspace removes, focus to the nearest; the × takes no focus</td><td>Salesforce Lightning's listbox of pills (pills below the field); React Aria's TagGroup; MUI and Atlassian keep the × out of the tab order</td><td>Followed</td></tr>
+      <tr><td>Ticks announced on Apple devices only</td><td>React Aria's combobox</td><td>Followed</td></tr>
+      <tr><td>The highlight stops at the ends</td><td>APG's select-only combobox example ("visual focus does not move"); React Aria (<code>shouldFocusWrap</code> off by default). MUI, react-select and Salesforce Lightning go round</td><td>Decision 218, point 8</td></tr>
+      <tr><td>Options that can't be picked stay reachable, read as unavailable</td><td>APG's keyboard interface guide; react-select. React Aria and MUI skip them</td><td>Decision 218, point 9</td></tr>
+      <tr><td>Picks below the field as removable chips</td><td>Salesforce Lightning's multi-select combobox (pills below the input); Material 3 input chips</td><td>Decision 218, point 2</td></tr>
+      <tr><td>A count in the field, "3 selected"</td><td>Astryx's default count</td><td>Decision 218, point 3</td></tr>
+      <tr><td>A mark and a word for what an option means, never colour alone</td><td>Carbon's status indicators; WCAG 1.4.1</td><td>Decision 218, point 4</td></tr>
+      <tr><td>Sections, or A to Z, set per field</td><td>Astryx's sections and its default order</td><td>Decision 218, point 5</td></tr>
+      <tr><td>Check box per row</td><td>Astryx's option check box; <code>la-checkbox</code>. <code>ph-check</code> stays for single choice</td><td>Decision 59</td></tr>
+      <tr><td>Field chrome</td><td><code>la-select</code>'s trigger, so the two sit level in a form row</td><td>Followed</td></tr>
+      <tr><td>44px touch targets, no sideways scroll</td><td>WCAG 2.5.5</td><td><code>rule/responsive-layout-contract</code></td></tr>
+    </tbody>
+  </table>
 </div>
 
 
@@ -422,15 +716,87 @@ el.addEventListener('la-change', (e) =&gt; {
 
 <script>
   (function () {
+    /* Example data: the 50 states and DC, and a few cities, with a mark for
+       the places LawAdvisor covers (Riel's coverage.js, new-design 3bd3cd1a). */
+    const STATES = ['Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado', 'Connecticut', 'Delaware',
+      'District of Columbia', 'Florida', 'Georgia', 'Hawaii', 'Idaho', 'Illinois', 'Indiana', 'Iowa', 'Kansas',
+      'Kentucky', 'Louisiana', 'Maine', 'Maryland', 'Massachusetts', 'Michigan', 'Minnesota', 'Mississippi',
+      'Missouri', 'Montana', 'Nebraska', 'Nevada', 'New Hampshire', 'New Jersey', 'New Mexico', 'New York',
+      'North Carolina', 'North Dakota', 'Ohio', 'Oklahoma', 'Oregon', 'Pennsylvania', 'Rhode Island',
+      'South Carolina', 'South Dakota', 'Tennessee', 'Texas', 'Utah', 'Vermont', 'Virginia', 'Washington',
+      'West Virginia', 'Wisconsin', 'Wyoming'];
+    const COVERED_STATES = ['California', 'Delaware', 'New York', 'Texas'];
+    const CITIES = [
+      ['Austin, TX', true], ['Boston, MA', false], ['Chicago, IL', false], ['Dallas, TX', true],
+      ['Denver, CO', false], ['Houston, TX', true], ['Los Angeles, CA', true], ['Miami, FL', false],
+      ['New York City, NY', true, ['New York']], ['Palo Alto, CA', true], ['Philadelphia, PA', false],
+      ['San Diego, CA', true, ['La Jolla']], ['San Francisco, CA', true], ['Seattle, WA', false],
+      ['Washington, DC', false], ['Wilmington, DE', true]];
+
+    function place(label, covered, also) {
+      const o = covered
+        ? { value: label, label: label, section: 'Covered', icon: 'ph-fill ph-check-circle', iconTone: 'success', note: 'covered' }
+        : { value: label, label: label, section: 'Not covered yet', icon: 'ph ph-minus-circle', iconTone: 'muted', note: 'not covered yet' };
+      if (also) o.keywords = also;
+      return o;
+    }
+    function coveredFirst(list) {
+      return list.slice().sort((a, b) => (a.section === b.section ? a.label.localeCompare(b.label) : a.section === 'Covered' ? -1 : 1));
+    }
+    const stateOptions = coveredFirst(STATES.map((s) => place(s, COVERED_STATES.includes(s))));
+    const cityOptions = coveredFirst(CITIES.map(([c, cov, also]) => place(c, cov, also)));
+    const JURISDICTIONS = 'California,New Jersey,Texas,New York,Florida,Illinois,Georgia,Washington,Massachusetts,Colorado,Arizona,North Carolina,Ohio,Pennsylvania,Michigan';
+
+    const snap = (name) => document.querySelector(`[data-snap="${name}"]`);
+    const anatomy = document.getElementById('anatomy-combo');
+    if (anatomy) { anatomy.options = cityOptions; anatomy.selected = ['San Francisco, CA', 'Austin, TX', 'Seattle, WA']; }
+    if (snap('states')) snap('states').options = stateOptions;
+    if (snap('states-picked')) { snap('states-picked').options = stateOptions; snap('states-picked').selected = ['California', 'Texas', 'Washington']; }
+    if (snap('cities-az')) { snap('cities-az').options = cityOptions; snap('cities-az').selected = ['San Francisco, CA', 'Austin, TX', 'Seattle, WA']; }
+    if (snap('short')) snap('short').options = stateOptions.filter((o) => o.section === 'Covered');
+    if (snap('error')) snap('error').options = stateOptions;
+    if (snap('disabled')) { snap('disabled').options = stateOptions; snap('disabled').selected = ['California', 'Texas']; }
+    document.querySelectorAll('[data-open]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const el = snap(b.dataset.open);
+        el.shadowRoot.querySelector('.trigger').click();
+      });
+    });
+
     const live = document.getElementById('live');
     const log = document.getElementById('event-log');
     if (!live) return;
+    live.options = stateOptions;
+    live.selected = ['California', 'Texas', 'Washington'];
+
+    function setLayout(layout) {
+      live.setAttribute('layout', layout);
+      if (layout === 'chips') {
+        live.options = JURISDICTIONS.split(',');
+        live.selected = ['California', 'New Jersey', 'Texas'];
+      } else {
+        live.options = stateOptions;
+        live.selected = ['California', 'Texas', 'Washington'];
+      }
+    }
 
     document.getElementById('ctl-label').addEventListener('input', (e) => {
       live.setAttribute('label', e.target.value);
     });
     document.getElementById('ctl-ph').addEventListener('input', (e) => {
-      live.setAttribute('placeholder', e.target.value);
+      if (e.target.value) live.setAttribute('placeholder', e.target.value);
+      else live.removeAttribute('placeholder');
+    });
+
+    ['layout', 'order'].forEach((attr) => {
+      document.querySelectorAll(`[data-control="${attr}"] [data-value]`).forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll(`[data-control="${attr}"] [data-value]`).forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          if (attr === 'layout') setLayout(btn.dataset.value);
+          else live.setAttribute('order', btn.dataset.value);
+        });
+      });
     });
 
     ['allow-custom', 'error', 'disabled'].forEach((attr) => {
