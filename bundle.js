@@ -31457,7 +31457,11 @@
           this._exitingItems = [];
           this._hovered = false;
           this._topItemHeight = 88;
+          this._focused = false;
           this._timers = new Map();
+          /** Time left on each auto-dismiss timer, and when its current run started. */
+          this._remaining = new Map();
+          this._startedAt = new Map();
       }
       // ── Public API ───────────────────────────────────────────
       /** Add a toast. Returns the generated id. */
@@ -31472,8 +31476,9 @@
           };
           this._items = [item, ...this._items];
           if (item.duration > 0) {
-              const timer = setTimeout(() => this.dismiss(id), item.duration);
-              this._timers.set(id, timer);
+              this._remaining.set(id, item.duration);
+              if (!this._paused)
+                  this._startTimer(id);
           }
           return id;
       }
@@ -31483,6 +31488,8 @@
               return;
           clearTimeout(this._timers.get(id));
           this._timers.delete(id);
+          this._remaining.delete(id);
+          this._startedAt.delete(id);
           const idx = this._items.findIndex(i => i.id === id);
           if (idx === -1)
               return;
@@ -31508,6 +31515,54 @@
           else {
               finish();
           }
+      }
+      // ── Auto-dismiss timers ──────────────────────────────────
+      // Hovering the stack or moving keyboard focus into it pauses every timer;
+      // leaving resumes them with the time they had left (WCAG 2.2.1 Timing
+      // Adjustable; decision 221).
+      get _paused() {
+          return this._hovered || this._focused;
+      }
+      _startTimer(id) {
+          const ms = this._remaining.get(id);
+          if (ms === undefined)
+              return;
+          this._startedAt.set(id, Date.now());
+          this._timers.set(id, setTimeout(() => this.dismiss(id), ms));
+      }
+      _pauseTimers() {
+          const now = Date.now();
+          this._timers.forEach((t, id) => {
+              clearTimeout(t);
+              const started = this._startedAt.get(id) ?? now;
+              const left = (this._remaining.get(id) ?? 0) - (now - started);
+              this._remaining.set(id, Math.max(left, 0));
+          });
+          this._timers.clear();
+      }
+      _resumeTimers() {
+          this._remaining.forEach((ms, id) => {
+              if (this._timers.has(id))
+                  return;
+              // Give at least a second back, so a toast doesn't vanish the moment the pointer leaves.
+              this._remaining.set(id, Math.max(ms, 1000));
+              this._startTimer(id);
+          });
+      }
+      _setPaused(hovered, focused) {
+          const was = this._paused;
+          this._hovered = hovered;
+          this._focused = focused;
+          if (!was && this._paused)
+              this._pauseTimers();
+          else if (was && !this._paused)
+              this._resumeTimers();
+      }
+      _onFocusOut(e) {
+          const next = e.relatedTarget;
+          if (next && this.shadowRoot?.contains(next))
+              return;
+          this._setPaused(this._hovered, false);
       }
       // ── Lifecycle ────────────────────────────────────────────
       updated() {
@@ -31547,6 +31602,8 @@
           this._topItemRO?.disconnect();
           this._timers.forEach(t => clearTimeout(t));
           this._timers.clear();
+          this._remaining.clear();
+          this._startedAt.clear();
       }
       // ── Rendering ────────────────────────────────────────────
       _isTop() {
@@ -31555,7 +31612,7 @@
       _itemStyle(index) {
           const isTop = this._isTop();
           const STEP = this._topItemHeight + 8;
-          if (this._hovered) {
+          if (this._paused) {
               const offset = index * STEP;
               const dir = isTop ? offset : -offset;
               return `transform:translateY(${dir}px) scale(1);opacity:1;z-index:${10 - index};`;
@@ -31572,7 +31629,7 @@
           if (!hasContent)
               return A;
           const STEP = this._topItemHeight + 8;
-          const stackH = this._hovered ? visible.length * STEP : this._topItemHeight;
+          const stackH = this._paused ? visible.length * STEP : this._topItemHeight;
           return b `
       <div
         class="stack"
@@ -31580,8 +31637,10 @@
         role="status"
         aria-live="polite"
         aria-label="Notifications"
-        @mouseenter=${() => { this._hovered = true; }}
-        @mouseleave=${() => { this._hovered = false; }}
+        @mouseenter=${() => this._setPaused(true, this._focused)}
+        @mouseleave=${() => this._setPaused(false, this._focused)}
+        @focusin=${() => this._setPaused(this._hovered, true)}
+        @focusout=${(e) => this._onFocusOut(e)}
       >
         ${visible.map((item, i$1) => i(item.id, b `
           <div class="toast-item" data-id=${item.id} style=${this._itemStyle(i$1)}>
@@ -31716,6 +31775,9 @@
   __decorate$f([
       r$1()
   ], exports.LaToastStack.prototype, "_topItemHeight", void 0);
+  __decorate$f([
+      r$1()
+  ], exports.LaToastStack.prototype, "_focused", void 0);
   exports.LaToastStack = __decorate$f([
       t$2('la-toast-stack')
   ], exports.LaToastStack);
