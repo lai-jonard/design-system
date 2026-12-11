@@ -657,7 +657,7 @@ sentence case (decision 138).</p>
 <p>If the answer is &quot;single + form-row,&quot; reach for <code>la-select</code>. For <strong>multiple values in a form row</strong> (capturing a set as data — jurisdictions, tags, places), reach for <a href="#la-multi-select"><code>la-multi-select</code></a>: its chips layout for a short set (decision 103), its combobox layout for ten or more options (decision 218). For &quot;multiple + toolbar/filter&quot; (selections that filter other content), compose <code>la-checkbox</code> rows inside an overlay — pattern is documented in <code>la-data-table</code>'s filter-menu snapshot.</p>
 <hr>
 <h3 id="la-multi-select"><code>la-multi-select</code></h3>
-<p><strong>Problem:</strong> forms need to collect several values from a known set while showing every current selection, without the founder hunting for what they picked. <code>la-select</code> takes one value; <code>la-choice</code> is one per group. Two layouts share one API: <code>options</code>/<code>selected</code> (comma-separated strings in HTML, arrays or option objects in JS), <code>allow-custom</code>, standard <code>label</code>/<code>hint</code>/<code>required</code>/<code>error</code>/<code>disabled</code> chrome, and <code>la-change</code> <code>{selected, action, value, custom?}</code>. Docs at <code>docs-src/components/la-multi-select.html</code>.</p>
+<p><strong>Problem:</strong> forms need to collect several values from a known set while showing every current selection, without the founder hunting for what they picked. <code>la-select</code> takes one value; <code>la-choice</code> is one per group. Three layouts share one API: <code>options</code>/<code>selected</code> (comma-separated strings in HTML, arrays or option objects in JS), <code>allow-custom</code>, standard <code>label</code>/<code>hint</code>/<code>required</code>/<code>error</code>/<code>disabled</code> chrome, and <code>la-change</code> <code>{selected, action, value, custom?}</code>. Docs at <code>docs-src/components/la-multi-select.html</code>.</p>
 <table>
 <thead>
 <tr>
@@ -674,8 +674,13 @@ sentence case (decision 138).</p>
 </tr>
 <tr>
 <td><code>combobox</code> (decision 218, after Astryx's MultiSelector)</td>
-<td>Ten or more options, or options that carry a mark or a section: US states and cities</td>
+<td>Ten or more options, or options that carry a mark or a section, where scanning the whole list helps</td>
 <td><code>la-select</code>'s field, counting what's picked (&quot;3 selected&quot;), opens a list with check boxes; from ten options a search at its top (<code>rule/choose-several-from-a-list</code>). The list stays open as you tick. Picks sit below the field as chips with a remove button. Options may carry <code>section</code>, <code>icon</code>/<code>iconTone</code> with a <code>note</code> read out, <code>description</code>, <code>keywords</code> and <code>disabled</code>; <code>order=&quot;sections&quot;</code> (default) or <code>order=&quot;az&quot;</code>.</td>
+</tr>
+<tr>
+<td><code>search</code> (decision 224)</td>
+<td>A list too long to open whole, or a place a founder names: US states and cities (decision 223)</td>
+<td><code>la-select</code>'s field holding the search. Nothing lists until <code>min-chars</code> letters (2 by default); then the matches not yet picked, under their sections, those starting with the search first, up to <code>max-results</code> with a &quot;keep typing&quot; line. Enter or a click adds and clears the search. With <code>allow-custom</code>, Add &quot;…&quot; when nothing matches, under <code>custom-section</code>. Picks below the field as chips, as the combobox.</td>
 </tr>
 </tbody>
 </table>

@@ -8254,6 +8254,14 @@
    * picked shows below it as chips, each with its own remove button. For long
    * lists, and for options that carry more than a name (a mark, a section).
    *
+   * `layout="search"` (decision 224) — the field is the search. Nothing lists
+   * until `min-chars` letters are typed (two by default); then the matches show
+   * under their sections, those that start with the search first, up to
+   * `max-results`, with a line asking for more letters past that. Enter or a
+   * click adds the highlighted match and clears the search; picks show below
+   * the field as chips, as in the combobox. For lists too long to open whole:
+   * every city in a state.
+   *
    * Options and selection accept comma-separated strings in HTML, or arrays in
    * JS. Each entry is a plain string (value = label) or an option object (JS
    * only). A value with a comma in it must be set from JS.
@@ -8279,19 +8287,25 @@
           this.options = [];
           /** Selected values, in the order picked: "A,B" or string[]. Reflects to the attribute. A value with a comma in it must be set from JS. */
           this.selected = [];
-          /** `chips` (default, decision 103): chips in a search field and "+" suggestion pills, no overlay. `combobox` (decision 218): a field that opens a list with check boxes, picks below it as chips. */
+          /** `chips` (default, decision 103): chips in a search field and "+" suggestion pills, no overlay. `combobox` (decision 218): a field that opens a list with check boxes, picks below it as chips. `search` (decision 224): the field is the search, and matches list once `min-chars` letters are typed. */
           this.layout = 'chips';
+          /** search: how many letters before anything lists (GOV.UK accessible-autocomplete's minLength). */
+          this.minChars = 2;
+          /** search: the most matches to list; past it, a line asks for more letters. 0 lists every match. */
+          this.maxResults = 0;
+          /** search, with allow-custom: a heading over the "Add “…”" row ("Not in our list"). */
+          this.customSection = '';
           /** combobox: `sections` (default) lists options in the order given, under their `section` headings; `az` lists them A to Z with no headings. */
           this.order = 'sections';
           /** combobox: the list's search placeholder. */
           this.searchPlaceholder = 'Search…';
-          /** combobox: what the list says when a search finds nothing. Unset, it is No matches for “…”. */
+          /** combobox and search: what the list says when a search finds nothing. Unset, it is No matches for “…”. */
           this.emptyText = '';
           /** chips: the most suggestion pills to show; 0 shows all. */
           this.maxSuggestions = 0;
           /** Lets a typed value that isn't in `options` be added. In the combobox, "Add “…”" shows only when nothing matches, and the search shows at any length. */
           this.allowCustom = false;
-          /** combobox: whether the list is open. Reflects; set by the component. */
+          /** combobox and search: whether the list is open. Reflects; set by the component. */
           this.open = false;
           /** Can't be changed; picks still read, with no remove buttons. */
           this.disabled = false;
@@ -8341,6 +8355,57 @@
                   if (this.open && !(a && combo?.contains(a)))
                       this._close(false);
               });
+          };
+          // ─── Search layout ─────────────────────────────────────────────────────
+          /** Typing opens the list once min-chars letters are in, and the first
+           *  match is highlighted, so Enter adds it (APG list autocomplete with
+           *  automatic selection). Fewer letters close it. */
+          this._onFieldInput = (e) => {
+              this._query = e.target.value;
+              this._active = -1;
+              if (!this._queryReady) {
+                  this.open = false;
+                  return;
+              }
+              this.open = true;
+              this._move(1);
+              const n = this._searchMatches().length;
+              const q = this._query.trim();
+              const custom = this._customValue();
+              this._announce(n ? `${n} ${n === 1 ? 'result' : 'results'}` : custom ? `No match. Press Enter to add ${custom}.` : this._noMatchText(q), 300);
+          };
+          this._onFieldKeydown = (e) => {
+              if (this.disabled)
+                  return;
+              const k = e.key;
+              if (k === 'Escape') {
+                  // One Escape clears the search and closes the list. With nothing typed
+                  // it passes on, so a modal behind can close.
+                  if (!this._query)
+                      return;
+                  e.preventDefault();
+                  e.stopPropagation();
+                  this._clearSearch();
+                  return;
+              }
+              if (!this.open) {
+                  if (k === 'ArrowDown' && this._queryReady) {
+                      e.preventDefault();
+                      this.open = true;
+                      this._move(1);
+                  }
+                  else if (k === 'Enter') {
+                      e.preventDefault();
+                  }
+                  return;
+              }
+              this._listKeys(e, false);
+          };
+          this._onFieldFocus = () => {
+              if (this._queryReady && !this.open) {
+                  this.open = true;
+                  this._move(1);
+              }
           };
           this._onTriggerClick = () => {
               if (this.disabled)
@@ -8472,6 +8537,17 @@
       get _isCombobox() {
           return this.layout === 'combobox';
       }
+      get _isSearch() {
+          return this.layout === 'search';
+      }
+      /** The layouts with a list that opens: combobox and search. */
+      get _hasList() {
+          return this._isCombobox || this._isSearch;
+      }
+      /** search: enough letters typed to list anything. */
+      get _queryReady() {
+          return this._query.trim().length >= Math.max(1, this.minChars);
+      }
       get _placeholderText() {
           return this.placeholder ?? (this._isCombobox ? 'Select…' : 'Search…');
       }
@@ -8486,11 +8562,40 @@
           return this._allOptions.filter(o => o.label.toLowerCase().includes(q) ||
               (o.keywords || []).some(k => k.toLowerCase().includes(q)));
       }
+      /** search: the matches not yet picked, those that start with the search
+       *  first within their section, the rest in the order given. */
+      _searchMatches() {
+          if (!this._queryReady)
+              return [];
+          const q = this._query.trim().toLowerCase();
+          const sel = new Set(this.selected);
+          const starts = (o) => o.label.toLowerCase().startsWith(q) || (o.keywords || []).some(k => k.toLowerCase().startsWith(q));
+          const hits = this._matches().filter(o => !sel.has(o.value));
+          const order = new Map();
+          hits.forEach(o => {
+              const k = o.section || '';
+              if (!order.has(k))
+                  order.set(k, order.size);
+          });
+          return hits
+              .map((o, i) => ({ o, i }))
+              .sort((a, b) => order.get(a.o.section || '') - order.get(b.o.section || '') ||
+              Number(!starts(a.o)) - Number(!starts(b.o)) ||
+              a.i - b.i)
+              .map(x => x.o);
+      }
+      /** search: the matches listed, up to max-results. */
+      _searchListed() {
+          const all = this._searchMatches();
+          return this.maxResults > 0 ? all.slice(0, this.maxResults) : all;
+      }
       /** The typed value, offered with allow-custom only when nothing matches it,
        *  as the chips layout does, so Enter never adds half a word. */
       _customValue() {
           const q = this._query.trim();
           if (!this.allowCustom || !q)
+              return null;
+          if (this._isSearch && !this._queryReady)
               return null;
           if (this._matches().length)
               return null;
@@ -8502,6 +8607,16 @@
        *  sections in the order they first appear; with `order="az"`, one list,
        *  A to Z, with no headings. */
       _groups() {
+          if (this._isSearch) {
+              const map = new Map();
+              for (const o of this._searchListed()) {
+                  const k = o.section || '';
+                  if (!map.has(k))
+                      map.set(k, []);
+                  map.get(k).push(o);
+              }
+              return [...map].map(([section, opts]) => ({ section, opts }));
+          }
           if (this.order === 'az') {
               const opts = [...this._matches()].sort((a, b) => a.label.localeCompare(b.label, undefined, { sensitivity: 'base', numeric: true }));
               return opts.length ? [{ section: '', opts }] : [];
@@ -8609,7 +8724,7 @@
       updated(changed) {
           if (changed.has('disabled') && this.disabled && this.open)
               this._close(false);
-          if (changed.has('open') && this._isCombobox) {
+          if (changed.has('open') && this._hasList) {
               if (this.open) {
                   if (this._closeTimer != null) {
                       window.clearTimeout(this._closeTimer);
@@ -8648,7 +8763,11 @@
           return this.shadowRoot?.querySelector('.trigger');
       }
       get _searchEl() {
-          return this.shadowRoot?.querySelector('.search input');
+          return this.shadowRoot?.querySelector('.search input, .searchfield input');
+      }
+      /** The field the list hangs from: the trigger, or the search layout's field. */
+      get _anchorEl() {
+          return this.shadowRoot?.querySelector('.trigger');
       }
       _openList() {
           if (this.disabled || this.open)
@@ -8667,11 +8786,11 @@
           this._active = -1;
           this._query = '';
           if (restoreFocus)
-              this._triggerEl?.focus({ preventScroll: true });
+              (this._isSearch ? this._searchEl : this._triggerEl)?.focus({ preventScroll: true });
       }
       /** Below the field, or above it when there's more room there; as wide as the field. */
       _place() {
-          const trigger = this._triggerEl;
+          const trigger = this._anchorEl;
           const panel = this.shadowRoot?.querySelector('.panel');
           if (!trigger || !panel)
               return;
@@ -8711,6 +8830,22 @@
       _toggleRow(r) {
           if (this.disabled || this._rowDisabled(r))
               return;
+          if (this._isSearch) {
+              // Add the match, clear the search and close the list; focus stays in the field.
+              const v = r.kind === 'custom' ? r.value : r.opt.value;
+              const label = r.kind === 'custom' ? r.value : r.opt.label;
+              const note = r.kind === 'option' && r.opt.note ? `, ${r.opt.note}` : '';
+              if (!this.selected.includes(v)) {
+                  this.selected = [...this.selected, v];
+                  this._emit('add', v, r.kind === 'custom');
+              }
+              this._query = '';
+              this._active = -1;
+              this.open = false;
+              this._announce(`Added ${label}${note}`);
+              this._searchEl?.focus({ preventScroll: true });
+              return;
+          }
           if (r.kind === 'custom') {
               // As Astryx's hasCreate: add the typed value, then clear the search.
               this.selected = [...this.selected, r.value];
@@ -8822,6 +8957,8 @@
       _clearSearch() {
           this._query = '';
           this._active = -1;
+          if (this._isSearch)
+              this.open = false;
           this._searchEl?.focus();
       }
       /** Keys while the list is open, from its search or from a field with no search. */
@@ -8925,7 +9062,7 @@
                   this._focusPick(Math.min(i, left - 1));
               else {
                   this._pickFocus = 0;
-                  this._triggerEl?.focus();
+                  (this._isSearch ? this._searchEl : this._triggerEl)?.focus();
               }
           });
       }
@@ -9015,7 +9152,9 @@
       aria-disabled=${o.disabled ? 'true' : A}
       @click=${() => this._onRowClick(r, i)}
     >
-      <la-checkbox .checked=${sel} ?disabled=${!!o.disabled} inert aria-hidden="true"></la-checkbox>
+      ${this._isSearch
+            ? A
+            : b `<la-checkbox .checked=${sel} ?disabled=${!!o.disabled} inert aria-hidden="true"></la-checkbox>`}
       ${this._icon(o)}
       <span class="text">
         <span class="line"><span>${this._label(o, q)}${this._note(o)}</span></span>
@@ -9030,8 +9169,16 @@
           const labelId = `${this._id}-label`;
           let i = 0;
           const body = [];
-          if (rows[0]?.kind === 'custom')
-              body.push(this._renderRow(rows[0], i++, q));
+          if (rows[0]?.kind === 'custom') {
+              const row = this._renderRow(rows[0], i++, q);
+              const headId = `${this._id}-sec-add`;
+              body.push(this._isSearch && this.customSection
+                  ? b `<div class="group" role="group" aria-labelledby=${headId}>
+              <div class="section" id=${headId} role="presentation">${this.customSection}</div>
+              ${row}
+            </div>`
+                  : row);
+          }
           this._groups().forEach((g, gi) => {
               const headId = `${this._id}-sec-${gi}`;
               const opts = g.opts.map(() => this._renderRow(rows[i], i++, q));
@@ -9042,6 +9189,12 @@
             </div>`
                   : b `<div class="group" role="presentation">${opts}</div>`);
           });
+          const total = this._isSearch ? this._searchMatches().length : 0;
+          const more = this._isSearch && this.maxResults > 0 && total > this.maxResults
+              ? b `<div class="more" role="presentation">
+            Showing ${this.maxResults} of ${total.toLocaleString('en-US')}. Keep typing to narrow it down.
+          </div>`
+              : A;
           return b `<div
       class="list"
       id=${listId}
@@ -9050,6 +9203,7 @@
       aria-labelledby=${labelId}
     >
       ${body}
+      ${more}
       ${rows.length
             ? A
             : b `<div class="empty" role="presentation">${q ? this._noMatchText(q) : 'No options'}</div>`}
@@ -9142,6 +9296,75 @@
       <div class="sr" role="status" aria-live="polite">${this._live}</div>
     `;
       }
+      _renderSearch() {
+          const labelId = `${this._id}-label`;
+          const fieldId = `${this._id}-field`;
+          const listId = `${this._id}-list`;
+          const hintId = `${this._id}-hint`;
+          const rows = this.open ? this._rows() : [];
+          const activeId = this.open && this._active >= 0 ? rows[this._active]?.id : undefined;
+          const panelClass = ['panel', this._phase, this._above ? 'above' : ''].filter(Boolean).join(' ');
+          return b `
+      ${iconStyles}
+      ${this.label
+            ? b `<label class="field-label" id=${labelId} for=${fieldId}
+            >${this.label}${this.required
+                ? b `<span class="req" aria-hidden="true">*</span>`
+                : A}</label
+          >`
+            : b `<span class="sr" id=${labelId}>Search and choose</span>`}
+      <div class="combo" @focusout=${this._onFocusout}>
+        <div class="trigger searchfield" @mousedown=${(e) => {
+            if (e.composedPath()[0]?.tagName !== 'INPUT') {
+                e.preventDefault();
+                this._searchEl?.focus();
+            }
+        }}>
+          <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+          <input
+            id=${fieldId}
+            type="text"
+            role="combobox"
+            autocomplete="off"
+            spellcheck="false"
+            aria-autocomplete="list"
+            aria-expanded=${String(this.open)}
+            aria-controls=${listId}
+            aria-labelledby=${labelId}
+            aria-describedby=${this.hint ? hintId : A}
+            aria-activedescendant=${activeId ?? A}
+            aria-invalid=${this.error ? 'true' : A}
+            aria-required=${this.required ? 'true' : A}
+            placeholder=${this._placeholderText}
+            ?disabled=${this.disabled}
+            .value=${this._query}
+            @input=${this._onFieldInput}
+            @keydown=${this._onFieldKeydown}
+            @focus=${this._onFieldFocus}
+          />
+          ${this._query && !this.disabled
+            ? b `<button
+                class="chip-x"
+                type="button"
+                tabindex="-1"
+                aria-label="Clear search"
+                @click=${this._clearSearch}
+              >
+                <i class="ph ph-x" aria-hidden="true"></i>
+              </button>`
+            : A}
+        </div>
+        <div class=${panelClass} aria-hidden=${String(!this.open)} @mousedown=${this._onPanelMousedown}>
+          ${this.open || this._phase
+            ? this._renderList()
+            : b `<div id=${listId} role="listbox" aria-labelledby=${labelId} hidden></div>`}
+        </div>
+      </div>
+      ${this._renderPicks()}
+      ${this.hint ? b `<div class="hint" id=${hintId}>${this.hint}</div>` : A}
+      <div class="sr" role="status" aria-live="polite">${this._live}</div>
+    `;
+      }
       _renderChipsLayout() {
           const sel = this._selectedItems;
           const sugg = this._suggestions;
@@ -9211,6 +9434,8 @@
     `;
       }
       render() {
+          if (this._isSearch)
+              return this._renderSearch();
           return this._isCombobox ? this._renderCombobox() : this._renderChipsLayout();
       }
   };
@@ -9618,6 +9843,55 @@
         width: var(--la-checkbox-size);
         justify-content: center;
       }
+      /* ── Search layout: the field is la-select's trigger, holding the search ── */
+      .trigger.searchfield {
+        cursor: text;
+      }
+      .trigger.searchfield:focus-within {
+        border-color: var(--la-color-border-focus);
+        box-shadow: var(--la-input-shadow-focus);
+      }
+      :host([error]) .trigger.searchfield:focus-within {
+        box-shadow: none;
+      }
+      :host([disabled]) .trigger.searchfield {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+      .searchfield > i {
+        color: var(--la-color-text-muted);
+        font-size: var(--la-font-size-lg);
+        flex-shrink: 0;
+      }
+      .searchfield input {
+        flex: 1;
+        min-width: 0;
+        height: 100%;
+        border: none;
+        outline: none;
+        background: transparent;
+        font-family: inherit;
+        font-size: var(--la-font-size-base);
+        color: var(--la-color-text);
+        padding: 0;
+      }
+      .searchfield .chip-x {
+        flex-shrink: 0;
+        width: 24px;
+        height: 24px;
+        margin-right: calc(var(--la-space-xs) - var(--la-space-md));
+      }
+      .searchfield .chip-x:focus-visible {
+        outline: var(--la-focus-ring-width) solid var(--la-color-border-focus);
+        outline-offset: 1px;
+      }
+      .more {
+        margin-top: var(--la-space-2xs);
+        padding: var(--la-space-sm) var(--la-space-sm) var(--la-space-xs);
+        border-top: 1px solid var(--la-color-border-light);
+        font-size: var(--la-font-size-sm);
+        color: var(--la-color-text-muted);
+      }
       .empty {
         padding: var(--la-space-md) var(--la-space-sm);
         font-size: var(--la-font-size-sm);
@@ -9666,6 +9940,7 @@
       /* Touch layouts take 44px targets (rule/responsive-layout-contract). */
       @media (pointer: coarse) {
         .trigger { height: var(--la-button-height-lg); }
+        .searchfield input { font-size: var(--la-font-size-xl); }
         .search { min-height: var(--la-button-height-lg); }
         .row { min-height: var(--la-button-height-lg); padding-top: var(--la-space-sm); padding-bottom: var(--la-space-sm); }
         .picks .chip-x::after {
@@ -9709,6 +9984,15 @@
   __decorate$1n([
       n({ reflect: true })
   ], exports.LaMultiSelect.prototype, "layout", void 0);
+  __decorate$1n([
+      n({ type: Number, attribute: 'min-chars' })
+  ], exports.LaMultiSelect.prototype, "minChars", void 0);
+  __decorate$1n([
+      n({ type: Number, attribute: 'max-results' })
+  ], exports.LaMultiSelect.prototype, "maxResults", void 0);
+  __decorate$1n([
+      n({ attribute: 'custom-section' })
+  ], exports.LaMultiSelect.prototype, "customSection", void 0);
   __decorate$1n([
       n({ reflect: true })
   ], exports.LaMultiSelect.prototype, "order", void 0);

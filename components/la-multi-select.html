@@ -92,9 +92,10 @@
 <!-- Overview -->
 <div id="overview" class="preview-header">
   <h1>la-multi-select</h1>
-  <p>Pick several values from a known set, and see every one you picked. Two layouts share one API (<code>options</code>, <code>selected</code>, <code>la-change</code>), so a page switches with one attribute.</p>
+  <p>Pick several values from a known set, and see every one you picked. Three layouts share one API (<code>options</code>, <code>selected</code>, <code>la-change</code>), so a page switches with one attribute.</p>
   <p><strong>Chips</strong>, the default (decision 103): current selections sit as removable chips inside a search field, and the remaining options show below as one-tap "+" suggestion pills. There is no overlay, so the choices stay in view. For short, scannable sets.</p>
   <p><strong>Combobox</strong> (<code>layout="combobox"</code>, decision 218, after <a href="https://astryx.atmeta.com/components/MultiSelector">Astryx's MultiSelector</a>): a field opens a list with check boxes and, from ten options up, a search. The list stays open as you tick. The field counts what's picked, and every pick shows below it as a chip with its own remove button. For long lists, and for options that carry a mark or a section.</p>
+  <p><strong>Search</strong> (<code>layout="search"</code>, decision 224): the field is the search. Nothing lists until you type (two letters by default, <code>min-chars</code>); then the matches show under their sections, those that start with what you typed first, up to <code>max-results</code>. Enter or a click adds the highlighted match and clears the search. Picks show below the field as chips, as in the combobox. For lists too long to open whole, such as every city in a state.</p>
 </div>
 
 <!-- When to use -->
@@ -106,7 +107,8 @@
   <table class="docs-table docs-table--prose">
     <thead><tr><th>You need</th><th>Use</th></tr></thead>
     <tbody>
-      <tr><td>Several from ten or more options, or options that carry a mark or a section</td><td><code>la-multi-select layout="combobox"</code>. US states and cities in Where Your Company Works.</td></tr>
+      <tr><td>Several from a list too long to open whole, or a place a founder names: US states and cities</td><td><code>la-multi-select layout="search"</code>. Where Your Company Works, the setup cities step and US onboarding (decision 223).</td></tr>
+      <tr><td>Several from ten or more options, or options that carry a mark or a section, where scanning the whole list helps</td><td><code>la-multi-select layout="combobox"</code>.</td></tr>
       <tr><td>Several from a short tag set, every option in view</td><td><code>la-multi-select</code>, the chips layout.</td></tr>
       <tr><td>Several from fewer than ten, in a form that has the room</td><td>All of them as <code>la-choice</code> rows, with no search (<code>rule/choose-several-from-a-list</code>).</td></tr>
       <tr><td>Exactly one, or options that exclude each other</td><td><code>la-select</code>.</td></tr>
@@ -184,6 +186,7 @@
       <div class="btn-group" data-control="layout">
         <button class="btn-toggle" data-value="chips" type="button">chips</button>
         <button class="btn-toggle active" data-value="combobox" type="button">combobox</button>
+        <button class="btn-toggle" data-value="search" type="button">search</button>
       </div>
     </div>
     <div class="control-group">
@@ -248,7 +251,44 @@
 <!-- Snapshots -->
 <div id="snapshots" class="preview-header" style="margin-top:8px;">
   <h1>Snapshots</h1>
-  <p>The combobox first, then the chips layout.</p>
+  <p>The search layout first, then the combobox, then the chips layout.</p>
+</div>
+
+<div class="preview-group">
+  <div class="preview-label">Search, picks below: nothing lists until two letters are typed</div>
+  <div class="preview-frame" style="padding:32px;display:flex;flex-direction:column;align-items:flex-start;gap:16px;max-width:620px;">
+    <la-multi-select data-snap="search-cities" layout="search" label="Cities" placeholder="Search for a city" allow-custom custom-section="Not in our list"
+      hint="Type two letters or more. Results are grouped by whether we cover them." style="align-self:stretch;"></la-multi-select>
+    <la-button size="sm" variant="secondary" data-type="search-cities" data-text="sa">Type “sa”</la-button>
+  </div>
+</div>
+
+<div class="preview-group">
+  <div class="preview-label">Search, no match, with <code>allow-custom</code>: the one result is Add “…”, under <code>custom-section</code></div>
+  <div class="preview-frame" style="padding:32px;display:flex;flex-direction:column;align-items:flex-start;gap:16px;max-width:620px;">
+    <la-multi-select data-snap="search-add" layout="search" label="Cities" placeholder="Search for a city" allow-custom custom-section="Not in our list" style="align-self:stretch;"></la-multi-select>
+    <la-button size="sm" variant="secondary" data-type="search-add" data-text="Boise, ID">Type “Boise, ID”</la-button>
+  </div>
+</div>
+
+<div class="preview-group">
+  <div class="preview-label">Search, <code>max-results="5"</code>: the list stops at five, with a line asking for more letters; states found by their postal code too</div>
+  <div class="preview-frame" style="padding:32px;display:flex;flex-direction:column;align-items:flex-start;gap:16px;max-width:620px;">
+    <la-multi-select data-snap="search-states" layout="search" label="States" placeholder="Search for a state" max-results="5" empty-text="No state matches that." style="align-self:stretch;"></la-multi-select>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <la-button size="sm" variant="secondary" data-type="search-states" data-text="ne">Type “ne”</la-button>
+      <la-button size="sm" variant="secondary" data-type="search-states" data-text="tx">Type “tx”</la-button>
+      <la-button size="sm" variant="secondary" data-type="search-states" data-text="zz">Type “zz”</la-button>
+    </div>
+  </div>
+</div>
+
+<div class="preview-group">
+  <div class="preview-label">Search, error and disabled</div>
+  <div class="preview-frame" style="padding:32px;display:flex;flex-direction:column;gap:24px;max-width:620px;">
+    <la-multi-select data-snap="search-error" layout="search" label="Cities" placeholder="Search for a city" required error hint="Add a city to continue"></la-multi-select>
+    <la-multi-select data-snap="search-disabled" layout="search" label="Cities" placeholder="Search for a city" disabled></la-multi-select>
+  </div>
 </div>
 
 <div class="preview-group">
@@ -328,6 +368,7 @@
   <table class="docs-table docs-table--prose">
     <thead><tr><th>Part</th><th>Role and name</th></tr></thead>
     <tbody>
+      <tr><td>Search layout's field</td><td>An <code>input</code> with <code>role="combobox"</code>, <code>aria-autocomplete="list"</code>, <code>aria-expanded</code>, <code>aria-controls</code> the list and <code>aria-activedescendant</code> the highlighted row. Named by its <code>label</code>; the hint describes it. Rows carry no check box: a match is added, not ticked, and leaves the list once picked.</td></tr>
       <tr><td>Search (from ten options)</td><td><code>role="combobox"</code>, <code>aria-autocomplete="list"</code>, <code>aria-expanded</code>, <code>aria-controls</code> the list, <code>aria-activedescendant</code> the highlighted row. Named by the label.</td></tr>
       <tr><td>Field</td><td>A button with <code>aria-haspopup="listbox"</code> and <code>aria-expanded</code>, named "label, field text" ("States, 3 selected"). With no search it is the combobox itself and carries <code>aria-activedescendant</code>.</td></tr>
       <tr><td>List</td><td><code>role="listbox"</code>, <code>aria-multiselectable="true"</code>, named by the label. Sections are <code>role="group"</code>, named by their heading.</td></tr>
@@ -343,6 +384,9 @@
   <table class="docs-table docs-table--prose">
     <thead><tr><th>Key</th><th>Does</th></tr></thead>
     <tbody>
+      <tr><td>Typing in the search layout's field</td><td>From <code>min-chars</code> letters, opens the list and highlights the first match; fewer letters close it. The live region says how many results, or the empty text.</td></tr>
+      <tr><td><kbd>Enter</kbd> in the search layout</td><td>Adds the highlighted match (or the Add “…” row), clears the search and closes the list. Focus stays in the field.</td></tr>
+      <tr><td><kbd>Esc</kbd> in the search layout</td><td>Clears the search and closes the list. With nothing typed it does nothing here and passes on, so a modal behind can close.</td></tr>
       <tr><td><kbd>↓</kbd> <kbd>Enter</kbd> <kbd>Space</kbd> on the field</td><td>Opens the list. With a search, focus moves into it; with none, the first option is highlighted.</td></tr>
       <tr><td><kbd>↑</kbd> or <kbd>End</kbd> on the field</td><td>Opens the list on the last option. <kbd>Home</kbd> opens it on the first.</td></tr>
       <tr><td><kbd>Alt</kbd> + <kbd>↓</kbd> on the field</td><td>Opens the list without highlighting anything.</td></tr>
@@ -372,7 +416,7 @@
 
   <div id="reference" class="docs-section">
     <h2>la-multi-select</h2>
-    <p>Choose several values from a known set. Two layouts: chips (the default), with selections as chips inside a search field and the rest as '+' suggestion pills, no overlay; and combobox, a field that opens a list with check boxes and a search, with every pick shown below the field as a chip.</p>
+    <p>Choose several values from a known set. Three layouts: chips (the default), with selections as chips inside a search field and the rest as '+' suggestion pills, no overlay; combobox, a field that opens a list with check boxes and a search; and search, where the field is the search and matches list once you type. The combobox and search show every pick below the field as a chip.</p>
   </div>
 
   
@@ -442,9 +486,33 @@
         <tr>
           <td>layout</td>
           <td><span class="default">layout</span></td>
-          <td><span class="type">&#39;chips&#39; | &#39;combobox&#39;</span></td>
+          <td><span class="type">&#39;chips&#39; | &#39;combobox&#39; | &#39;search&#39;</span></td>
           <td><span class="default">&#39;chips&#39;</span></td>
-          <td>`chips` (default, decision 103): chips in a search field and "+" suggestion pills, no overlay. `combobox` (decision 218): a field that opens a list with check boxes, picks below it as chips.</td>
+          <td>`chips` (default, decision 103): chips in a search field and "+" suggestion pills, no overlay. `combobox` (decision 218): a field that opens a list with check boxes, picks below it as chips. `search` (decision 224): the field is the search, and matches list once `min-chars` letters are typed.</td>
+        </tr>
+      
+        <tr>
+          <td>minChars</td>
+          <td><span class="default">min-chars</span></td>
+          <td><span class="type">number</span></td>
+          <td><span class="default">2</span></td>
+          <td>search: how many letters before anything lists (GOV.UK accessible-autocomplete's minLength).</td>
+        </tr>
+      
+        <tr>
+          <td>maxResults</td>
+          <td><span class="default">max-results</span></td>
+          <td><span class="type">number</span></td>
+          <td><span class="default">0</span></td>
+          <td>search: the most matches to list; past it, a line asks for more letters. 0 lists every match.</td>
+        </tr>
+      
+        <tr>
+          <td>customSection</td>
+          <td><span class="default">custom-section</span></td>
+          <td><span class="type">string</span></td>
+          <td><span class="default">&#39;&#39;</span></td>
+          <td>search, with allow-custom: a heading over the "Add “…”" row ("Not in our list").</td>
         </tr>
       
         <tr>
@@ -468,7 +536,7 @@
           <td><span class="default">empty-text</span></td>
           <td><span class="type">string</span></td>
           <td><span class="default">&#39;&#39;</span></td>
-          <td>combobox: what the list says when a search finds nothing. Unset, it is No matches for “…”.</td>
+          <td>combobox and search: what the list says when a search finds nothing. Unset, it is No matches for “…”.</td>
         </tr>
       
         <tr>
@@ -492,7 +560,7 @@
           <td><span class="default">open</span></td>
           <td><span class="type">boolean</span></td>
           <td><span class="default">false</span></td>
-          <td>combobox: whether the list is open. Reflects; set by the component.</td>
+          <td>combobox and search: whether the list is open. Reflects; set by the component.</td>
         </tr>
       
         <tr>
@@ -583,6 +651,7 @@
           <tr><td><code>--la-button-height-lg</code></td><td>On touch screens: the field, and the reach of each × (44px)</td></tr>
           <tr><td><code>--la-focus-ring-width / -offset</code></td><td>Focus ring on a pick, × or pill; the offset on a pill only</td></tr>
           <tr><td><code>--la-font-size-base / -sm</code></td><td>Field text / chips, hint</td></tr>
+          <tr><td><code>--la-font-size-xl</code></td><td>Search layout on touch screens: the field's text, so a phone doesn't zoom</td></tr>
           <tr><td><code>--la-font-weight-normal</code></td><td>Label and field text</td></tr>
           <tr><td><code>--la-line-height</code></td><td>Field line height</td></tr>
           <tr><td><code>--la-space-3xs / -2xs / -xs / -sm / -md</code></td><td>Internal spacing</td></tr>
@@ -641,6 +710,17 @@ states.options = allStates.map((name) =&gt;
 // Pass them covered first: order="sections",
 // the default, keeps the order given.</code></pre>
 
+  <h4>Search, cities with a mark and a section</h4>
+  <pre><code>&lt;la-multi-select id="cities" layout="search"
+  label="Cities" placeholder="Search for a city"
+  min-chars="2" max-results="50" allow-custom
+  custom-section="Not in our list"
+  hint="Type two letters or more."&gt;&lt;/la-multi-select&gt;
+
+// Covered cities first, the company's states first
+// within each section; keywords find other names.
+cities.options = [...covered, ...others];</code></pre>
+
   <h4>Combobox, A to Z</h4>
   <pre><code>&lt;la-multi-select layout="combobox" order="az"
   label="Cities" allow-custom&gt;&lt;/la-multi-select&gt;</code></pre>
@@ -667,6 +747,7 @@ states.options = allStates.map((name) =&gt;
     <li><strong>Two layouts, one contract.</strong> <code>options</code>, <code>selected</code>, <code>allow-custom</code>, the form-control states and <code>la-change</code> work the same in both. The chips layout reads <code>value</code> and <code>label</code> only.</li>
     <li><strong>Chips: no overlay.</strong> Suggestions render inline below the field, so they never clip and there's no open or closed state. Best for short sets; for ten or more options use the combobox.</li>
     <li><strong>Combobox: the list follows its field.</strong> It sits below the field, or above when there is more room there; it moves with the field as the page scrolls and isn't clipped by a modal or a scrolling container.</li>
+    <li><strong>Search layout: nothing lists until you type.</strong> Use it when the whole list is too long to open (thousands of cities) or when a founder names the place. Matches leave the list once picked; those that start with what's typed come first within their section, the rest keep the order given, so pass the options in the order a section should read (the company's own states first).</li>
     <li><strong>Search from ten.</strong> The combobox's search appears from ten options up, or with <code>allow-custom</code>. Search matches the label and the option's <code>keywords</code>.</li>
     <li><strong>Data shape.</strong> Comma-separated attributes are string-only (value = label). Option objects, and any value with a comma in it ("Austin, TX"), go through the JS <code>options</code> and <code>selected</code> properties.</li>
     <li><strong>State, not store.</strong> The component owns <code>selected</code> and reflects it to the attribute, firing <code>la-change</code> on every add and remove; the page persists it.</li>
@@ -698,6 +779,10 @@ states.options = allStates.map((name) =&gt;
       <tr><td>A mark and a word for what an option means, never colour alone</td><td>Carbon's status indicators; WCAG 1.4.1</td><td>Decision 218, point 4</td></tr>
       <tr><td>Sections, or A to Z, set per field</td><td>Astryx's sections and its default order</td><td>Decision 218, point 5</td></tr>
       <tr><td>Check box per row</td><td>Astryx's option check box; <code>la-checkbox</code>. <code>ph-check</code> stays for single choice</td><td>Decision 59</td></tr>
+      <tr><td>Search layout: the field is the search; nothing lists until a set number of letters</td><td><a href="https://github.com/alphagov/accessible-autocomplete">GOV.UK accessible-autocomplete</a> (<code>minLength</code>)</td><td>Decisions 223 and 224</td></tr>
+      <tr><td>Search layout: a picked match leaves the list</td><td>MUI Autocomplete's <code>filterSelectedOptions</code></td><td>Decision 224</td></tr>
+      <tr><td>Search layout: matches that start with the search come first in their section</td><td>None found; design's call</td><td>Decision 224, flagged</td></tr>
+      <tr><td>Search layout: the list stops at <code>max-results</code> with a "keep typing" line</td><td>None found; design's call from the Cities One Search Study</td><td>Decision 224, flagged</td></tr>
       <tr><td>Field chrome</td><td><code>la-select</code>'s trigger, so the two sit level in a form row</td><td>Followed</td></tr>
       <tr><td>44px touch targets, no sideways scroll</td><td>WCAG 2.5.5</td><td><code>rule/responsive-layout-contract</code></td></tr>
     </tbody>
@@ -756,6 +841,22 @@ states.options = allStates.map((name) =&gt;
     if (snap('short')) snap('short').options = stateOptions.filter((o) => o.section === 'Covered');
     if (snap('error')) snap('error').options = stateOptions;
     if (snap('disabled')) { snap('disabled').options = stateOptions; snap('disabled').selected = ['California', 'Texas']; }
+    ['search-cities', 'search-add', 'search-error', 'search-disabled'].forEach((n) => { if (snap(n)) snap(n).options = cityOptions; });
+    if (snap('search-cities')) snap('search-cities').selected = ['San Francisco, CA', 'Seattle, WA'];
+    if (snap('search-disabled')) snap('search-disabled').selected = ['San Francisco, CA', 'Austin, TX'];
+    /* States, found by postal code too. */
+    const POSTAL = {Alabama:'AL',Alaska:'AK',Arizona:'AZ',Arkansas:'AR',California:'CA',Colorado:'CO',Connecticut:'CT',Delaware:'DE','District of Columbia':'DC',Florida:'FL',Georgia:'GA',Hawaii:'HI',Idaho:'ID',Illinois:'IL',Indiana:'IN',Iowa:'IA',Kansas:'KS',Kentucky:'KY',Louisiana:'LA',Maine:'ME',Maryland:'MD',Massachusetts:'MA',Michigan:'MI',Minnesota:'MN',Mississippi:'MS',Missouri:'MO',Montana:'MT',Nebraska:'NE',Nevada:'NV','New Hampshire':'NH','New Jersey':'NJ','New Mexico':'NM','New York':'NY','North Carolina':'NC','North Dakota':'ND',Ohio:'OH',Oklahoma:'OK',Oregon:'OR',Pennsylvania:'PA','Rhode Island':'RI','South Carolina':'SC','South Dakota':'SD',Tennessee:'TN',Texas:'TX',Utah:'UT',Vermont:'VT',Virginia:'VA',Washington:'WA','West Virginia':'WV',Wisconsin:'WI',Wyoming:'WY'};
+    const stateSearch = stateOptions.map((o) => Object.assign({}, o, { keywords: [POSTAL[o.label]] }));
+    if (snap('search-states')) snap('search-states').options = stateSearch;
+    document.querySelectorAll('[data-type]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const el = snap(b.dataset.type);
+        const inp = el.shadowRoot.querySelector('.searchfield input');
+        inp.focus();
+        inp.value = b.dataset.text;
+        inp.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+      });
+    });
     document.querySelectorAll('[data-open]').forEach((b) => {
       b.addEventListener('click', () => {
         const el = snap(b.dataset.open);
@@ -774,6 +875,9 @@ states.options = allStates.map((name) =&gt;
       if (layout === 'chips') {
         live.options = JURISDICTIONS.split(',');
         live.selected = ['California', 'New Jersey', 'Texas'];
+      } else if (layout === 'search') {
+        live.options = stateSearch;
+        live.selected = ['California', 'Texas', 'Washington'];
       } else {
         live.options = stateOptions;
         live.selected = ['California', 'Texas', 'Washington'];
